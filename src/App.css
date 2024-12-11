@@ -1,6 +1,5 @@
 #root {
-  max-width: 1024px;
-  padding: 10px;
+  overflow: clip;
 }
 
 /*.rt-Flex {*/
