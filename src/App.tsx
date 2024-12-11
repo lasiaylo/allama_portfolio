@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Container, Flex, Grid, Text, Theme } from "@radix-ui/themes";
+import { Flex, Text, Theme } from "@radix-ui/themes";
 import "@radix-ui/themes/styles.css";
 import "./App.css";
 import classNames from "classnames";
@@ -25,71 +25,57 @@ const EXAMPLE_3: Film = {
 const FILMS: Film[] = [
   EXAMPLE_1,
   EXAMPLE_2,
-  EXAMPLE_3,
-  EXAMPLE_1,
-  EXAMPLE_2,
   EXAMPLE_3
 ];
 
 let DECAY_RATE = 1000;
 
+
+function clamp(val: number, min: number, max: number) {
+  return Math.min(Math.max(val, min), max);
+}
+
 function App() {
-  const [focus, setFocus] = useState(1);
+  const [focus, setFocus] = useState(0);
   const films = FILMS.map((film, idx) => ({
     ...film,
     idx: idx
   }));
-
-  const getFilm = (offset: number) => {
-    let i = focus + offset;
-    const res = i >= films.length ? i - films.length : i;
-    return films[Math.floor(res)];
-  };
+  const idx = Math.floor(focus);
+  const before = films.slice(idx + 1);
+  const after = films.slice(0, idx);
 
   useEffect(() => {
-    const onScroll = (e) => {
-      setFocus(focus => Math.abs((e.deltaY * 0.002 + focus) % films.length));
+    const onScroll = (e: any) => {
+      setFocus(focus => clamp(Math.abs((e.deltaY * 0.002 + focus) % films.length), 0, films.length - 1));
     };
-    window.addEventListener("wheel", onScroll);
-    setInterval(() => {
 
-    }, DECAY_RATE);
-    return () => window.removeEventListener("scroll", onScroll);
+    const fn = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") setFocus(focus => Math.min(focus + 1, films.length - 1));
+      else if (e.key === "ArrowLeft") setFocus(focus => Math.max(focus - 1, 0));
+    };
+    window.addEventListener("keydown", fn);
+    // return () => window.removeEventListener("scroll", onScroll);
+    return () => window.removeEventListener("keydown", fn);
   }, []);
-
 
   return (
     <Theme>
-      <Container size={"3"} p={"3"}>
+      <Flex direction={"column"}>
         <Flex direction={"column"} mb={"100px"}>
           <Text mb={"auto"}>allamaprabhu pattenashetty</Text>
           <Selector />
         </Flex>
-        <Grid width="100%" columns={"5"} gap={"2"} align={"end"}>
-          <Flex gridColumn={"1/4"} direction={"column"}>
-            <FilmView film={getFilm(0)} isFocus={true} />
-          </Flex>
-          {Array(3).fill(0).map((_, idx) => {
-            if (idx === 0) return;
-            const film = getFilm(idx);
-            return (
-              <Box onClick={() => setFocus(film.idx)} key={idx}>
-                <FilmView film={film} />
-              </Box>
-            );
-          })}
-          {films.length - 3 > 0 && Array(films.length - 3).fill(0).map((_, i) => {
-            const idx = i + 3;
-            const film = getFilm(idx);
-            return (
-              <Box gridColumn={"1"}onClick={() => setFocus(film.idx)} key={idx}>
-                <FilmView film={film} />
-              </Box>
-            );
-          })}
+        <Text>{idx}</Text>
+        <Flex direction={"column"} gap={"3"}>
+        <Flex gap={"3"} align={"end"}>
+          <FilmView film={films[idx]} isFocus={true} />
+          {after.map(film => <FilmView film={film} />)}
+        </Flex>
+        {before.map(film => <FilmView film={film} />)}
+        </Flex>
+      </Flex>
 
-        </Grid>
-      </Container>
     </Theme>
   );
 }
@@ -108,10 +94,10 @@ type Film = {
   roles: string
 }
 
-function FilmView({ film, isFocus }: { film: Film, isFocus: boolean }) {
+function FilmView({ film, isFocus }: { film: Film, isFocus?: boolean }) {
   const { imagePath, title, roles } = film;
   return (
-    <Flex direction={"column"} align={"end"}>
+    <Flex width={isFocus ? "400px": "200px"} direction={"column"} align={"end"}>
       <img
         className={classNames("image", { "grayscale": !isFocus })}
         src={imagePath}
