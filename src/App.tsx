@@ -31,16 +31,13 @@ const FILMS: Film[] = [
   EXAMPLE_3
 ];
 
-let DECAY_RATE = 1000;
-
-
 function clamp(val: number, min: number, max: number) {
   return Math.min(Math.max(val, min), max);
 }
 
 function App() {
   const [focus, setFocus] = useState(0);
-  const [loadIndex, setLoadIndex] = useState(0)
+  const [loadIndex, setLoadIndex] = useState(0);
   const films = FILMS.map((film, idx) => ({
     ...film,
     idx: idx
@@ -69,8 +66,12 @@ function App() {
   const focusFilm = films[idx];
   return (
     <Theme>
-      <Container maxWidth={"calc(100vw - 24px)"} p={"3"}>
-        <Flex direction={"column"}>
+      <Container height={"calc(100vh - 24px)"} maxWidth={"calc(100vw - 24px)"} p={"3"}>
+        <Flex height={"100%"} direction={"column"} justify={"between"}>
+          <Flex justify={"between"} width={"550px"}>
+            <Text>allamaprabhu's movies</Text>
+            <Selector />
+          </Flex>
           <Flex direction={"column"} gap={"3"} height="550px" overflowY={"clip"}>
             <Flex gap={"3"} align={"end"} overflowX={"clip"}>
               <Box position={"relative"}>
@@ -86,11 +87,7 @@ function App() {
             {before.map(film => <FilmView film={film} />)}
           </Flex>
         </Flex>
-        <Flex justify={"between"} width={"550px"}>
-          <Text mb={"auto"}>allamaprabhu's movies</Text>
-          <Selector />
-          <Text>allama@gmail.com</Text>
-        </Flex>
+
       </Container>
     </Theme>
   );
@@ -121,11 +118,15 @@ function FilmView({ film, hasDescription, isFocus }: { film: Film, hasDescriptio
         width={"100%"}
       />
       {hasDescription &&
-      <Flex direction={"column"} align={"end"} position={"absolute"}  top="100%"right={"0"}>
-        <Text>{film.title}</Text>
-        <Text>{film.roles}</Text>
-        <Text>{"apr 2022"}</Text>
-      </Flex>
+        <Flex direction={"column"} align={"end"} position={"absolute"} top="100%" right={"0"}>
+          <Text>{film.title}</Text>
+          {isFocus &&
+            <>
+              <Text>{film.roles}</Text>
+              <Text>{"apr 2022"}</Text>
+            </>
+          }
+        </Flex>
       }
     </Flex>
   );
