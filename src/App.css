@@ -1,0 +1,29 @@
+#root {
+  max-width: 1024px;
+
+}
+
+/*.rt-Flex {*/
+/*  outline: solid 1px black*/
+/*}*/
+
+/*.rt-Grid {*/
+/*  outline: dashed 2px deepskyblue;*/
+/*}*/
+
+/*.rt-Container {*/
+/*  outline: solid 2px lightgreen;*/
+/*}*/
+
+.image {
+  aspect-ratio: 16 / 9;
+}
+
+.radix-themes {
+  --default-font-family: serif;
+  --default-line-height: 1.25;
+}
+
+.grayscale {
+  filter: grayscale(1)
+}
