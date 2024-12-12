@@ -3,21 +3,24 @@ import { Box, Container, Flex, Link, Text, Theme } from "@radix-ui/themes";
 import "@radix-ui/themes/styles.css";
 import "./App.css";
 import classNames from "classnames";
+import img from './assets/img.png';
+import img1 from './assets/img_1.png';
+import img2 from './assets/img_2.png';
 
 const EXAMPLE_1: Film = {
-  imagePath: "src/assets/img.png",
+  imagePath: img,
   title: "My Neighbor Barry",
   roles: "director, editor, producer"
 };
 
 const EXAMPLE_2: Film = {
-  imagePath: "src/assets/img_1.png",
+  imagePath: img1,
   title: "My Morning Coffee",
   roles: "director, producer"
 };
 
 const EXAMPLE_3: Film = {
-  imagePath: "src/assets/img_2.png",
+  imagePath: img2,
   title: "The Ballet Teacher",
   roles: "producer"
 };
