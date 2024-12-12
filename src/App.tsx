@@ -54,8 +54,8 @@ function App() {
     };
 
     const fn = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") setFocus(focus => Math.floor(Math.min(focus + 1, films.length - 1)));
-      else if (e.key === "ArrowLeft") setFocus(focus => Math.floor(Math.max(focus - 1, 0)));
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") setFocus(focus => Math.floor(Math.min(focus + 1, films.length - 1)));
+      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") setFocus(focus => Math.floor(Math.max(focus - 1, 0)));
     };
     window.addEventListener("keydown", fn);
     window.addEventListener("wheel", onScroll);
