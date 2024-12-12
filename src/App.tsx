@@ -115,7 +115,8 @@ function FilmView({ film, hasDescription, isFocus }: { film: Film, hasDescriptio
       />
       {hasDescription &&
         <Flex direction={"column"} align={"end"} position={"absolute"} top="100%" right={"0"} pt={"1"}>
-          <Link href="https://www.google.com" color='indigo' underline={"always"}>{film.title}</Link>
+          <Link href="https://www.google.com" color='indigo' underline={"always"}
+                target="_blank" rel="noopener noreferrer">{film.title}</Link>
           <Text>{film.roles}</Text>
           <Text>{"apr 2022"}</Text>
         </Flex>
