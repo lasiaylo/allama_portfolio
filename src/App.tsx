@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Box, Container, Flex, Link, Text, Theme } from "@radix-ui/themes";
 import "@radix-ui/themes/styles.css";
 import "./App.css";
@@ -37,7 +37,6 @@ function clamp(val: number, min: number, max: number) {
 
 function App() {
   const [focus, setFocus] = useState(0);
-  const [loadIndex, setLoadIndex] = useState(0);
   const films = FILMS.map((film, idx) => ({
     ...film,
     idx: idx
@@ -63,7 +62,6 @@ function App() {
     };
   }, []);
 
-  const focusFilm = films[idx];
   return (
     <Theme>
       <Container height={"calc(100vh - 8px)"} maxWidth={"calc(100vw - 8px)"} p={"2"} overflowY={"clip"}>
@@ -103,7 +101,7 @@ type Film = {
 }
 
 function FilmView({ film, hasDescription, isFocus }: { film: Film, hasDescription: boolean, isFocus?: boolean }) {
-  const { imagePath, title, roles } = film;
+  const { imagePath, title,  } = film;
   return (
     <Flex direction="column" position={"relative"} width={isFocus ? "550px" : "170px"} flexShrink={"0"} align={"end"}>
       <img
@@ -122,15 +120,5 @@ function FilmView({ film, hasDescription, isFocus }: { film: Film, hasDescriptio
     </Flex>
   );
 }
-
-function getRandomColor() {
-  var letters = "0123456789ABCDEF";
-  var color = "#";
-  for (var i = 0; i < 6; i++) {
-    color += letters[Math.floor(Math.random() * 16)];
-  }
-  return color;
-}
-
 
 export default App;
