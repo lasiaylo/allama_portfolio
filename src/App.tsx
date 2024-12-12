@@ -66,7 +66,7 @@ function App() {
   const focusFilm = films[idx];
   return (
     <Theme>
-      <Container height={"calc(100vh - 24px)"} maxWidth={"calc(100vw - 24px)"} p={"3"}>
+      <Container height={"calc(100vh - 8px)"} maxWidth={"calc(100vw - 8px)"} p={"2"} overflowY={'clip'}>
         <Flex height={"100%"} direction={"column"} justify={"between"}>
           <Flex justify={"between"} width={"550px"}>
             <Text>allamaprabhu's movies</Text>
@@ -76,15 +76,10 @@ function App() {
             <Flex gap={"3"} align={"end"} overflowX={"clip"}>
               <Box position={"relative"}>
                 <FilmView film={films[idx]} hasDescription={true} isFocus={true} />
-                <Flex direction={"column"} align={"end"} position={"absolute"} right={"0"}>
-                  <Text>{focusFilm.title}</Text>
-                  <Text>{focusFilm.roles}</Text>
-                  <Text>{"apr 2022"}</Text>
-                </Flex>
               </Box>
               {after.map(film => <FilmView film={film} hasDescription={true} />)}
             </Flex>
-            {before.map(film => <FilmView film={film} />)}
+            {before.map(film => <FilmView film={film} hasDescription={false} />)}
           </Flex>
         </Flex>
 
@@ -118,7 +113,7 @@ function FilmView({ film, hasDescription, isFocus }: { film: Film, hasDescriptio
         width={"100%"}
       />
       {hasDescription &&
-        <Flex direction={"column"} align={"end"} position={"absolute"} top="100%" right={"0"}>
+        <Flex direction={"column"} align={"end"} position={"absolute"} top="100%" right={"0"} pt={"1"}>
           <Text>{film.title}</Text>
               <Text>{film.roles}</Text>
               <Text>{"apr 2022"}</Text>
