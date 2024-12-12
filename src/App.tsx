@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Container, Flex, Text, Theme } from "@radix-ui/themes";
+import { Box, Container, Flex, Link, Text, Theme } from "@radix-ui/themes";
 import "@radix-ui/themes/styles.css";
 import "./App.css";
 import classNames from "classnames";
@@ -66,7 +66,7 @@ function App() {
   const focusFilm = films[idx];
   return (
     <Theme>
-      <Container height={"calc(100vh - 8px)"} maxWidth={"calc(100vw - 8px)"} p={"2"} overflowY={'clip'}>
+      <Container height={"calc(100vh - 8px)"} maxWidth={"calc(100vw - 8px)"} p={"2"} overflowY={"clip"}>
         <Flex height={"100%"} direction={"column"} justify={"between"}>
           <Flex justify={"between"} width={"550px"}>
             <Text>allamaprabhu's movies</Text>
@@ -114,9 +114,9 @@ function FilmView({ film, hasDescription, isFocus }: { film: Film, hasDescriptio
       />
       {hasDescription &&
         <Flex direction={"column"} align={"end"} position={"absolute"} top="100%" right={"0"} pt={"1"}>
-          <Text>{film.title}</Text>
-              <Text>{film.roles}</Text>
-              <Text>{"apr 2022"}</Text>
+          <Link href="https://www.google.com" color='indigo' underline={"always"}>{film.title}</Link>
+          <Text>{film.roles}</Text>
+          <Text>{"apr 2022"}</Text>
         </Flex>
       }
     </Flex>
