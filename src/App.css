@@ -7,17 +7,9 @@ body {
   overflow: clip;
 }
 
-/*.rt-Flex {*/
-/*  outline: solid 1px black*/
-/*}*/
-
-/*.rt-Grid {*/
-/*  outline: dashed 2px deepskyblue;*/
-/*}*/
-
-/*.rt-Container {*/
-/*  outline: solid 2px lightgreen;*/
-/*}*/
+h1, h2 {
+  user-select: none;
+}
 
 .image {
   aspect-ratio: 16 / 9;
@@ -30,4 +22,15 @@ body {
 
 .grayscale {
   filter: grayscale(1)
+}
+
+.debug {
+  border: red dashed 1px;
+}
+
+
+ul {
+    list-style-type:none;
+    padding: 0;
+    margin: 0;
 }
