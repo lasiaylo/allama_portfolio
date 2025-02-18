@@ -7,7 +7,8 @@ body {
   overflow: clip;
 }
 
-h1, h2 {
+h1,
+h2 {
   user-select: none;
 }
 
@@ -21,16 +22,15 @@ h1, h2 {
 }
 
 .grayscale {
-  filter: grayscale(1)
+  filter: grayscale(1);
 }
 
 .debug {
   border: red dashed 1px;
 }
 
-
 ul {
-    list-style-type:none;
-    padding: 0;
-    margin: 0;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
 }
