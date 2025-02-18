@@ -1,22 +1,20 @@
-﻿import { Page } from "./App.tsx";
-import React from "react";
+﻿import { Page } from "../App.tsx";
 import { Box, Flex, Heading, Text } from "@radix-ui/themes";
 
-export function ExpandedView({ page }: { page: Page }) {
+export function PageView({ page }: { page: Page }) {
+  if (page == null) return;
   const { title, desc, imagePath, yearStart, yearEnd, roles } = page;
 
   return (
     <Flex
       className={"debug"}
       direction={"column"}
-      position={"absolute"}
-      top={"0"}
       ml={"auto"}
       mr={"auto"}
       width={"50%"}
-      height={"100%"}
       justify={"center"}
       align={"center"}
+      p={"4"}
     >
       <Flex position={"relative"} justify={"center"} align={"center"}>
         <img

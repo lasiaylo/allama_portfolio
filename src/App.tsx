@@ -1,22 +1,13 @@
 import React from "react";
-import {
-  Box,
-  Container,
-  Flex,
-  Heading,
-  Link,
-  Text,
-  Theme,
-} from "@radix-ui/themes";
+import { Box, Flex, Heading, Text, Theme } from "@radix-ui/themes";
 import "@radix-ui/themes/styles.css";
 import "./App.css";
-import classNames from "classnames";
 import img from "./assets/img.png";
 import img1 from "./assets/img_1.png";
 import img2 from "./assets/img_2.png";
-import { TabSelector } from "./TabSelector.tsx";
-import slugify from "slugify";
-import { ExpandedView } from "./ExpandedView.tsx";
+import { PageSelect } from "./components/PageSelect.tsx";
+import { Playground } from "./components/Playground.tsx";
+import type { Route } from "../.react-router/types/src/+types/App";
 
 const EXAMPLE_1: Page = {
   imagePath: img,
@@ -54,7 +45,7 @@ const EXAMPLE_4: Page = {
   href: "google.com",
 };
 
-const PAGES: Page[] = [
+export const PAGES: Page[] = [
   EXAMPLE_1,
   EXAMPLE_2,
   EXAMPLE_3,
@@ -74,12 +65,31 @@ export type Page = {
   yearStart?: number;
 };
 
-function App() {
-  const tabs = ["directing", "editing", "acting", "the al show"];
+export async function loader({ params }: Route.LoaderArgs) {
+  return {
+    tabs: ["directing", "editing", "acting", "the al show"],
+    pages: PAGES,
+    selectedPage: PAGES[0],
+  };
+}
+
+export async function clientLoader({
+  serverLoader,
+  params,
+}: Route.ClientLoaderArgs) {
+  const loadData = await serverLoader();
+  const res = {};
+  return { ...loadData, ...res };
+}
+
+// @ts-ignore
+export default function App({ loaderData }: Route.ComponentProps) {
+  const { tabs, pages, selectedPage } = loaderData;
+
   return (
     <Theme>
-      <Flex width={"100vw"} height={"100vh"}>
-        <Container position="relative" m="5" flexGrow={"1"}>
+      <Flex className={"full"}>
+        <Flex m="5" className={"debug"} position="relative" flexGrow={"1"}>
           <Flex direction={"column"} maxWidth={"200px"}>
             <Heading as={"h1"}>allamaprabhu pattanashetty</Heading>
             <img
@@ -87,90 +97,19 @@ function App() {
               alt={"Allaprabhu picture"}
               width={"125"}
             />
-            {/*Convert to MarkDown*/}
             <Text>New York based director, editor, and actor.</Text>
             <Text>
               He also co-founded and runs 52Films, a film collective set on
               producing a new film every week
             </Text>
           </Flex>
-          <Flex
-            direction={"column"}
-            position={"absolute"}
-            right={"0"}
-            top={"20%"}
-          >
-            <TabSelector
-              tabs={tabs.map((tab) => ({
-                href: slugify(tab, { replacement: "-", lower: true }),
-                label: tab.toUpperCase(),
-              }))}
-            />
-            <TabSelector
-              tabs={PAGES.map((page) => ({
-                href: `#${slugify(page.title, { replacement: "-", lower: true })}`,
-                label: page.title.toLowerCase(),
-              }))}
-            />
-          </Flex>
-          <ExpandedView page={PAGES[0]} />
+          <Playground pages={pages} selectedPage={selectedPage} />
+          <PageSelect tabs={tabs} pages={pages} />
           <Box position={"absolute"} bottom="0" right={"0"}>
-            allama123@gmail
+            <Text>allama123@gmail</Text>
           </Box>
-        </Container>
+        </Flex>
       </Flex>
     </Theme>
   );
 }
-
-function FilmView({
-  film,
-  hasDescription,
-  isFocus,
-}: {
-  film: Page;
-  hasDescription: boolean;
-  isFocus?: boolean;
-}) {
-  const { imagePath, title } = film;
-  return (
-    <Flex
-      direction="column"
-      position={"relative"}
-      width={isFocus ? "550px" : "170px"}
-      flexShrink={"0"}
-      align={"end"}
-    >
-      <img
-        className={classNames("image", { grayscale: !isFocus })}
-        src={imagePath}
-        alt={`${title} thumbnail`}
-        width={"100%"}
-      />
-      {hasDescription && (
-        <Flex
-          direction={"column"}
-          align={"end"}
-          position={"absolute"}
-          top="100%"
-          right={"0"}
-          pt={"1"}
-        >
-          <Link
-            href="https://www.google.com"
-            color="indigo"
-            underline={"always"}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {film.title}
-          </Link>
-          <Text>{film.roles}</Text>
-          <Text>{"apr 2022"}</Text>
-        </Flex>
-      )}
-    </Flex>
-  );
-}
-
-export default App;

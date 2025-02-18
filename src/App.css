@@ -2,13 +2,15 @@ body {
   /*background-color: color(display-p3 0.067 0.067 0.074);*/
   overscroll-behavior: none;
   overflow: clip;
+  margin: 0;
 }
 #root {
   overflow: clip;
 }
 
 h1,
-h2 {
+h2,
+.no-select {
   user-select: none;
 }
 
@@ -27,6 +29,15 @@ h2 {
 
 .debug {
   border: red dashed 1px;
+}
+
+.full {
+  width: 100vw;
+  height: 100vh;
+}
+
+.page-select {
+  text-align: end;
 }
 
 ul {
