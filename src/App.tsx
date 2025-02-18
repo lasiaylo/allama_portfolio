@@ -8,6 +8,8 @@ import img2 from "./assets/img_2.png";
 import { PageSelect } from "./components/PageSelect.tsx";
 import { Playground } from "./components/Playground.tsx";
 import type { Route } from "../.react-router/types/src/+types/App";
+import { redirect } from "react-router";
+import { slug } from "./Util/slugUtil.ts";
 
 const EXAMPLE_1: Page = {
   imagePath: img,
@@ -66,8 +68,15 @@ export type Page = {
 };
 
 export async function loader({ params }: Route.LoaderArgs) {
+  const { tab, page } = params;
+  const tabs = ["directing", "editing", "acting", "the al show"];
+  const fTabs = tabs.map(slug);
+  if (tab !== undefined && !fTabs.includes(tab)) {
+    return redirect("/");
+  }
+
   return {
-    tabs: ["directing", "editing", "acting", "the al show"],
+    tabs: tabs,
     pages: PAGES,
     selectedPage: PAGES[0],
   };
@@ -83,8 +92,10 @@ export async function clientLoader({
 }
 
 // @ts-ignore
-export default function App({ loaderData }: Route.ComponentProps) {
+export default function App({ loaderData, params }: Route.ComponentProps) {
+  const { tab, page } = params;
   const { tabs, pages, selectedPage } = loaderData;
+  const currTab = tab ?? tabs[0];
 
   return (
     <Theme>
@@ -103,8 +114,13 @@ export default function App({ loaderData }: Route.ComponentProps) {
               producing a new film every week
             </Text>
           </Flex>
-          <Playground pages={pages} selectedPage={selectedPage} />
-          <PageSelect tabs={tabs} pages={pages} />
+          <Playground pages={pages} currPage={selectedPage} />
+          <PageSelect
+            tabs={tabs}
+            pages={pages}
+            currTab={currTab}
+            currPage={page}
+          />
           <Box position={"absolute"} bottom="0" right={"0"}>
             <Text>allama123@gmail</Text>
           </Box>

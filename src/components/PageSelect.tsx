@@ -1,11 +1,21 @@
 import React, { ReactNode } from "react";
 import { Box, Flex } from "@radix-ui/themes";
 import { Page } from "../App.tsx";
-import slugify from "slugify";
 import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
 import { NavLink } from "react-router";
+import { slug } from "../Util/slugUtil.ts";
 
-export function PageSelect({ tabs, pages }: { tabs: string[]; pages: Page[] }) {
+export function PageSelect({
+  tabs,
+  pages,
+  currTab,
+}: {
+  tabs: string[];
+  pages: Page[];
+  currTab: string | undefined;
+  currPage: string | undefined;
+}) {
+  const prefix = currTab ? `/${currTab}` : "";
   return (
     <Flex
       className={"page-select"}
@@ -16,14 +26,14 @@ export function PageSelect({ tabs, pages }: { tabs: string[]; pages: Page[] }) {
     >
       <TabSelector
         tabs={tabs.map((tab) => ({
-          to: `/${slugify(tab, { replacement: "-", lower: true })}`,
+          to: `/${slug(tab)}`,
           label: tab.toUpperCase(),
         }))}
       />
       <Box pt={"5"}>
         <TabSelector
           tabs={pages.map((page) => ({
-            to: `#${slugify(page.title, { replacement: "-", lower: true })}`,
+            to: `${prefix}/${slug(page.title)}`,
             label: page.title.toLowerCase(),
           }))}
         />

@@ -4,10 +4,10 @@ import { Page } from "../App.tsx";
 
 export function Playground({
   pages,
-  selectedPage,
+  currPage,
 }: {
   pages: Page[];
-  selectedPage: Page;
+  currPage: Page;
 }) {
   return (
     <Flex
@@ -19,7 +19,7 @@ export function Playground({
       justify={"center"}
       align={"center"}
     >
-      <PageView page={selectedPage} />
+      <PageView page={currPage} />
     </Flex>
   );
 }
