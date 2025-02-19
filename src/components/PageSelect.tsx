@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react";
+import { ReactNode } from "react";
 import { Box, Flex } from "@radix-ui/themes";
 import { Page } from "../App.tsx";
 import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
@@ -13,7 +13,6 @@ export function PageSelect({
   tabs: string[];
   pages: Page[] | undefined;
   currTab: string | undefined;
-  currPage: number | undefined;
 }) {
   const p: Page[] = pages ?? [];
   const prefix = currTab ? `/${currTab}` : "";
