@@ -1,4 +1,4 @@
-import { Page } from "./App.tsx";
+import { Page } from "./page";
 import img from "./assets/img.png";
 import img1 from "./assets/img_1.png";
 import img2 from "./assets/img_2.png";
@@ -49,10 +49,10 @@ const PAGES: Page[] = [
   EXAMPLE_3,
 ];
 
-export async function FetchTabs() {
+export function FetchTabs() {
   return ["directing", "editing", "acting", "the al show"];
 }
 
-export async function FetchPages() {
+export function FetchPages() {
   return PAGES;
 }

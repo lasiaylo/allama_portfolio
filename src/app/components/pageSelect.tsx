@@ -1,9 +1,8 @@
 import { ReactNode } from "react";
 import { Box, Flex } from "@radix-ui/themes";
-import { Page } from "../App.tsx";
+import { Page } from "../page";
 import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
-import { NavLink } from "react-router";
-import { slug } from "../Util/slugUtil.ts";
+import { slug } from "@/app/util/slugUtil";
 
 export function PageSelect({
   tabs,
@@ -73,7 +72,7 @@ function SelectorItem({
   return (
     <Item>
       <Link className="NavigationMenuLink" href={href}>
-        <NavLink to={href}>{children}</NavLink>
+        {children}
       </Link>
     </Item>
   );

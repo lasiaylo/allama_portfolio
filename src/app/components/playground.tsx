@@ -1,4 +1,4 @@
-import { PageView } from "./PageView.tsx";
+import { PageView } from "./pageView.tsx";
 import { Flex } from "@radix-ui/themes";
 import { Page } from "../App.tsx";
 
