@@ -23,8 +23,8 @@ export function PageView({ page }: { page: Page }) {
             className={"image"}
             src={imagePath}
             alt={`${title} preview`}
-            height={"125"}
-            width={"125"}
+            height={"300"}
+            width={"500"}
           />
           <Box position={"absolute"}>
             <Heading as={"h2"}>{page.title}</Heading>
