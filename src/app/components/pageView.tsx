@@ -1,5 +1,6 @@
-﻿import { Page } from "../App.tsx";
-import { Box, Flex, Heading, Text } from "@radix-ui/themes";
+﻿import { Box, Flex, Heading, Text } from "@radix-ui/themes";
+import Image from "next/image";
+import { Page } from "@/app/page";
 
 export function PageView({ page }: { page: Page }) {
   if (page == null) return;
@@ -18,11 +19,12 @@ export function PageView({ page }: { page: Page }) {
     >
       <a href="google.com">
         <Flex position={"relative"} justify={"center"} align={"center"}>
-          <img
+          <Image
             className={"image"}
             src={imagePath}
             alt={`${title} preview`}
-            width={"100%"}
+            height={"125"}
+            width={"125"}
           />
           <Box position={"absolute"}>
             <Heading as={"h2"}>{page.title}</Heading>

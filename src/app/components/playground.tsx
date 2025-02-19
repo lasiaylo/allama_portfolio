@@ -1,6 +1,6 @@
-import { PageView } from "./pageView.tsx";
 import { Flex } from "@radix-ui/themes";
-import { Page } from "../App.tsx";
+import { Page } from "@/app/page";
+import { PageView } from "@/app/components/pageView";
 
 export function Playground({
   pages,
@@ -9,7 +9,6 @@ export function Playground({
   pages: Page[];
   currPage: number;
 }) {
-  console.log("yyyyyyy", pages, currPage);
   return (
     <Flex
       className={"no-select"}

@@ -4,6 +4,7 @@ import "./App.css";
 import { PageSelect } from "@/app/components/pageSelect";
 import { Playground } from "@/app/components/playground";
 import { FetchTabs, FetchPages } from "./contentful";
+import Image from "next/image";
 
 export type Page = {
   imagePath: string;
@@ -30,7 +31,7 @@ function fn() {
 
 export default function Page() {
   const loaderData = fn();
-  const { tabs, pages, currPage, currTab } = loaderData;
+  const { tabs, pages, currTab } = loaderData;
 
   return (
     <Theme>
@@ -38,9 +39,10 @@ export default function Page() {
         <Flex m="5" className={"debug"} position="relative" flexGrow={"1"}>
           <Flex direction={"column"} maxWidth={"200px"}>
             <Heading as={"h1"}>allamaprabhu pattanashetty</Heading>
-            <img
-              src={"assets/al.png"}
+            <Image
+              src={"/al.png"}
               alt={"Allaprabhu picture"}
+              height={"125"}
               width={"125"}
             />
             <Text>New York based director, editor, and actor.</Text>

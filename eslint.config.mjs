@@ -12,7 +12,8 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
-  eslintConfigPrettier
+  { files: ["src/**/*.{js,jsx, ts, tsx}"] },
+  eslintConfigPrettier,
 ];
 
 export default eslintConfig;

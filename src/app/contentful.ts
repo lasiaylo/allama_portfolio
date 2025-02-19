@@ -1,10 +1,7 @@
 import { Page } from "./page";
-import img from "./assets/img.png";
-import img1 from "./assets/img_1.png";
-import img2 from "./assets/img_2.png";
 
 const EXAMPLE_1: Page = {
-  imagePath: img,
+  imagePath: "/img.png",
   title: "My Neighbor Barry",
   desc: "A very elaborate description that can possibly go over many many many many lines. Look how long this goes, hoooo weeee.",
   yearEnd: 2020,
@@ -13,7 +10,7 @@ const EXAMPLE_1: Page = {
 };
 
 const EXAMPLE_2: Page = {
-  imagePath: img1,
+  imagePath: "/img_1.png",
   title: "My Morning Coffee",
   desc: "A short description",
   yearEnd: 2024,
@@ -22,7 +19,7 @@ const EXAMPLE_2: Page = {
 };
 
 const EXAMPLE_3: Page = {
-  imagePath: img2,
+  imagePath: "/img_2.png",
   title: "The Ballet Teacher",
   desc: "A description that can possibly go over many many lines.",
   yearEnd: 2021,
@@ -31,7 +28,7 @@ const EXAMPLE_3: Page = {
 };
 
 const EXAMPLE_4: Page = {
-  imagePath: img2,
+  imagePath: "../assets/img_2.png",
   title: "A very normal seeming man",
   desc: "A description that can possibly go over many many lines.",
   yearEnd: 2021,
