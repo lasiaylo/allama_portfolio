@@ -9,8 +9,7 @@ body {
 }
 
 h1,
-h2,
-.no-select {
+h2 {
   user-select: none;
 }
 

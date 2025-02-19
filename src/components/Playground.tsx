@@ -7,8 +7,9 @@ export function Playground({
   currPage,
 }: {
   pages: Page[];
-  currPage: Page;
+  currPage: number;
 }) {
+  console.log("yyyyyyy", pages, currPage);
   return (
     <Flex
       className={"no-select"}
@@ -19,7 +20,7 @@ export function Playground({
       justify={"center"}
       align={"center"}
     >
-      <PageView page={currPage} />
+      <PageView page={pages[currPage]} />
     </Flex>
   );
 }

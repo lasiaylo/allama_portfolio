@@ -16,18 +16,20 @@ export function PageView({ page }: { page: Page }) {
       align={"center"}
       p={"4"}
     >
-      <Flex position={"relative"} justify={"center"} align={"center"}>
-        <img
-          className={"image"}
-          src={imagePath}
-          alt={`${title} preview`}
-          width={"100%"}
-        />
-        <Box position={"absolute"}>
-          <Heading as={"h2"}>{page.title}</Heading>
-        </Box>
-      </Flex>
-      <Flex pt="4" gap="5">
+      <a href="google.com">
+        <Flex position={"relative"} justify={"center"} align={"center"}>
+          <img
+            className={"image"}
+            src={imagePath}
+            alt={`${title} preview`}
+            width={"100%"}
+          />
+          <Box position={"absolute"}>
+            <Heading as={"h2"}>{page.title}</Heading>
+          </Box>
+        </Flex>
+      </a>
+      <Flex pt="4" gap="5" width={"100%"}>
         <Flex direction={"column"} gap={"3"}>
           <Text>
             {yearStart == null ? yearEnd : `${yearStart} - ${yearEnd}`}
@@ -38,7 +40,9 @@ export function PageView({ page }: { page: Page }) {
             ))}
           </ul>
         </Flex>
-        <Text>{desc}</Text>
+        <Box>
+          <Text>{desc}</Text>
+        </Box>
       </Flex>
     </Flex>
   );

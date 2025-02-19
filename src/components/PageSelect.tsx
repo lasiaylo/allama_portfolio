@@ -11,10 +11,11 @@ export function PageSelect({
   currTab,
 }: {
   tabs: string[];
-  pages: Page[];
+  pages: Page[] | undefined;
   currTab: string | undefined;
-  currPage: string | undefined;
+  currPage: number | undefined;
 }) {
+  const p: Page[] = pages ?? [];
   const prefix = currTab ? `/${currTab}` : "";
   return (
     <Flex
@@ -32,7 +33,7 @@ export function PageSelect({
       />
       <Box pt={"5"}>
         <TabSelector
-          tabs={pages.map((page) => ({
+          tabs={p.map((page) => ({
             to: `${prefix}/${slug(page.title)}`,
             label: page.title.toLowerCase(),
           }))}

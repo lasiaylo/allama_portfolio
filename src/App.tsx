@@ -77,8 +77,6 @@ export async function loader({ params }: Route.LoaderArgs) {
 
   return {
     tabs: tabs,
-    pages: PAGES,
-    selectedPage: PAGES[0],
   };
 }
 
@@ -87,9 +85,13 @@ export async function clientLoader({
   params,
 }: Route.ClientLoaderArgs) {
   const loadData = await serverLoader();
-  const res = {};
+  const res = {
+    pages: PAGES,
+    selectedPage: PAGES.findIndex((p) => slug(p.title) === params.page),
+  };
   return { ...loadData, ...res };
 }
+clientLoader.hydrate = true as const;
 
 // @ts-ignore
 export default function App({ loaderData, params }: Route.ComponentProps) {
@@ -114,7 +116,7 @@ export default function App({ loaderData, params }: Route.ComponentProps) {
               producing a new film every week
             </Text>
           </Flex>
-          <Playground pages={pages} currPage={selectedPage} />
+          {pages && <Playground pages={pages} currPage={selectedPage} />}
           <PageSelect
             tabs={tabs}
             pages={pages}
