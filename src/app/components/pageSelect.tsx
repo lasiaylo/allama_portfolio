@@ -5,7 +5,11 @@ import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
 import NextLink from "next/link";
 import { slug } from "@/app/util/slugUtil";
 
-const PATH = "/portfolio/";
+const PATH = "/p/";
+
+export function GetPageHref(page: PageData) {
+  return `#${slug(page.title)}`;
+}
 
 export function PageSelect({
   tabs,
@@ -32,7 +36,7 @@ export function PageSelect({
       <Box pt={"5"}>
         <TabSelector
           tabs={p.map((page) => ({
-            to: `#${slug(page.title)}`,
+            to: GetPageHref(page),
             label: page.title.toLowerCase(),
           }))}
         />

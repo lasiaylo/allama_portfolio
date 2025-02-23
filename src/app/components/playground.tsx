@@ -3,8 +3,9 @@
 import { Flex } from "@radix-ui/themes";
 import { PageData } from "@/app/page";
 import Image from "next/image";
-import { PageSelect } from "@/app/components/pageSelect";
+import { GetPageHref, PageSelect } from "@/app/components/pageSelect";
 import React from "react";
+import NextLink from "next/link";
 
 export function Playground({
   tabNames,
@@ -34,15 +35,17 @@ export function Playground({
 function Scatter({ pages }: { pages: PageData[] }) {
   return (
     <Flex className={"debug-red"} gap={"8"} wrap={"wrap"}>
-      {pages.map((p, i) => (
-        <Image
-          className={"image"}
-          key={i}
-          src={p.previewImage.url}
-          alt={`${p.title} thumbnail`}
-          height={"150"}
-          width={"250"}
-        />
+      {pages.map((page, i) => (
+        <NextLink href={GetPageHref(page)} prefetch={true}>
+          <Image
+            className={"image"}
+            key={i}
+            src={page.previewImage.url}
+            alt={`${page.title} thumbnail`}
+            height={"150"}
+            width={"250"}
+          />
+        </NextLink>
       ))}
     </Flex>
   );
