@@ -19,8 +19,6 @@ const PAGE_FIELDS = `
 `;
 
 async function fetchGraphQL(query, preview = false) {
-  console.log("TTT", process.env);
-  console.log("token", process.env.CONTENTFUL_ACCESS_TOKEN);
   return fetch(
     `https://graphql.contentful.com/content/v1/spaces/${process.env.CONTENTFUL_SPACE_ID}`,
     {
@@ -43,15 +41,25 @@ async function fetchGraphQL(query, preview = false) {
   ).then((response) => response.json());
 }
 
-function extract(response) {
-  return response?.data?.knowledgeArticleCollection?.items;
+export async function FetchPersonalInfo() {
+  const res = await fetchGraphQL(
+    `query {
+      personalInfoCollection(limit: 1) {
+        items {
+          name
+          profilePic {
+            url
+          }
+          description
+          contactEmail
+        }
+      }
+  }`,
+  );
+  return res?.data?.personalInfoCollection?.items[0];
 }
 
-function extractArticleEntries(fetchResponse) {
-  return fetchResponse?.data?.pageCollection?.items;
-}
-
-export async function GetAllTabs() {
+export async function FetchTabs() {
   const res = await fetchGraphQL(
     `query {
       tabCollection {
@@ -70,12 +78,12 @@ export async function GetAllTabs() {
     }
     `,
   );
-  return res;
+  return res?.data?.tabCollection?.items;
 }
 
-// ["r6dErGWsmAdhd04U2MTmB", "68WAwkuW1cL1ZHI3r6XZQ9", "5b3iNhKKkoxMvIAu6OXeOY"]
+// ["r6dErGWsmAdhd04U2MTmBx", "68WAwkuW1cL1ZHI3r6XZQ9", "5b3iNhKKkoxMvIAu6OXeOY"]
 
-export async function GetArticles(ids: string[]) {
+export async function GetArticles(ids) {
   const articles = await fetchGraphQL(
     `query {
       pageCollection(
@@ -105,5 +113,5 @@ export async function GetArticles(ids: string[]) {
       }
     }`,
   );
-  return extractArticleEntries(articles);
+  return res?.data?.pagesColelction?.items;
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./page.css";
 import React from "react";
@@ -7,18 +6,8 @@ import { Box, Flex, Heading, Text, Theme } from "@radix-ui/themes";
 import Image from "next/image";
 import { PageView } from "@/app/components/pageView";
 import { PageSelect } from "@/app/components/pageSelect";
-import { FetchPages, FetchTabs } from "@/app/contentful";
-import { GetAllTabs } from "@/lib/contentful";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { FetchPages } from "@/app/contentful";
+import { FetchPersonalInfo, FetchTabs } from "@/lib/contentful";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -26,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 function fn() {
-  const tabs = FetchTabs();
+  const tabs = ["directing", "editing", "acting", "the al show"];
   const pages = FetchPages();
   return {
     tabs: tabs,
@@ -46,35 +35,34 @@ export default async function RootLayout({
   params: Promise<{ slug: string }>;
 }>) {
   const loaderData = fn();
-  const { tabs, pages, currTab } = loaderData;
-  const res = await params;
-  const tas = await GetAllTabs();
-  console.log("tabs", tas);
+  const { pages } = loaderData;
+  const tab = await FetchTabs();
+
+  const tabNames = tab.map((t) => t.name);
+
+  const { name, description, contactEmail, profilePic } =
+    await FetchPersonalInfo();
 
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>
         <Theme>
           <Flex className={"full"}>
             <Flex m="5" className={"debug"} position="relative" flexGrow={"1"}>
               <Flex direction={"column"} maxWidth={"200px"}>
-                <Heading as={"h1"}>allamaprabhu pattanashetty</Heading>
+                <Heading as={"h1"}>{name}</Heading>
                 <Image
-                  src={"/al.png"}
-                  alt={"Allaprabhu picture"}
+                  src={profilePic.url}
+                  alt={"Allamaprabhu picture"}
                   height={"125"}
                   width={"125"}
                 />
-                <Text>New York based director, editor, and actor.</Text>
-                <Text>
-                  He also co-founded and runs 52Films, a film collective set on
-                  producing a new film every week
-                </Text>
+                <Text>{description}</Text>
               </Flex>
-              <PageSelect tabs={tabs} pages={pages} />
+              <PageSelect tabs={tabNames} pages={pages} />
               {children}
               <Box position={"absolute"} bottom="0" right={"0"}>
-                <Text>allama123@gmail</Text>
+                <Text>{contactEmail}</Text>
               </Box>
             </Flex>
           </Flex>
