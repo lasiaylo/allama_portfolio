@@ -1,14 +1,14 @@
 ﻿import { Box, Flex, Heading, Text } from "@radix-ui/themes";
 import Image from "next/image";
-import { Page } from "@/app/page";
+import { PageData } from "@/app/page";
 
-export function PageView({ page }: { page: Page }) {
+export function PageView({ page }: { page: PageData }) {
   if (page == null) return;
   const { title, desc, imagePath, yearStart, yearEnd, roles } = page;
 
   return (
     <Flex
-      className={"debug"}
+      className={"debug-red"}
       direction={"column"}
       ml={"auto"}
       mr={"auto"}

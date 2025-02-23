@@ -1,14 +1,16 @@
+"use client";
+
 import { Flex } from "@radix-ui/themes";
-import { Page } from "@/app/page";
+import { PageData } from "@/app/page";
 import Image from "next/image";
 
-export function Playground({ pages }: { pages: Page[]; currPage: number }) {
+export function Playground({ pages }: { pages: PageData[] }) {
+  console.log("PLAYGROUND");
   return (
     <Flex
-      className={"no-select"}
-      position={"absolute"}
-      width={"100%"}
-      height={"100%"}
+      className={"debug-blue"}
+      // width={"100%"}
+      // height={"100%"}
       top={"0"}
       justify={"center"}
       align={"center"}
@@ -18,14 +20,14 @@ export function Playground({ pages }: { pages: Page[]; currPage: number }) {
   );
 }
 
-function Scatter({ pages }: { pages: Page[] }) {
+function Scatter({ pages }: { pages: PageData[] }) {
   return (
-    <Flex className={"debug"} gap={"8"} wrap={"wrap"}>
+    <Flex className={"debug-red"} gap={"8"} wrap={"wrap"}>
       {pages.map((p, i) => (
         <Image
           className={"image"}
           key={i}
-          src={p.imagePath}
+          src={p.previewImage.url}
           alt={`${p.title} thumbnail`}
           height={"150"}
           width={"250"}

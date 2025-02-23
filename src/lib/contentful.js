@@ -81,8 +81,40 @@ export async function FetchTabs() {
   return res?.data?.tabCollection?.items;
 }
 
-// ["r6dErGWsmAdhd04U2MTmBx", "68WAwkuW1cL1ZHI3r6XZQ9", "5b3iNhKKkoxMvIAu6OXeOY"]
+export async function FetchPages(tabName) {
+  const res = await fetchGraphQL(
+    `query {
+    tabCollection(limit: 1, where: {name: "${tabName}"}) {
+    items {
+      pagesCollection {
+        items {
+          title
+          description
+          yearFinished
+          roles
+          previewImage {
+            url
+            width
+            height
+          }
+          previewVideo {
+            url
+            width
+            height
+          }
+          link
+        }
+      }
+    }
+  }
+}
+    `,
+  );
+  return res?.data?.tabCollection?.items[0].pagesCollection.items;
+}
 
+// ["r6dErGWsmAdhd04U2MTmBx", "68WAwkuW1cL1ZHI3r6XZQ9", "5b3iNhKKkoxMvIAu6OXeOY"]
+//
 export async function GetArticles(ids) {
   const articles = await fetchGraphQL(
     `query {

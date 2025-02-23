@@ -26,8 +26,14 @@ h2 {
   filter: grayscale(1);
 }
 
-.debug {
+.debug-red {
   border: red dashed 1px;
+}
+.debug-blue {
+  border: blue dashed 1px;
+}
+.debug-green {
+  border: green dashed 1px;
 }
 
 .full {

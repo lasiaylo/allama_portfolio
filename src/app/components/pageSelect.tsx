@@ -1,6 +1,6 @@
 import React, { ReactNode } from "react";
 import { Box, Flex } from "@radix-ui/themes";
-import { Page } from "../page";
+import { PageData } from "../page";
 import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
 import NextLink from "next/link";
 import { slug } from "@/app/util/slugUtil";
@@ -12,10 +12,9 @@ export function PageSelect({
   pages,
 }: {
   tabs: string[];
-  pages: Page[] | undefined;
-  currTab: string | undefined;
+  pages: PageData[] | undefined;
 }) {
-  const p: Page[] = pages ?? [];
+  const p: PageData[] = pages ?? [];
   return (
     <Flex
       className={"page-select"}
@@ -72,8 +71,10 @@ function SelectorItem({
 }) {
   return (
     <Item>
-      <Link className="NavigationMenuLink">
-        <NextLink href={href}>{children}</NextLink>
+      <Link asChild className="NavigationMenuLink">
+        <NextLink href={href} prefetch={true}>
+          {children}
+        </NextLink>
       </Link>
     </Item>
   );
