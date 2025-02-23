@@ -4,11 +4,7 @@ import "./page.css";
 import React from "react";
 import { Box, Flex, Heading, Text, Theme } from "@radix-ui/themes";
 import Image from "next/image";
-import { PageView } from "@/app/components/pageView";
-import { PageSelect } from "@/app/components/pageSelect";
 import { FetchPersonalInfo, FetchTabNames } from "@/lib/contentful";
-import { slug } from "@/app/util/slugUtil";
-import { FetchFakePages } from "@/app/contentful";
 
 export const metadata: Metadata = {
   title: "Create Next App",

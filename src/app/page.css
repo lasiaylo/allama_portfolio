@@ -10,7 +10,7 @@ body {
 
 h1,
 h2,
-no-select {
+.no-select {
   user-select: none;
 }
 
@@ -37,12 +37,13 @@ no-select {
   border: green dashed 1px;
 }
 
-.peephole {
-  pointer-events: none;
-  position: absolute;
-  inset: -1px;
-  opacity: 1;
-  transition: opacity 300ms;
+.spotlight {
+  user-select: none;
+  z-index: -1;
+}
+
+.scatter {
+  z-index: -2;
 }
 
 .full {
