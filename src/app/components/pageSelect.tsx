@@ -1,20 +1,21 @@
-import { ReactNode } from "react";
+import React, { ReactNode } from "react";
 import { Box, Flex } from "@radix-ui/themes";
 import { Page } from "../page";
 import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
+import NextLink from "next/link";
 import { slug } from "@/app/util/slugUtil";
+
+const PATH = "/portfolio/";
 
 export function PageSelect({
   tabs,
   pages,
-  currTab,
 }: {
   tabs: string[];
   pages: Page[] | undefined;
   currTab: string | undefined;
 }) {
   const p: Page[] = pages ?? [];
-  const prefix = currTab ? `/${currTab}` : "";
   return (
     <Flex
       className={"page-select"}
@@ -25,14 +26,14 @@ export function PageSelect({
     >
       <TabSelector
         tabs={tabs.map((tab) => ({
-          to: `/${slug(tab)}`,
+          to: `${PATH}${slug(tab)}`,
           label: tab.toUpperCase(),
         }))}
       />
       <Box pt={"5"}>
         <TabSelector
           tabs={p.map((page) => ({
-            to: `${prefix}/${slug(page.title)}`,
+            to: `#${slug(page.title)}`,
             label: page.title.toLowerCase(),
           }))}
         />
@@ -71,8 +72,8 @@ function SelectorItem({
 }) {
   return (
     <Item>
-      <Link className="NavigationMenuLink" href={href}>
-        {children}
+      <Link className="NavigationMenuLink">
+        <NextLink href={href}>{children}</NextLink>
       </Link>
     </Item>
   );

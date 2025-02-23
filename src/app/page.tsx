@@ -1,10 +1,10 @@
 import { Box, Flex, Heading, Text, Theme } from "@radix-ui/themes";
 import "@radix-ui/themes/styles.css";
-import "./App.css";
+import "./page.css";
 import { PageSelect } from "@/app/components/pageSelect";
-import { Playground } from "@/app/components/playground";
 import { FetchTabs, FetchPages } from "./contentful";
 import Image from "next/image";
+import { PageView } from "@/app/components/pageView";
 
 export type Page = {
   imagePath: string;
@@ -33,6 +33,15 @@ export default function Page() {
   const loaderData = fn();
   const { tabs, pages, currTab } = loaderData;
 
+  // const setTemp = useCallback((title?: string) => {
+  //   if (!title) {
+  //     setTempTitle("")
+  //     return;
+  //   }
+  //   setTempTitle(title);
+  // }, [setTempTitle])
+  return <div>things fall apart</div>;
+
   return (
     <Theme>
       <Flex className={"full"}>
@@ -47,11 +56,22 @@ export default function Page() {
             />
             <Text>New York based director, editor, and actor.</Text>
             <Text>
-              He also co-founded and runs 52Films, a film collective set on
+              He alspo co-founded and runs 52Films, a film collective set on
               producing a new film every week
             </Text>
           </Flex>
-          <Playground pages={pages} currPage={0} />
+          {/*<Playground pages={pages} currPage={0} />*/}
+          <Flex
+            className={"no-select"}
+            position={"absolute"}
+            width={"100%"}
+            height={"100%"}
+            top={"0"}
+            justify={"center"}
+            align={"center"}
+          >
+            <PageView page={pages[0]} />
+          </Flex>
           <PageSelect tabs={tabs} pages={pages} currTab={currTab} />
           <Box position={"absolute"} bottom="0" right={"0"}>
             <Text>allama123@gmail</Text>

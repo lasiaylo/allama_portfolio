@@ -65,3 +65,5 @@ dist-ssr
 *.sw?
 
 .react-router/
+
+.idea*
