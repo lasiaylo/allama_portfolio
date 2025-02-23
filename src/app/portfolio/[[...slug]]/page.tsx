@@ -1,27 +1,24 @@
 import "@radix-ui/themes/styles.css";
-import { FetchPages } from "@/lib/contentful";
+import { FetchPages, FetchTabNames } from "@/lib/contentful";
 import { PageData } from "@/app/page";
 import { Flex } from "@radix-ui/themes";
 import { Playground } from "@/app/components/playground";
+import { PageSelect } from "@/app/components/pageSelect";
+import React from "react";
 
 export default async function Page({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  // @ts-expect-error
+  const tabNames = (await FetchTabNames()).map((tab) => tab.name);
   const pages: PageData[] = (await FetchPages("Directing")).map(
     (page) => page as PageData,
   );
 
-  console.log("d", pages);
-  return <Playground pages={pages} />;
-
-  // const setTemp = useCallback((title?: string) => {
-  //   if (!title) {
-  //     setTempTitle("")
-  //     return;
-  //   }
-  //   setTempTitle(title);
-  // }, [setTempTitle])
+  return (
+    <Flex>
+      <Playground tabNames={tabNames} pages={pages} />
+    </Flex>
+  );
 }

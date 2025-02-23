@@ -6,7 +6,7 @@ import { Box, Flex, Heading, Text, Theme } from "@radix-ui/themes";
 import Image from "next/image";
 import { PageView } from "@/app/components/pageView";
 import { PageSelect } from "@/app/components/pageSelect";
-import { FetchPersonalInfo, FetchTabs } from "@/lib/contentful";
+import { FetchPersonalInfo, FetchTabNames } from "@/lib/contentful";
 import { slug } from "@/app/util/slugUtil";
 import { FetchFakePages } from "@/app/contentful";
 
@@ -22,14 +22,8 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: Promise<{ slug: string }>;
 }>) {
-  const res = await params;
-  const tabs = await FetchTabs();
-  const tabNames = tabs.map((t) => t.name);
-
   const { name, description, contactEmail, profilePic } =
     await FetchPersonalInfo();
-
-  const pages = FetchFakePages();
   return (
     <html lang="en">
       <body>
@@ -51,7 +45,6 @@ export default async function RootLayout({
                 />
                 <Text>{description}</Text>
               </Flex>
-              <PageSelect tabs={tabNames} pages={pages} />
               {children}
               <Box position={"absolute"} bottom="0" right={"0"}>
                 <Text>{contactEmail}</Text>

@@ -59,20 +59,12 @@ export async function FetchPersonalInfo() {
   return res?.data?.personalInfoCollection?.items[0];
 }
 
-export async function FetchTabs() {
+export async function FetchTabNames() {
   const res = await fetchGraphQL(
     `query {
       tabCollection {
         items {
           name
-          pagesCollection {
-            items {
-              sys {
-                id
-              }
-              title
-            }
-          }
         }
       }
     }
@@ -115,35 +107,35 @@ export async function FetchPages(tabName) {
 
 // ["r6dErGWsmAdhd04U2MTmBx", "68WAwkuW1cL1ZHI3r6XZQ9", "5b3iNhKKkoxMvIAu6OXeOY"]
 //
-export async function GetArticles(ids) {
-  const articles = await fetchGraphQL(
-    `query {
-      pageCollection(
-        where: {sys: {id_in: ${ids}}
-      ) {
-        total
-        items {
-          sys {
-            id
-          }
-          title
-          description
-          yearFinished
-          roles
-          previewImage {
-            url
-            width
-            height
-          }
-          previewVideo {
-            url
-            width
-            height
-          }
-          link
-        }
-      }
-    }`,
-  );
-  return res?.data?.pagesColelction?.items;
-}
+// export async function FetchPages(ids) {
+//   const articles = await fetchGraphQL(
+//     `query {
+//       pageCollection(
+//         where: {sys: {id_in: ${ids}}
+//       ) {
+//         total
+//         items {
+//           sys {
+//             id
+//           }
+//           title
+//           description
+//           yearFinished
+//           roles
+//           previewImage {
+//             url
+//             width
+//             height
+//           }
+//           previewVideo {
+//             url
+//             width
+//             height
+//           }
+//           link
+//         }
+//       }
+//     }`,
+//   );
+//   return res?.data?.pagesColelction?.items;
+// }

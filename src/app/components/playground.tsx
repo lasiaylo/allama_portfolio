@@ -3,20 +3,31 @@
 import { Flex } from "@radix-ui/themes";
 import { PageData } from "@/app/page";
 import Image from "next/image";
+import { PageSelect } from "@/app/components/pageSelect";
+import React from "react";
 
-export function Playground({ pages }: { pages: PageData[] }) {
+export function Playground({
+  tabNames,
+  pages,
+}: {
+  tabNames: string[];
+  pages: PageData[];
+}) {
   console.log("PLAYGROUND");
   return (
-    <Flex
-      className={"debug-blue"}
-      // width={"100%"}
-      // height={"100%"}
-      top={"0"}
-      justify={"center"}
-      align={"center"}
-    >
+    <>
+      <PageSelect tabs={tabNames} pages={pages} />
+      {/*<Flex*/}
+      {/*  className={"debug-blue"}*/}
+      {/*  // width={"100%"}*/}
+      {/*  // height={"100%"}*/}
+      {/*  top={"0"}*/}
+      {/*  justify={"center"}*/}
+      {/*  align={"center"}*/}
+      {/*>*/}
       <Scatter pages={pages} />
-    </Flex>
+      {/*</Flex>*/}
+    </>
   );
 }
 
