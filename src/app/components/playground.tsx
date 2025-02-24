@@ -8,7 +8,8 @@ import React, { Children, ReactNode, useEffect, useState } from "react";
 import NextLink from "next/link";
 import useMousePosition from "@/effects/useMousePosition";
 
-const COLOR = `255, 0, 0`;
+// const NICE = "255, 254, 248";
+const COLOR = `255, 254, 248`;
 const SIZE = 200;
 
 export function Playground({

@@ -4,7 +4,17 @@ import "./page.css";
 import React from "react";
 import { Box, Flex, Heading, Text, Theme } from "@radix-ui/themes";
 import Image from "next/image";
-import { FetchPersonalInfo, FetchTabNames } from "@/lib/contentful";
+import { FetchPersonalInfo } from "@/lib/contentful";
+
+import { Fraunces } from "next/font/google";
+
+// If loading a variable font, you don't need to specify the font weight
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["SOFT"],
+  variable: "--font-fraunces",
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -13,17 +23,15 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-  params,
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{ slug: string }>;
 }>) {
   const { name, description, contactEmail, profilePic } =
     await FetchPersonalInfo();
   return (
-    <html lang="en">
+    <html lang="en" className={fraunces.variable}>
       <body>
-        <Theme>
+        <Theme accentColor={"indigo"}>
           <Flex className={"full"}>
             <Flex
               m="5"
@@ -31,17 +39,12 @@ export default async function RootLayout({
               position="relative"
               flexGrow={"1"}
             >
-              <Flex direction={"column"} maxWidth={"200px"}>
-                <Heading as={"h1"}>{name}</Heading>
-                <Image
-                  src={profilePic.url}
-                  alt={"Allamaprabhu picture"}
-                  height={"125"}
-                  width={"125"}
-                />
-                <Text>{description}</Text>
-              </Flex>
               {children}
+              <PersonalInfoCard
+                name={name}
+                profilePicUrl={profilePic.url}
+                description={description}
+              />
               <Box position={"absolute"} bottom="0" right={"0"}>
                 <Text>{contactEmail}</Text>
               </Box>
@@ -50,5 +53,36 @@ export default async function RootLayout({
         </Theme>
       </body>
     </html>
+  );
+}
+
+function PersonalInfoCard({
+  name,
+  profilePicUrl,
+  description,
+}: {
+  name: string;
+  profilePicUrl: string;
+  description: string;
+}) {
+  console.log("f", fraunces);
+  return (
+    <Flex
+      className={"card"}
+      p={"2"}
+      position="absolute"
+      direction={"column"}
+      maxWidth={"220px"}
+      gap={"4"}
+    >
+      <Heading>{name}</Heading>
+      <Image
+        src={profilePicUrl}
+        alt={"Allamaprabhu picture"}
+        height={"125"}
+        width={"125"}
+      />
+      <Text>{description}</Text>
+    </Flex>
   );
 }

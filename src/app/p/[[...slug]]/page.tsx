@@ -3,7 +3,6 @@ import { FetchPages, FetchTabNames } from "@/lib/contentful";
 import { PageData } from "@/app/page";
 import { Flex } from "@radix-ui/themes";
 import { Playground } from "@/app/components/playground";
-import { PageSelect } from "@/app/components/pageSelect";
 import React from "react";
 
 export default async function Page({

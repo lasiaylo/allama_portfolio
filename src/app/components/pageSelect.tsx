@@ -21,7 +21,8 @@ export function PageSelect({
   const p: PageData[] = pages ?? [];
   return (
     <Flex
-      className={"page-select"}
+      className={"page-select card"}
+      p={"2"}
       direction={"column"}
       position={"absolute"}
       right={"0"}

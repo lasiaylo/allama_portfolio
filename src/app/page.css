@@ -6,20 +6,25 @@ body {
 }
 #root {
   overflow: clip;
+  --color-background: #fffef8;
 }
 
 h1,
 h2,
 .no-select {
   user-select: none;
+  font-variation-settings: "SOFT" 50;
+  font-weight: 900 !important;
 }
 
-.image {
-  aspect-ratio: 16 / 9;
+.card {
+  background-color: var(--color-background);
+  border-radius: 20px;
 }
 
 .radix-themes {
-  --default-font-family: serif;
+  /*--default-font-family: */
+  --heading-font-family: var(--font-fraunces) !important;
   --default-line-height: 1.2;
 }
 
