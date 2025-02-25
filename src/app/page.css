@@ -4,17 +4,21 @@ body {
   overflow: clip;
   margin: 0;
 }
+
 #root {
   overflow: clip;
   --color-background: #fffef8;
 }
 
 h1,
-h2,
-.no-select {
+h2 {
   user-select: none;
   font-variation-settings: "SOFT" 50;
   font-weight: 900 !important;
+}
+
+.no-select {
+  pointer-events: none;
 }
 
 .card {
@@ -35,20 +39,17 @@ h2,
 .debug-red {
   border: red dashed 1px;
 }
+
 .debug-blue {
   border: blue dashed 1px;
 }
+
 .debug-green {
   border: green dashed 1px;
 }
 
 .spotlight {
   user-select: none;
-  z-index: -1;
-}
-
-.scatter {
-  z-index: -2;
 }
 
 .full {

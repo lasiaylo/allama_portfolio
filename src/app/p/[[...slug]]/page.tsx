@@ -15,9 +15,5 @@ export default async function Page({
     (page) => page as PageData,
   );
 
-  return (
-    <Flex flexGrow={"1"}>
-      <Playground tabNames={tabNames} pages={pages} />
-    </Flex>
-  );
+  return <Playground tabNames={tabNames} pages={pages} />;
 }

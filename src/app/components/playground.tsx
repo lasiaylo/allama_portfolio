@@ -12,6 +12,8 @@ import useMousePosition from "@/effects/useMousePosition";
 const COLOR = `255, 254, 248`;
 const SIZE = 200;
 
+const onClick = () => console.log("CLICK");
+
 export function Playground({
   tabNames,
   pages,
@@ -24,7 +26,6 @@ export function Playground({
   const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     setPos((_) => ({ x: e.clientX, y: e.clientY }));
   };
-
   return (
     <Flex
       // position={"absolute"}
@@ -35,26 +36,30 @@ export function Playground({
     >
       <Flex
         position={"relative"}
-        className={"debug-blue no-select"}
+        className={"debug-blue"}
         width={"100%"}
         height={"100%"}
         onMouseMove={onMouseMove}
       >
-        <Box
-          className={"debug-green spotlight no-select"}
-          position={"absolute"}
-          flexGrow={"1"}
-          height={"100%"}
-          width={"100%"}
-          onMouseMove={onMouseMove}
-          style={{
-            background: `radial-gradient(${SIZE}px circle at ${x}px ${y}px, rgba(${COLOR},0), rgba(${COLOR},1))`,
-          }}
-        />
         <Scatter pages={pages} />
+        <Spotlight x={x} y={y} />
         <PageSelect tabs={tabNames} pages={pages} />
       </Flex>
     </Flex>
+  );
+}
+
+function Spotlight({ x, y }: { x: number; y: number }) {
+  return (
+    <Box
+      className={"no-select"}
+      position={"absolute"}
+      height={"100%"}
+      width={"100%"}
+      style={{
+        background: `radial-gradient(${SIZE}px circle at ${x}px ${y}px, rgba(${COLOR},0), rgba(${COLOR},1))`,
+      }}
+    />
   );
 }
 

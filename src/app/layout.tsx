@@ -65,12 +65,11 @@ function PersonalInfoCard({
   profilePicUrl: string;
   description: string;
 }) {
-  console.log("f", fraunces);
   return (
     <Flex
       className={"card"}
+      position={"absolute"}
       p={"2"}
-      position="absolute"
       direction={"column"}
       maxWidth={"220px"}
       gap={"4"}
