@@ -7,6 +7,7 @@ export type Media = {
   height: number;
 };
 export type PageData = {
+  id: string;
   title: string;
   description: string;
   yearFinished: string;

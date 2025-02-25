@@ -1,9 +1,11 @@
 import React, { ReactNode } from "react";
-import { Box, Flex } from "@radix-ui/themes";
+import { Flex } from "@radix-ui/themes";
 import { PageData } from "../page";
 import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
 import NextLink from "next/link";
 import { slug } from "@/app/util/slugUtil";
+import classNames from "classnames";
+import { pages } from "next/dist/build/templates/app-page";
 
 const PATH = "/p/";
 
@@ -14,9 +16,18 @@ export function GetPageHref(page: PageData) {
 export function PageSelect({
   tabs,
   pages,
+  selected,
+  setHover,
 }: {
   tabs: string[];
   pages: PageData[] | undefined;
+  selected: string | undefined;
+  setHover: (
+    value:
+      | ((prevState: string | undefined) => string | undefined)
+      | string
+      | undefined,
+  ) => void;
 }) {
   const p: PageData[] = pages ?? [];
   return (
@@ -27,60 +38,60 @@ export function PageSelect({
       position={"absolute"}
       right={"0"}
       top={"20%"}
+      gap={"3"}
     >
       <TabSelector
         tabs={tabs.map((tab) => ({
-          to: `${PATH}${slug(tab)}`,
+          href: `${PATH}${slug(tab)}`,
           label: tab.toUpperCase(),
+          id: tab.toUpperCase(),
         }))}
+        isSelected={(_: string) => false}
       />
-      <Box pt={"5"}>
-        <TabSelector
-          tabs={p.map((page) => ({
-            to: GetPageHref(page),
-            label: page.title.toLowerCase(),
-          }))}
-        />
-      </Box>
+      <TabSelector
+        tabs={p.map((page) => ({
+          href: GetPageHref(page),
+          label: page.title.toLowerCase(),
+          id: page.id,
+        }))}
+        isSelected={(id) => id === selected}
+        onHover={setHover}
+      />
     </Flex>
   );
 }
 
 function TabSelector({
   tabs,
+  isSelected,
+  onHover,
 }: {
   tabs: {
-    to: string;
+    id: string;
     label: string;
+    href: string;
   }[];
+  isSelected: (name: string) => boolean;
+  onHover?: (id?: string) => void;
 }) {
   return (
     <Root orientation={"vertical"}>
       <List>
-        {tabs.map((tab, i) => (
-          <SelectorItem key={i} href={tab.to}>
-            {tab.label}
-          </SelectorItem>
+        {tabs.map(({ href, label, id }, i) => (
+          <Item
+            key={i}
+            className={classNames({ selected: isSelected(id) })}
+            onMouseEnter={() => (onHover ? onHover(id) : {})}
+            onMouseLeave={() => (onHover ? onHover() : {})}
+          >
+            <Link asChild className="NavigationMenuLink">
+              <NextLink href={href} prefetch={true}>
+                {label}
+              </NextLink>
+            </Link>
+          </Item>
         ))}
       </List>
     </Root>
-  );
-}
-
-function SelectorItem({
-  href,
-  children,
-}: {
-  href: string;
-  children: ReactNode;
-}) {
-  return (
-    <Item>
-      <Link asChild className="NavigationMenuLink">
-        <NextLink href={href} prefetch={true}>
-          {children}
-        </NextLink>
-      </Link>
-    </Item>
   );
 }

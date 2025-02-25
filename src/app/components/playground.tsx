@@ -6,6 +6,9 @@ import Image from "next/image";
 import { GetPageHref, PageSelect } from "@/app/components/pageSelect";
 import React, { useEffect, useState } from "react";
 import NextLink from "next/link";
+import { usePathname } from "next/navigation";
+import { slug } from "@/app/util/slugUtil";
+import { useParams } from "react-router";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
@@ -21,21 +24,31 @@ export function Playground({
   pages: PageData[];
 }) {
   const [pos, setPos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const { x, y } = pos;
   const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     setPos((_) => ({ x: e.clientX, y: e.clientY }));
   };
+
+  // const [selected, setSelected] = useState<string | undefined>();
+  const result = location.hash.replace("#", "");
+  const selected = pages.find((page) => slug(page.title) === result)?.id;
+  const [hover, setHover] = useState<string>();
+
   return (
     <Flex
       position={"relative"}
-      className={"debug-blue playground"}
+      className={"playground"}
       width={"100%"}
       height={"100%"}
       onMouseMove={onMouseMove}
     >
-      <Scatter pages={pages} />
-      {/*<Spotlight x={x} y={y} />*/}
-      <PageSelect tabs={tabNames} pages={pages} />
+      <Scatter pages={pages} setHover={setHover} />
+      <Spotlight x={pos.x} y={pos.y} />
+      <PageSelect
+        tabs={tabNames}
+        pages={pages}
+        selected={selected}
+        setHover={setHover}
+      />
     </Flex>
   );
 }
@@ -65,9 +78,15 @@ type Position = {
   y: number;
 };
 
-function Scatter({ pages }: { pages: PageData[] }) {
-  console.log("scat");
-
+function Scatter({
+  pages,
+  setHover,
+}: {
+  pages: PageData[];
+  setHover: (
+    value?: ((prevState: string | undefined) => string | undefined) | string,
+  ) => void;
+}) {
   const [positions, setPositions] = useState<Position[]>([]);
   useEffect(() => {
     const possible: Position[] = [];
@@ -85,11 +104,10 @@ function Scatter({ pages }: { pages: PageData[] }) {
     });
 
     setPositions(newPositions);
-  }, []);
-  console.log("pos", positions);
+  }, [pages]);
   return (
     <Grid
-      className={"debug-red scatter fill"}
+      className={"scatter fill"}
       ml={"90px"}
       mr={"90px"}
       pb={"20px"}
@@ -102,6 +120,8 @@ function Scatter({ pages }: { pages: PageData[] }) {
             key={idx}
             gridColumn={`${positions[idx]?.x}`}
             gridRow={`${positions[idx]?.y}`}
+            onMouseEnter={() => setHover(page.id)}
+            onMouseLeave={() => setHover()}
           >
             <NextLink href={GetPageHref(page)} prefetch={true}>
               <Image

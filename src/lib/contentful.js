@@ -80,6 +80,9 @@ export async function FetchPages(tabName) {
     items {
       pagesCollection {
         items {
+          sys {
+          id
+          }
           title
           description
           yearFinished

@@ -33,12 +33,7 @@ export default async function RootLayout({
       <body>
         <Theme accentColor={"indigo"}>
           <Flex className={"full"}>
-            <Flex
-              m="5"
-              className={"debug-red"}
-              position="relative"
-              flexGrow={"1"}
-            >
+            <Flex m="5" position="relative" flexGrow={"1"}>
               {children}
               <PersonalInfoCard
                 name={name}

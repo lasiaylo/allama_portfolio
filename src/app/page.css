@@ -16,6 +16,12 @@ h2 {
   font-weight: 900 !important;
 }
 
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
 .no-select {
   pointer-events: none;
 }
@@ -69,8 +75,6 @@ h2 {
   text-align: end;
 }
 
-ul {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
+.selected {
+  color: red;
 }
