@@ -1,12 +1,11 @@
 "use client";
 
-import { Box, Flex } from "@radix-ui/themes";
+import { Box, Flex, Grid } from "@radix-ui/themes";
 import { PageData } from "@/app/page";
 import Image from "next/image";
 import { GetPageHref, PageSelect } from "@/app/components/pageSelect";
-import React, { Children, ReactNode, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import NextLink from "next/link";
-import useMousePosition from "@/effects/useMousePosition";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
@@ -55,27 +54,67 @@ function Spotlight({ x, y }: { x: number; y: number }) {
   );
 }
 
+function getRandomInt(min: number, max: number) {
+  min = Math.ceil(min);
+  max = Math.floor(max);
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+type Position = {
+  x: number;
+  y: number;
+};
+
 function Scatter({ pages }: { pages: PageData[] }) {
+  console.log("scat");
+
+  const [positions, setPositions] = useState<Position[]>([]);
+  useEffect(() => {
+    const possible: Position[] = [];
+    for (let x = 0; x < 4; x++) {
+      for (let y = 0; y < 4; y++) {
+        possible.push({ x, y });
+      }
+    }
+
+    const newPositions: Position[] = [];
+    pages.forEach(() => {
+      const rand = getRandomInt(0, possible.length - 1);
+      newPositions.push(possible[rand]);
+      possible.splice(rand, 1);
+    });
+
+    setPositions(newPositions);
+  }, []);
+  console.log("pos", positions);
   return (
-    <Flex
+    <Grid
       className={"debug-red scatter fill"}
-      gap={"8"}
-      wrap={"wrap"}
       ml={"90px"}
       mr={"90px"}
       pb={"20px"}
+      columns={"4"}
+      rows={"4"}
     >
-      {pages.map((page, i) => (
-        <NextLink key={i} href={GetPageHref(page)} prefetch={true}>
-          <Image
-            className={"image"}
-            src={page.previewImage.url}
-            alt={`${page.title} thumbnail`}
-            height={"150"}
-            width={"250"}
-          />
-        </NextLink>
-      ))}
-    </Flex>
+      {pages.map((page, idx) => {
+        return (
+          <Box
+            key={idx}
+            gridColumn={`${positions[idx]?.x}`}
+            gridRow={`${positions[idx]?.y}`}
+          >
+            <NextLink href={GetPageHref(page)} prefetch={true}>
+              <Image
+                className={"image"}
+                src={page.previewImage.url}
+                alt={`${page.title} thumbnail`}
+                height={"225"}
+                width={"375"}
+              />
+            </NextLink>
+          </Box>
+        );
+      })}
+    </Grid>
   );
 }
