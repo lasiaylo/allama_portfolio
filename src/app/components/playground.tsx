@@ -10,7 +10,7 @@ import useMousePosition from "@/effects/useMousePosition";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
-const SIZE = 200;
+const SIZE = 40;
 
 const onClick = () => console.log("CLICK");
 
@@ -28,23 +28,15 @@ export function Playground({
   };
   return (
     <Flex
-      // position={"absolute"}
-      top={"0"}
-      left={"0"}
+      position={"relative"}
+      className={"debug-blue"}
       width={"100%"}
       height={"100%"}
+      onMouseMove={onMouseMove}
     >
-      <Flex
-        position={"relative"}
-        className={"debug-blue"}
-        width={"100%"}
-        height={"100%"}
-        onMouseMove={onMouseMove}
-      >
-        <Scatter pages={pages} />
-        <Spotlight x={x} y={y} />
-        <PageSelect tabs={tabNames} pages={pages} />
-      </Flex>
+      <Scatter pages={pages} />
+      {/*<Spotlight x={x} y={y} />*/}
+      <PageSelect tabs={tabNames} pages={pages} />
     </Flex>
   );
 }
@@ -57,7 +49,7 @@ function Spotlight({ x, y }: { x: number; y: number }) {
       height={"100%"}
       width={"100%"}
       style={{
-        background: `radial-gradient(${SIZE}px circle at ${x}px ${y}px, rgba(${COLOR},0), rgba(${COLOR},1))`,
+        background: `radial-gradient(${SIZE}px circle at ${x}px ${y}px, rgba(${COLOR},0), rgba(${COLOR},0.3) 85%, rgba(${COLOR},1)`,
       }}
     />
   );
@@ -65,7 +57,7 @@ function Spotlight({ x, y }: { x: number; y: number }) {
 
 function Scatter({ pages }: { pages: PageData[] }) {
   return (
-    <Flex className={"debug-red scatter"} gap={"8"} wrap={"wrap"}>
+    <Flex className={"debug-red scatter fill"} gap={"8"} wrap={"wrap"}>
       {pages.map((page, i) => (
         <NextLink key={i} href={GetPageHref(page)} prefetch={true}>
           <Image

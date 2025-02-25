@@ -45,7 +45,13 @@ export default async function RootLayout({
                 profilePicUrl={profilePic.url}
                 description={description}
               />
-              <Box position={"absolute"} bottom="0" right={"0"}>
+              <Box
+                className={"card"}
+                p={"2"}
+                position={"absolute"}
+                bottom="0"
+                right={"0"}
+              >
                 <Text>{contactEmail}</Text>
               </Box>
             </Flex>
