@@ -1,5 +1,4 @@
 body {
-  /*background-color: color(display-p3 0.067 0.067 0.074);*/
   overscroll-behavior: none;
   overflow: clip;
   margin: 0;
@@ -52,7 +51,7 @@ h2 {
   user-select: none;
 }
 
-.scatter {
+.playground {
   background-color: #0a0a0a;
 }
 

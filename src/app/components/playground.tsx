@@ -29,7 +29,7 @@ export function Playground({
   return (
     <Flex
       position={"relative"}
-      className={"debug-blue"}
+      className={"debug-blue playground"}
       width={"100%"}
       height={"100%"}
       onMouseMove={onMouseMove}
@@ -57,7 +57,14 @@ function Spotlight({ x, y }: { x: number; y: number }) {
 
 function Scatter({ pages }: { pages: PageData[] }) {
   return (
-    <Flex className={"debug-red scatter fill"} gap={"8"} wrap={"wrap"}>
+    <Flex
+      className={"debug-red scatter fill"}
+      gap={"8"}
+      wrap={"wrap"}
+      ml={"90px"}
+      mr={"90px"}
+      pb={"20px"}
+    >
       {pages.map((page, i) => (
         <NextLink key={i} href={GetPageHref(page)} prefetch={true}>
           <Image
