@@ -1,5 +1,5 @@
 import { PageData } from "@/app/page";
-import React, { useEffect, useState } from "react";
+import React, { Ref, RefObject, useEffect, useState } from "react";
 import { Box, Grid } from "@radix-ui/themes";
 import NextLink from "next/link";
 import { GetPageHref } from "@/app/components/pageSelect";
@@ -11,10 +11,14 @@ type Position = {
 };
 
 export function Scatter({
+  ref,
   pages,
+  hoverId,
   setHover,
 }: {
+  ref: Ref<HTMLDivElement>;
   pages: PageData[];
+  hoverId?: string;
   setHover: (
     value?: ((prevState: string | undefined) => string | undefined) | string,
   ) => void;
@@ -49,6 +53,7 @@ export function Scatter({
       {pages.map((page, idx) => {
         return (
           <Box
+            ref={page.sys.id === hoverId ? ref : undefined}
             key={idx}
             gridColumn={`${positions[idx]?.x}`}
             gridRow={`${positions[idx]?.y}`}

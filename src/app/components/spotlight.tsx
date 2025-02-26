@@ -1,27 +1,48 @@
-import useMousePosition from "@/app/hooks/useMousePosition";
 import { animated, useSpring } from "react-spring";
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
+const BIG_SIZE = 120;
 const SIZE = 40;
 
-export function Spotlight() {
-  const config = {
-    mass: 1,
-    tension: 170,
-    friction: 26,
-    clamp: false,
-    precision: 0.01,
-    velocity: 0,
+const CONFIG = {
+  mass: 3,
+  tension: 100,
+  friction: 25,
+  clamp: false,
+  precision: 0.01,
+  velocity: 0,
+};
+
+export function Spotlight({
+  hoverRef,
+}: {
+  hoverRef: React.RefObject<Element>;
+}) {
+  const offset = useRef<Element>(null);
+  const getPos = (x, y, size = SIZE) => {
+    const bound = offset.current?.getBoundingClientRect();
+    return [x - (bound?.x ?? 0), y - (bound?.y ?? 0), size];
   };
-  const [{ pos }, api] = useSpring(() => ({ pos: [0, 0], config }), [config]);
+
+  const lastPos = useRef([0, 0, 40]);
+  const [{ pos }, api] = useSpring(
+    () => ({ pos: lastPos.current, CONFIG }),
+    [CONFIG],
+  );
+  // const a = hover?.getBoundingClientRect();
+  if (hoverRef.current) {
+    const { x, y, width, height } = hoverRef.current?.getBoundingClientRect();
+    api.start({ pos: getPos(x + width / 2, y + height / 2, BIG_SIZE) });
+  }
 
   useEffect(() => {
     const updateMousePos = (e: MouseEvent) => {
-      api.start({
-        pos: [e.clientX, e.clientY],
-      });
+      if (hoverRef.current) return;
+      const pos = getPos(e.clientX, e.clientY, 40);
+      api.start({ pos });
+      lastPos.current = pos;
     };
     window.addEventListener("mousemove", updateMousePos);
     return () => {
@@ -30,11 +51,12 @@ export function Spotlight() {
   });
   return (
     <animated.div
-      className={"debug-green spotlight no-select"}
+      ref={offset}
+      className={"spotlight no-select"}
       style={{
         background: pos.to(
-          (x, y) =>
-            `radial-gradient(${SIZE}px circle at ${x}px ${y}px, rgba(${COLOR},0), rgba(${COLOR},0.3) 85%, rgba(${COLOR},1)`,
+          (x, y, s) =>
+            `radial-gradient(${s}px circle at ${x}px ${y}px, rgba(${COLOR},0), rgba(${COLOR},0.3) 85%, rgba(${COLOR},1)`,
         ),
       }}
     />

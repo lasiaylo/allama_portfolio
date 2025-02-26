@@ -3,7 +3,7 @@
 import { Flex } from "@radix-ui/themes";
 import { PageData } from "@/app/page";
 import { PageSelect } from "@/app/components/pageSelect";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { PageDetailedView } from "@/app/components/pageDetailedView";
 import useHash from "@/app/hooks/useHash";
 import { Scatter } from "@/app/components/scatter";
@@ -18,6 +18,7 @@ export function Playground({
   tabNames: string[];
   pages: PageData[];
 }) {
+  const hoverElementRef = useRef<Element>(null);
   const [hoverId, setHoverId] = useState<string>();
   const hoveredPage = pages.find((page) => page.sys.id === hoverId);
 
@@ -38,8 +39,13 @@ export function Playground({
       justify={"center"}
       align={"center"}
     >
-      <Scatter pages={pages} setHover={setHoverId} />
-      <Spotlight />
+      <Scatter
+        ref={hoverElementRef}
+        pages={pages}
+        hoverId={hoverId}
+        setHover={setHoverId}
+      />
+      <Spotlight hoverRef={hoverElementRef} hover={hoveredPage != null} />
       <PageSelect
         tabs={tabNames}
         pages={pages}
