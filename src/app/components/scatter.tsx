@@ -5,7 +5,7 @@ import NextLink from "next/link";
 import { GetPageHref } from "@/app/components/pageSelect";
 import Image from "next/image";
 
-type Position = {
+export type Position = {
   x: number;
   y: number;
 };
@@ -56,8 +56,6 @@ export function Scatter({
             key={idx}
             gridColumn={`${positions[idx]?.x}`}
             gridRow={`${positions[idx]?.y}`}
-            onMouseOver={() => setHover(page.sys.id)}
-            onMouseLeave={() => setHover()}
           >
             <NextLink href={GetPageHref(page)} prefetch={true}>
               <Image
@@ -67,6 +65,8 @@ export function Scatter({
                 alt={`${page.title} thumbnail`}
                 height={"225"}
                 width={"375"}
+                onMouseOver={() => setHover(page.sys.id)}
+                onMouseLeave={() => setHover()}
               />
             </NextLink>
           </Box>

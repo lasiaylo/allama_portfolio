@@ -1,5 +1,6 @@
 import { animated, useSpring } from "react-spring";
 import React, { useEffect, useRef } from "react";
+import { Position } from "@/app/components/scatter";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
@@ -39,13 +40,22 @@ export function Spotlight({
 
   useEffect(() => {
     const updateMousePos = (e: MouseEvent) => {
+      const { clientX, clientY } = e;
       let pos;
+      let config;
       if (hoverRef.current) {
-        const { x, y, width, height } =
-          hoverRef.current?.getBoundingClientRect();
-        pos = getPos(x + width / 2, y + height / 2, BIG_SIZE);
+        const bound = hoverRef.current?.getBoundingClientRect();
+        const { x, y, width, height } = bound;
+        const centerX = x + width / 2;
+        const centerY = y + height / 2;
+        const isInBounds = IsInBounds({ x: clientX, y: clientY }, bound);
+        pos = getPos(
+          isInBounds ? centerX + (clientX - centerX) / 4 : centerX,
+          isInBounds ? centerY + (clientY - centerY) / 4 : centerY,
+          BIG_SIZE,
+        );
       } else {
-        pos = getPos(e.clientX, e.clientY, SIZE);
+        pos = getPos(clientX, clientY, SIZE);
       }
 
       api.start({ pos });
@@ -67,6 +77,17 @@ export function Spotlight({
         ),
       }}
     />
+  );
+}
+
+function IsInBounds(position: Position, domRect: DOMRect) {
+  const [clientX, clientY] = [position.x, position.y];
+  const { x, y, width, height } = domRect;
+  return (
+    clientX >= x &&
+    clientX <= x + width &&
+    clientY >= y &&
+    clientY <= y + height
   );
 }
 
