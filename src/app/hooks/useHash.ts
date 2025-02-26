@@ -1,16 +1,25 @@
 "use client";
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+
+import React, { useEffect } from "react";
 
 const useHash = () => {
-  const params = useParams();
-  const [hash, setHash] = useState<string>();
-
+  const [hash, setHash] = React.useState(window.location.hash);
   useEffect(() => {
-    const currentHash = window.location.hash.replace("#", "");
-    setHash(currentHash);
-  }, [params]);
-
+    const onHashChanged = () => setHash(window.location.hash);
+    const { pushState, replaceState } = window.history;
+    window.history.pushState = function (...args) {
+      pushState.apply(window.history, args);
+      setTimeout(() => setHash(window.location.hash));
+    };
+    window.history.replaceState = function (...args) {
+      replaceState.apply(window.history, args);
+      setTimeout(() => setHash(window.location.hash));
+    };
+    window.addEventListener("hashchange", onHashChanged);
+    return () => {
+      window.removeEventListener("hashchange", onHashChanged);
+    };
+  }, []);
   return hash;
 };
 
