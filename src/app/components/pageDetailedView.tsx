@@ -4,7 +4,7 @@ import { PageData } from "@/app/page";
 import { PageTitle } from "@/app/components/PageTitle";
 import React from "react";
 
-export function PageExpandedView({
+export function PageDetailedView({
   page,
   hover,
 }: {
@@ -20,6 +20,7 @@ export function PageExpandedView({
       direction={"column"}
       top={"27%"}
       width={"50%"}
+      maxWidth={"600px"}
       justify={"center"}
       align={"center"}
     >

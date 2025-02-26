@@ -4,7 +4,7 @@ import { Box, Flex } from "@radix-ui/themes";
 import { PageData } from "@/app/page";
 import { PageSelect } from "@/app/components/pageSelect";
 import React, { useState } from "react";
-import { PageExpandedView } from "@/app/components/pageExpandedView";
+import { PageDetailedView } from "@/app/components/pageDetailedView";
 import useHash from "@/app/hooks/useHash";
 import useMousePosition from "@/app/hooks/useMousePosition";
 import { Scatter } from "@/app/components/scatter";
@@ -48,7 +48,7 @@ export function Playground({
         selected={selected?.sys.id}
         setHover={setHover}
       />
-      <PageExpandedView page={selected} hover={"things fall apart"} />
+      <PageDetailedView page={selected} hover={"things fall apart"} />
     </Flex>
   );
 }
