@@ -42,7 +42,6 @@ export function Spotlight({
     const updateMousePos = (e: MouseEvent) => {
       const { clientX, clientY } = e;
       let pos;
-      let config;
       if (hoverRef.current) {
         const bound = hoverRef.current?.getBoundingClientRect();
         const { x, y, width, height } = bound;
