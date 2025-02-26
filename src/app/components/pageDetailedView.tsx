@@ -16,7 +16,6 @@ export function PageDetailedView({
   return (
     <Flex
       position={"absolute"}
-      className={"debug-red"}
       direction={"column"}
       top={"27%"}
       width={"50%"}
@@ -25,7 +24,7 @@ export function PageDetailedView({
       align={"center"}
     >
       {page && (
-        <a href="google.com">
+        <a href={page.link}>
           <Flex justify={"center"} align={"center"}>
             <Image
               className={"image"}
@@ -55,11 +54,15 @@ export function PageDetailedView({
 
 function PageDetails({ page }: { page: PageData }) {
   const { description, yearStart, yearFinished, roles } = page;
+  const formattedFinished = new Date(yearFinished).getFullYear();
+  const formattedStart = yearStart ? new Date(yearStart).getFullYear() : null;
   return (
-    <Flex pt="4" gap="5" width={"100%"}>
+    <Flex className="card page-details" p="2" pt="4" gap="6" width={"100%"}>
       <Flex direction={"column"} gap={"3"}>
         <Text>
-          {yearStart == null ? yearFinished : `${yearStart} - ${yearFinished}`}
+          {formattedStart == null
+            ? formattedFinished
+            : `${formattedStart} – ${formattedFinished}`}
         </Text>
         <ul>
           {roles.map((role, i) => (

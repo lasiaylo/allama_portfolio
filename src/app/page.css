@@ -35,6 +35,11 @@ ul {
   border-radius: 20px;
 }
 
+.page-details {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
 .radix-themes {
   /*--default-font-family: */
   --heading-font-family: var(--font-fraunces) !important;
