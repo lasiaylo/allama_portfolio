@@ -22,7 +22,8 @@ export function Playground({
   tabNames: string[];
   pages: PageData[];
 }) {
-  const [hover, setHover] = useState<string>();
+  const [hoverId, setHoverId] = useState<string>();
+  const hoveredPage = pages.find((page) => page.sys.id === hoverId);
 
   const params = useParams().slug;
   const selectedTab = Array.isArray(params) ? params[0] : params;
@@ -41,16 +42,16 @@ export function Playground({
       justify={"center"}
       align={"center"}
     >
-      <Scatter pages={pages} setHover={setHover} />
+      <Scatter pages={pages} setHover={setHoverId} />
       <Spotlight />
       <PageSelect
         tabs={tabNames}
         pages={pages}
         selectedTab={selectedTab}
         selectedPage={selectedPage?.sys.id}
-        setHover={setHover}
+        setHover={setHoverId}
       />
-      <PageDetailedView page={selectedPage} hover={"things fall apart"} />
+      <PageDetailedView page={selectedPage} hover={hoveredPage?.title} />
     </Flex>
   );
 }
