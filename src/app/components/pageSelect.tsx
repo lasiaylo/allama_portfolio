@@ -16,12 +16,14 @@ export function GetPageHref(page: PageData) {
 export function PageSelect({
   tabs,
   pages,
-  selected,
+  selectedTab,
+  selectedPage,
   setHover,
 }: {
   tabs: string[];
   pages: PageData[] | undefined;
-  selected: string | undefined;
+  selectedTab?: string;
+  selectedPage?: string;
   setHover: (
     value:
       | ((prevState: string | undefined) => string | undefined)
@@ -44,9 +46,9 @@ export function PageSelect({
         tabs={tabs.map((tab) => ({
           href: `${PATH}${slug(tab)}`,
           label: tab.toUpperCase(),
-          id: tab.toUpperCase(),
+          id: slug(tab),
         }))}
-        isSelected={(_: string) => false}
+        isSelected={(id) => id === selectedTab}
       />
       <TabSelector
         tabs={p.map((page) => ({
@@ -54,7 +56,7 @@ export function PageSelect({
           label: page.title.toLowerCase(),
           id: page.sys.id,
         }))}
-        isSelected={(id) => id === selected}
+        isSelected={(id) => id === selectedPage}
         onHover={setHover}
       />
     </Flex>

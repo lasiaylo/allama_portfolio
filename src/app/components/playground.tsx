@@ -9,12 +9,11 @@ import useHash from "@/app/hooks/useHash";
 import useMousePosition from "@/app/hooks/useMousePosition";
 import { Scatter } from "@/app/components/scatter";
 import { slug } from "@/app/util/slugUtil";
+import { useParams } from "next/navigation";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
 const SIZE = 40;
-
-const onClick = () => console.log("CLICK");
 
 export function Playground({
   tabNames,
@@ -23,13 +22,15 @@ export function Playground({
   tabNames: string[];
   pages: PageData[];
 }) {
-  const hash = useHash().replace("#", "");
   const [hover, setHover] = useState<string>();
-  const selected = hash
+
+  const params = useParams().slug;
+  const selectedTab = Array.isArray(params) ? params[0] : params;
+
+  const hash = useHash().replace("#", "");
+  const selectedPage = hash
     ? pages.find((page) => slug(page.title) === hash)
     : undefined;
-  console.log(selected);
-  console.log(hash);
 
   return (
     <Flex
@@ -45,10 +46,11 @@ export function Playground({
       <PageSelect
         tabs={tabNames}
         pages={pages}
-        selected={selected?.sys.id}
+        selectedTab={selectedTab}
+        selectedPage={selectedPage?.sys.id}
         setHover={setHover}
       />
-      <PageDetailedView page={selected} hover={"things fall apart"} />
+      <PageDetailedView page={selectedPage} hover={"things fall apart"} />
     </Flex>
   );
 }
