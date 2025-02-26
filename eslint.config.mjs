@@ -14,6 +14,11 @@ const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   { files: ["src/**/*.{js,jsx, ts, tsx}"] },
   eslintConfigPrettier,
+  {
+    rules: {
+      "no-unused-vars": "warn",
+    },
+  },
 ];
 
 export default eslintConfig;
