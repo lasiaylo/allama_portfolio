@@ -3,6 +3,7 @@ import Image from "next/image";
 import { PageData } from "@/app/page";
 import { PageTitle } from "@/app/components/PageTitle";
 import React from "react";
+import classNames from "classnames";
 
 export function PageDetailedView({
   page,
@@ -13,8 +14,14 @@ export function PageDetailedView({
 }) {
   if (page === undefined && hover === undefined) return;
 
+  const onlyHover = page === undefined && hover;
+
   return (
     <Flex
+      className={classNames({
+        card: !onlyHover,
+        "no-select": onlyHover,
+      })}
       position={"absolute"}
       direction={"column"}
       top={"27%"}
@@ -37,7 +44,7 @@ export function PageDetailedView({
           </Flex>
         </a>
       )}
-      {page === undefined && hover && (
+      {onlyHover && (
         <Flex
           height={"360px"}
           width={"600px"}

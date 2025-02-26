@@ -57,7 +57,7 @@ export function Scatter({
             key={idx}
             gridColumn={`${positions[idx]?.x}`}
             gridRow={`${positions[idx]?.y}`}
-            onMouseEnter={() => setHover(page.sys.id)}
+            onMouseOver={() => setHover(page.sys.id)}
             onMouseLeave={() => setHover()}
           >
             <NextLink href={GetPageHref(page)} prefetch={true}>

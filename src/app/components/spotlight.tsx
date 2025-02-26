@@ -17,30 +17,37 @@ const CONFIG = {
 
 export function Spotlight({
   hoverRef,
+  isHovered,
 }: {
   hoverRef: React.RefObject<Element>;
+  isHovered: boolean;
 }) {
   const offset = useRef<Element>(null);
-  const getPos = (x, y, size = SIZE) => {
+  const lastPos = useRef([0, 0, 40]);
+
+  const getPos = (x: number, y: number, size = SIZE) => {
     const bound = offset.current?.getBoundingClientRect();
     return [x - (bound?.x ?? 0), y - (bound?.y ?? 0), size];
   };
-
-  const lastPos = useRef([0, 0, 40]);
   const [{ pos }, api] = useSpring(
     () => ({ pos: lastPos.current, CONFIG }),
     [CONFIG],
   );
-  // const a = hover?.getBoundingClientRect();
+
   if (hoverRef.current) {
-    const { x, y, width, height } = hoverRef.current?.getBoundingClientRect();
-    api.start({ pos: getPos(x + width / 2, y + height / 2, BIG_SIZE) });
   }
 
   useEffect(() => {
     const updateMousePos = (e: MouseEvent) => {
-      if (hoverRef.current) return;
-      const pos = getPos(e.clientX, e.clientY, 40);
+      let pos;
+      if (hoverRef.current) {
+        const { x, y, width, height } =
+          hoverRef.current?.getBoundingClientRect();
+        pos = getPos(x + width / 2, y + height / 2, BIG_SIZE);
+      } else {
+        pos = getPos(e.clientX, e.clientY, 40);
+      }
+
       api.start({ pos });
       lastPos.current = pos;
     };
