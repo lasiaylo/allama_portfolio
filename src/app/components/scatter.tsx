@@ -53,7 +53,6 @@ export function Scatter({
       {pages.map((page, idx) => {
         return (
           <Box
-            ref={page.sys.id === hoverId ? ref : undefined}
             key={idx}
             gridColumn={`${positions[idx]?.x}`}
             gridRow={`${positions[idx]?.y}`}
@@ -62,6 +61,7 @@ export function Scatter({
           >
             <NextLink href={GetPageHref(page)} prefetch={true}>
               <Image
+                ref={page.sys.id === hoverId ? ref : undefined}
                 className={"image"}
                 src={page.previewImage.url}
                 alt={`${page.title} thumbnail`}

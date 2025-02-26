@@ -25,7 +25,7 @@ export function Spotlight({
   const offset = useRef<Element>(null);
   const lastPos = useRef([0, 0, 40]);
 
-  const getPos = (x: number, y: number, size = SIZE) => {
+  const getPos = (x: number, y: number, size: number) => {
     const bound = offset.current?.getBoundingClientRect();
     return [x - (bound?.x ?? 0), y - (bound?.y ?? 0), size];
   };
@@ -45,7 +45,7 @@ export function Spotlight({
           hoverRef.current?.getBoundingClientRect();
         pos = getPos(x + width / 2, y + height / 2, BIG_SIZE);
       } else {
-        pos = getPos(e.clientX, e.clientY, 40);
+        pos = getPos(e.clientX, e.clientY, SIZE);
       }
 
       api.start({ pos });
@@ -69,3 +69,8 @@ export function Spotlight({
     />
   );
 }
+
+// DEBUG Circle
+// `radial-gradient(${s}px circle at ${x}px ${y}px, rgba(255, 0, 0, 1), rgba(${COLOR},0) 1%`,
+
+//
