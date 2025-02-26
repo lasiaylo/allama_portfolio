@@ -52,7 +52,7 @@ export function PageSelect({
         tabs={p.map((page) => ({
           href: GetPageHref(page),
           label: page.title.toLowerCase(),
-          id: page.id,
+          id: page.sys.id,
         }))}
         isSelected={(id) => id === selected}
         onHover={setHover}

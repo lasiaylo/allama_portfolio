@@ -9,11 +9,15 @@ body {
   --color-background: #fffef8;
 }
 
-h1,
-h2 {
+h1 {
   user-select: none;
   font-variation-settings: "SOFT" 50;
   font-weight: 900 !important;
+}
+
+h2 {
+  font-variation-settings: "SOFT" 50;
+  font-weight: 400 !important;
 }
 
 ul {

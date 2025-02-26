@@ -11,10 +11,7 @@ export default async function Page({
 }) {
   const tabNames = (await FetchTabNames()).map((tab) => tab.name);
   const pages: PageData[] = (await FetchPages("Directing")).map((page) => {
-    return {
-      id: page.sys.id,
-      ...page,
-    } as PageData;
+    return page as PageData;
   });
   return <Playground tabNames={tabNames} pages={pages} />;
 }

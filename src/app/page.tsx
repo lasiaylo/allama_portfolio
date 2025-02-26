@@ -6,14 +6,17 @@ export type Media = {
   width: number;
   height: number;
 };
+
 export type PageData = {
-  id: string;
+  sys: { id: string };
   title: string;
   description: string;
   yearFinished: string;
+  roles: string[];
   previewImage: Media;
   link: string;
   previewVideo?: Media;
+  yearStart?: string;
 };
 
 export default function Page() {

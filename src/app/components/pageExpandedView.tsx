@@ -1,40 +1,48 @@
 ﻿import { Box, Flex, Heading, Text } from "@radix-ui/themes";
 import Image from "next/image";
 import { PageData } from "@/app/page";
+import { PageTitle } from "@/app/components/PageTitle";
+import React from "react";
 
-export function PageView({ page }: { page: PageData }) {
+export function PageExpandedView({
+  page,
+  hover,
+}: {
+  page: PageData;
+  hover?: string;
+}) {
   if (page == null) return;
-  const { title, desc, imagePath, yearStart, yearEnd, roles } = page;
+  const { title, description, previewImage, yearStart, yearFinished, roles } =
+    page;
 
   return (
     <Flex
+      position={"absolute"}
       className={"debug-red"}
       direction={"column"}
-      ml={"auto"}
-      mr={"auto"}
+      top={"27%"}
       width={"50%"}
       justify={"center"}
       align={"center"}
-      p={"4"}
     >
       <a href="google.com">
-        <Flex position={"relative"} justify={"center"} align={"center"}>
+        <Flex justify={"center"} align={"center"}>
           <Image
             className={"image"}
-            src={imagePath}
+            src={previewImage.url}
             alt={`${title} preview`}
-            height={"300"}
-            width={"500"}
+            height={"360"}
+            width={"600"}
           />
-          <Box position={"absolute"}>
-            <Heading as={"h2"}>{page.title}</Heading>
-          </Box>
+          <PageTitle selected={page} hover={hover} />
         </Flex>
       </a>
       <Flex pt="4" gap="5" width={"100%"}>
         <Flex direction={"column"} gap={"3"}>
           <Text>
-            {yearStart == null ? yearEnd : `${yearStart} - ${yearEnd}`}
+            {yearStart == null
+              ? yearFinished
+              : `${yearStart} - ${yearFinished}`}
           </Text>
           <ul>
             {roles.map((role, i) => (
@@ -43,7 +51,7 @@ export function PageView({ page }: { page: PageData }) {
           </ul>
         </Flex>
         <Box>
-          <Text>{desc}</Text>
+          <Text>{description}</Text>
         </Box>
       </Flex>
     </Flex>

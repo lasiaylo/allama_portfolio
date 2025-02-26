@@ -6,9 +6,12 @@ import Image from "next/image";
 import { GetPageHref, PageSelect } from "@/app/components/pageSelect";
 import React, { useEffect, useState } from "react";
 import NextLink from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { slug } from "@/app/util/slugUtil";
 import { useParams } from "react-router";
+import { PageExpandedView } from "@/app/components/pageExpandedView";
+import { PageTitle } from "@/app/components/PageTitle";
+import useHash from "@/app/hooks/useHash";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
@@ -28,27 +31,31 @@ export function Playground({
     setPos((_) => ({ x: e.clientX, y: e.clientY }));
   };
 
-  // const [selected, setSelected] = useState<string | undefined>();
-  const result = location.hash.replace("#", "");
-  const selected = pages.find((page) => slug(page.title) === result)?.id;
+  const hash = useHash();
+  console.log(hash);
+  const [selected, setSelected] = useState<PageData>();
+
   const [hover, setHover] = useState<string>();
 
   return (
     <Flex
       position={"relative"}
-      className={"playground"}
+      className={"debug-blue playground"}
       width={"100%"}
       height={"100%"}
       onMouseMove={onMouseMove}
+      justify={"center"}
+      align={"center"}
     >
       <Scatter pages={pages} setHover={setHover} />
       <Spotlight x={pos.x} y={pos.y} />
       <PageSelect
         tabs={tabNames}
         pages={pages}
-        selected={selected}
+        selected={selected?.sys.id}
         setHover={setHover}
       />
+      <PageExpandedView page={pages[0]} />
     </Flex>
   );
 }
@@ -120,7 +127,7 @@ function Scatter({
             key={idx}
             gridColumn={`${positions[idx]?.x}`}
             gridRow={`${positions[idx]?.y}`}
-            onMouseEnter={() => setHover(page.id)}
+            onMouseEnter={() => setHover(page.sys.id)}
             onMouseLeave={() => setHover()}
           >
             <NextLink href={GetPageHref(page)} prefetch={true}>
