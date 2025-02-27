@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const useHash = () => {
-  const [hash, setHash] = React.useState(window.location.hash);
+  const [hash, setHash] = useState(
+    typeof window !== "undefined" ? window.location.hash : "",
+  );
   useEffect(() => {
     const onHashChanged = () => setHash(window.location.hash);
     const { pushState, replaceState } = window.history;

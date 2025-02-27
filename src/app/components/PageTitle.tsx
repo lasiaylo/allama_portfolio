@@ -1,6 +1,7 @@
 import { Box, Heading } from "@radix-ui/themes";
 import React from "react";
-import { PageData } from "@/app/page";
+
+import { PageData } from "@/app/types";
 
 export function PageTitle({
   selected,

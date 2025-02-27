@@ -1,9 +1,9 @@
 ﻿import { Box, Flex, Text } from "@radix-ui/themes";
 import Image from "next/image";
-import { PageData } from "@/app/page";
 import { PageTitle } from "@/app/components/PageTitle";
 import React from "react";
 import classNames from "classnames";
+import { PageData } from "@/app/types";
 
 export function PageDetailedView({
   page,

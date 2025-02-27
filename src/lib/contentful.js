@@ -105,7 +105,7 @@ export async function FetchPages(tabName) {
 }
     `,
   );
-  return res?.data?.tabCollection?.items[0].pagesCollection.items;
+  return res?.data?.tabCollection?.items[0]?.pagesCollection.items;
 }
 
 // export async function FetchPages(ids) {

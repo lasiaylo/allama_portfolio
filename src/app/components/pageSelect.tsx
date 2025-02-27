@@ -1,13 +1,15 @@
+"use client";
+
 import React, { ReactNode } from "react";
 import { Flex } from "@radix-ui/themes";
-import { PageData } from "../page";
 import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
 import NextLink from "next/link";
 import { slug } from "@/app/util/slugUtil";
 import classNames from "classnames";
-import { pages } from "next/dist/build/templates/app-page";
+import { PageData } from "@/app/types";
+import { useParams } from "next/navigation";
 
-const PATH = "/p/";
+const PATH = "/";
 
 export function GetPageHref(page: PageData) {
   return `#${slug(page.title)}`;
@@ -31,6 +33,7 @@ export function PageSelect({
       | undefined,
   ) => void;
 }) {
+  const params = useParams();
   const p: PageData[] = pages ?? [];
   return (
     <Flex
@@ -48,7 +51,7 @@ export function PageSelect({
           label: tab.toUpperCase(),
           id: slug(tab),
         }))}
-        isSelected={(id) => id === selectedTab}
+        selectedId={selectedTab ?? ""}
       />
       <TabSelector
         tabs={p.map((page) => ({
@@ -56,16 +59,16 @@ export function PageSelect({
           label: page.title.toLowerCase(),
           id: page.sys.id,
         }))}
-        isSelected={(id) => id === selectedPage}
+        selectedId={selectedPage ?? ""}
         onHover={setHover}
       />
     </Flex>
   );
 }
 
-function TabSelector({
+export function TabSelector({
   tabs,
-  isSelected,
+  selectedId,
   onHover,
 }: {
   tabs: {
@@ -73,7 +76,7 @@ function TabSelector({
     label: string;
     href: string;
   }[];
-  isSelected: (name: string) => boolean;
+  selectedId: string;
   onHover?: (id?: string) => void;
 }) {
   return (
@@ -82,7 +85,7 @@ function TabSelector({
         {tabs.map(({ href, label, id }, i) => (
           <Item
             key={i}
-            className={classNames({ selected: isSelected(id) })}
+            className={classNames({ selected: id === selectedId })}
             onMouseEnter={() => (onHover ? onHover(id) : {})}
             onMouseLeave={() => (onHover ? onHover() : {})}
           >

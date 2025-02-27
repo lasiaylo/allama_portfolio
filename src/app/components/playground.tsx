@@ -1,15 +1,14 @@
 "use client";
 
 import { Flex } from "@radix-ui/themes";
-import { PageData } from "@/app/page";
-import { PageSelect } from "@/app/components/pageSelect";
 import React, { useRef, useState } from "react";
 import { PageDetailedView } from "@/app/components/pageDetailedView";
 import useHash from "@/app/hooks/useHash";
 import { Scatter } from "@/app/components/scatter";
 import { slug } from "@/app/util/slugUtil";
 import { useParams } from "next/navigation";
-import { Spotlight } from "@/app/components/spotlight";
+import { PageData } from "@/app/types";
+import { PageSelect } from "@/app/components/pageSelect";
 
 export function Playground({
   tabNames,
@@ -45,7 +44,6 @@ export function Playground({
         hoverId={hoverId}
         setHover={setHoverId}
       />
-      <Spotlight hoverRef={hoverElementRef} hover={hoveredPage != null} />
       <PageSelect
         tabs={tabNames}
         pages={pages}

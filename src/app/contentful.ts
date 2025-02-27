@@ -1,4 +1,4 @@
-import { PageData } from "./page";
+import { PageData } from "@/app/types";
 
 const EXAMPLE_1: PageData = {
   imagePath: "/img.png",

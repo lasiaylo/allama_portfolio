@@ -1,6 +1,3 @@
-import "@radix-ui/themes/styles.css";
-import "./page.css";
-
 export type Media = {
   url: string;
   width: number;
@@ -18,7 +15,3 @@ export type PageData = {
   previewVideo?: Media;
   yearStart?: string;
 };
-
-export default function Page() {
-  return <div>root page</div>;
-}

@@ -1,3 +1,5 @@
+"use client";
+
 import { animated, useSpring } from "react-spring";
 import React, { useEffect, useRef } from "react";
 import { Position } from "@/app/components/scatter";
@@ -16,34 +18,25 @@ const CONFIG = {
   velocity: 0,
 };
 
-export function Spotlight({
-  hoverRef,
-  isHovered,
-}: {
-  hoverRef: React.RefObject<Element>;
-  isHovered: boolean;
-}) {
+export function Spotlight({ bound }: { bound?: DOMRect }) {
+  console.log("RENDER");
+  function getPos(x: number, y: number, size: number) {
+    return [x - (bound?.x ?? 0), y - (bound?.y ?? 0), size];
+  }
+
   const offset = useRef<Element>(null);
   const lastPos = useRef([0, 0, 40]);
 
-  const getPos = (x: number, y: number, size: number) => {
-    const bound = offset.current?.getBoundingClientRect();
-    return [x - (bound?.x ?? 0), y - (bound?.y ?? 0), size];
-  };
   const [{ pos }, api] = useSpring(
-    () => ({ pos: lastPos.current, CONFIG }),
+    () => ({ pos: [0, 0, 40], CONFIG }),
     [CONFIG],
   );
-
-  if (hoverRef.current) {
-  }
 
   useEffect(() => {
     const updateMousePos = (e: MouseEvent) => {
       const { clientX, clientY } = e;
       let pos;
-      if (hoverRef.current) {
-        const bound = hoverRef.current?.getBoundingClientRect();
+      if (bound) {
         const { x, y, width, height } = bound;
         const centerX = x + width / 2;
         const centerY = y + height / 2;
@@ -64,7 +57,7 @@ export function Spotlight({
     return () => {
       window.removeEventListener("mousemove", updateMousePos);
     };
-  });
+  }, [api, bound]);
   return (
     <animated.div
       ref={offset}
@@ -73,6 +66,7 @@ export function Spotlight({
         background: pos.to(
           (x, y, s) =>
             `radial-gradient(${s}px circle at ${x}px ${y}px, rgba(${COLOR},0), rgba(${COLOR},0.2) 85%, rgba(${COLOR})`,
+          // `radial-gradient(${s}px circle at ${x}px ${y}px, rgba(255, 0, 0, 1), rgba(${COLOR},0) 30%`,
         ),
       }}
     />
@@ -89,8 +83,3 @@ function IsInBounds(position: Position, domRect: DOMRect) {
     clientY <= y + height
   );
 }
-
-// DEBUG Circle
-// `radial-gradient(${s}px circle at ${x}px ${y}px, rgba(255, 0, 0, 1), rgba(${COLOR},0) 1%`,
-
-//

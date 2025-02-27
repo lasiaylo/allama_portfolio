@@ -1,9 +1,9 @@
-import { PageData } from "@/app/page";
 import React, { Ref, RefObject, useEffect, useState } from "react";
 import { Box, Grid } from "@radix-ui/themes";
 import NextLink from "next/link";
 import { GetPageHref } from "@/app/components/pageSelect";
 import Image from "next/image";
+import { PageData } from "@/app/types";
 
 export type Position = {
   x: number;

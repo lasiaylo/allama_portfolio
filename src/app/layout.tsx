@@ -7,6 +7,7 @@ import Image from "next/image";
 import { FetchPersonalInfo } from "@/lib/contentful";
 
 import { Fraunces } from "next/font/google";
+import { Spotlight } from "@/app/components/spotlight";
 
 // If loading a variable font, you don't need to specify the font weight
 const fraunces = Fraunces({
@@ -35,6 +36,7 @@ export default async function RootLayout({
           <Flex className={"full"}>
             <Flex m="5" position="relative" flexGrow={"1"}>
               {children}
+              <Spotlight />
               <PersonalInfoCard
                 name={name}
                 profilePicUrl={profilePic.url}
