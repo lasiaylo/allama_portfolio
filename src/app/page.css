@@ -1,0 +1,93 @@
+body {
+  overscroll-behavior: none;
+  overflow: clip;
+  margin: 0;
+}
+
+#root {
+  overflow: clip;
+  --color-background: #fffef8;
+}
+
+h1 {
+  user-select: none;
+  font-variation-settings: "SOFT" 50;
+  font-weight: 900 !important;
+}
+
+h2 {
+  font-variation-settings: "SOFT" 50;
+  font-weight: 400 !important;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.no-select {
+  pointer-events: none;
+}
+
+.card {
+  background-color: #fffef8;
+  border-radius: 20px;
+}
+
+.page-details {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.radix-themes {
+  /*--default-font-family: */
+  --heading-font-family: var(--font-fraunces) !important;
+  --default-line-height: 1.2;
+}
+
+.grayscale {
+  filter: grayscale(1);
+}
+
+.debug-red {
+  border: red dashed 1px;
+}
+
+.debug-blue {
+  border: blue dashed 1px;
+}
+
+.debug-green {
+  border: green dashed 1px;
+}
+
+.spotlight {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.playground {
+  background-color: #0a0a0a;
+}
+
+.full {
+  width: 100vw;
+  height: 100vh;
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+}
+
+.page-select {
+  text-align: end;
+}
+
+.selected {
+  font-weight: bold;
+}
