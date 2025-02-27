@@ -108,8 +108,6 @@ export async function FetchPages(tabName) {
   return res?.data?.tabCollection?.items[0].pagesCollection.items;
 }
 
-// ["r6dErGWsmAdhd04U2MTmBx", "68WAwkuW1cL1ZHI3r6XZQ9", "5b3iNhKKkoxMvIAu6OXeOY"]
-//
 // export async function FetchPages(ids) {
 //   const articles = await fetchGraphQL(
 //     `query {

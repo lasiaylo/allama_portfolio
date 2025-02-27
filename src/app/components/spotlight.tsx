@@ -72,7 +72,7 @@ export function Spotlight({
       style={{
         background: pos.to(
           (x, y, s) =>
-            `radial-gradient(${s}px circle at ${x}px ${y}px, rgba(${COLOR},0), rgba(${COLOR},0.3) 85%, rgba(${COLOR},1)`,
+            `radial-gradient(${s}px circle at ${x}px ${y}px, rgba(${COLOR},0), rgba(${COLOR},0.2) 85%, rgba(${COLOR})`,
         ),
       }}
     />

@@ -38,8 +38,8 @@ export function PageSelect({
       p={"2"}
       direction={"column"}
       position={"absolute"}
-      right={"0"}
-      top={"20%"}
+      left={"220px"}
+      top={"0"}
       gap={"3"}
     >
       <TabSelector
