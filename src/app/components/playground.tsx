@@ -9,6 +9,7 @@ import { slug } from "@/app/util/slugUtil";
 import { useParams } from "next/navigation";
 import { PageData } from "@/app/types";
 import { PageSelect } from "@/app/components/pageSelect";
+import { Root } from "@radix-ui/react-dialog";
 
 export function Playground({
   tabNames,
@@ -38,20 +39,22 @@ export function Playground({
       justify={"center"}
       align={"center"}
     >
-      <Scatter
-        ref={hoverElementRef}
-        pages={pages}
-        hoverId={hoverId}
-        setHover={setHoverId}
-      />
-      <PageSelect
-        tabs={tabNames}
-        pages={pages}
-        selectedTab={selectedTab}
-        selectedPage={selectedPage?.sys.id}
-        setHover={setHoverId}
-      />
-      <PageDetailedView page={selectedPage} hover={hoveredPage?.title} />
+      <Root>
+        <Scatter
+          ref={hoverElementRef}
+          pages={pages}
+          hoverId={hoverId}
+          setHover={setHoverId}
+        />
+        <PageSelect
+          tabs={tabNames}
+          pages={pages}
+          selectedTab={selectedTab}
+          selectedPage={selectedPage?.sys.id}
+          setHover={setHoverId}
+        />
+        <PageDetailedView page={selectedPage} hover={hoveredPage?.title} />
+      </Root>
     </Flex>
   );
 }
