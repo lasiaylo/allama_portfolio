@@ -3,6 +3,7 @@
 import { animated, useSpring } from "react-spring";
 import React, { useEffect, useRef } from "react";
 import { Position } from "@/app/components/scatter";
+import { getHoverBound, useHover } from "@/app/stores";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
@@ -18,11 +19,13 @@ const CONFIG = {
   velocity: 0,
 };
 
-export function Spotlight({ bound }: { bound?: DOMRect }) {
-  console.log("RENDER");
+export function Spotlight() {
   function getPos(x: number, y: number, size: number) {
-    return [x - (bound?.x ?? 0), y - (bound?.y ?? 0), size];
+    const offsetBound = offset.current?.getBoundingClientRect();
+    return [x - (offsetBound?.x ?? 0), y - (offsetBound?.y ?? 0), size];
   }
+  const { id } = useHover();
+  const bound = getHoverBound(id);
 
   const offset = useRef<Element>(null);
   const lastPos = useRef([0, 0, 40]);

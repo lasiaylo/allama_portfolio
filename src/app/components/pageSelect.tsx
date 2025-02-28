@@ -7,7 +7,7 @@ import NextLink from "next/link";
 import { slug } from "@/app/util/slugUtil";
 import classNames from "classnames";
 import { PageData } from "@/app/types";
-import { useParams } from "next/navigation";
+import { setHoverId } from "@/app/stores";
 
 const PATH = "/";
 
@@ -20,7 +20,6 @@ export function PageSelect({
   pages,
   selectedTab,
   selectedPage,
-  setHover,
 }: {
   tabs: string[];
   pages: PageData[] | undefined;
@@ -33,7 +32,6 @@ export function PageSelect({
       | undefined,
   ) => void;
 }) {
-  const params = useParams();
   const p: PageData[] = pages ?? [];
   return (
     <Flex
@@ -60,7 +58,7 @@ export function PageSelect({
           id: page.sys.id,
         }))}
         selectedId={selectedPage ?? ""}
-        onHover={setHover}
+        onHover={setHoverId}
       />
     </Flex>
   );

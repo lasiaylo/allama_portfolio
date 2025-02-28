@@ -1,28 +1,27 @@
-import React, { Ref, RefObject, useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Box, Grid } from "@radix-ui/themes";
 import NextLink from "next/link";
 import { GetPageHref } from "@/app/components/pageSelect";
 import Image from "next/image";
 import { PageData } from "@/app/types";
+import { setBounds, setHoverId } from "@/app/stores";
 
 export type Position = {
   x: number;
   y: number;
 };
 
-export function Scatter({
-  ref,
-  pages,
-  hoverId,
-  setHover,
-}: {
-  ref: Ref<HTMLDivElement>;
-  pages: PageData[];
-  hoverId?: string;
-  setHover: (
-    value?: ((prevState: string | undefined) => string | undefined) | string,
-  ) => void;
-}) {
+export function Scatter({ pages }: { pages: PageData[] }) {
+  const htmlRef = useRef<Record<string, Element | null>>({});
+
+  useEffect(() => {
+    const bounds: Record<string, DOMRect> = {};
+    Object.keys(htmlRef.current).forEach((key) => {
+      bounds[key] = htmlRef.current[key];
+    });
+    setBounds(bounds);
+  }, []);
+
   const [positions, setPositions] = useState<Position[]>([]);
   useEffect(() => {
     const possible: Position[] = [];
@@ -41,6 +40,7 @@ export function Scatter({
 
     setPositions(newPositions);
   }, [pages]);
+
   return (
     <Grid
       className={"scatter fill"}
@@ -59,14 +59,16 @@ export function Scatter({
           >
             <NextLink href={GetPageHref(page)} prefetch={true}>
               <Image
-                ref={page.sys.id === hoverId ? ref : undefined}
+                ref={(ref) => {
+                  htmlRef.current[page.sys.id] = ref;
+                }}
                 className={"image"}
                 src={page.previewImage.url}
                 alt={`${page.title} thumbnail`}
                 height={"225"}
                 width={"375"}
-                onMouseOver={() => setHover(page.sys.id)}
-                onMouseLeave={() => setHover()}
+                onMouseOver={() => setHoverId(page.sys.id)}
+                onMouseLeave={() => setHoverId()}
               />
             </NextLink>
           </Box>
