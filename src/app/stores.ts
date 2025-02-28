@@ -8,7 +8,7 @@ type BoundState = {
   bounds?: Record<string, Element>;
 };
 
-export const useHover = create<HoverState>((set) => ({
+export const useHover = create<HoverState>(() => ({
   id: "",
 }));
 

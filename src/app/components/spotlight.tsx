@@ -63,6 +63,7 @@ export function Spotlight() {
   }, [api, bound]);
   return (
     <animated.div
+      // @ts-ignore
       ref={offset}
       className={"spotlight no-select"}
       style={{
