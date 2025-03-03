@@ -4,6 +4,9 @@ import { Playground } from "@/app/components/playground";
 import React from "react";
 import { slug } from "@/app/util/slugUtil";
 import { PageData } from "@/app/types";
+import { Flex } from "@radix-ui/themes";
+import { Scatter } from "@/app/components/scatter";
+import { PageSelect } from "@/app/components/pageSelect";
 
 // Return a list of `params` to populate the [slug] dynamic segment
 export async function generateStaticParams() {
@@ -21,14 +24,25 @@ export default async function Page({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  // @ts-ignore
   const tabNames: string[] = (await FetchTabNames()).map((tab) => tab.name);
   const res = await params;
-  const pages: PageData[] = (
-    await FetchPages(
-      tabNames.find((name) => slug(name) === res.slug) ?? tabNames[0],
-    )
-  ).map((page) => {
-    return page as PageData;
-  });
-  return <Playground tabNames={tabNames} pages={pages} />;
+  const selectedTab =
+    tabNames.find((name) => slug(name) === res.slug) ?? tabNames[0];
+  const pages: PageData[] = await FetchPages(selectedTab);
+
+  return (
+    <Flex
+      position={"relative"}
+      className={"playground"}
+      width={"100%"}
+      height={"100%"}
+      justify={"center"}
+      align={"center"}
+    >
+      <Scatter pages={pages} />
+      <PageSelect tabs={tabNames} pages={pages} selectedTab={selectedTab} />
+      <Playground pages={pages} />
+    </Flex>
+  );
 }

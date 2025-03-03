@@ -8,6 +8,7 @@ import { slug } from "@/app/util/slugUtil";
 import classNames from "classnames";
 import { PageData } from "@/app/types";
 import { setHoverId } from "@/app/stores";
+import useHashPage from "@/app/hooks/useHashPage";
 
 const PATH = "/";
 
@@ -19,20 +20,13 @@ export function PageSelect({
   tabs,
   pages,
   selectedTab,
-  selectedPage,
 }: {
   tabs: string[];
-  pages: PageData[] | undefined;
+  pages: PageData[];
   selectedTab?: string;
-  selectedPage?: string;
-  setHover: (
-    value:
-      | ((prevState: string | undefined) => string | undefined)
-      | string
-      | undefined,
-  ) => void;
 }) {
   const p: PageData[] = pages ?? [];
+  const selectedPage = useHashPage(pages ?? []);
   return (
     <Flex
       className={"page-select card"}
@@ -49,7 +43,7 @@ export function PageSelect({
           label: tab.toUpperCase(),
           id: slug(tab),
         }))}
-        selectedId={selectedTab ?? ""}
+        selectedId={slug(selectedTab ?? "")}
       />
       <TabSelector
         tabs={p.map((page) => ({
@@ -57,7 +51,7 @@ export function PageSelect({
           label: page.title.toLowerCase(),
           id: page.sys.id,
         }))}
-        selectedId={selectedPage ?? ""}
+        selectedId={selectedPage?.sys.id ?? ""}
         onHover={setHoverId}
       />
     </Flex>

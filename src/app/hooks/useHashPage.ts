@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PageData } from "@/app/types";
+import { slug } from "@/app/util/slugUtil";
 
-const useHash = () => {
+const useHashPage = (pages: PageData[]) => {
   const [hash, setHash] = useState(
     typeof window !== "undefined" ? window.location.hash : "",
   );
@@ -22,7 +24,10 @@ const useHash = () => {
       window.removeEventListener("hashchange", onHashChanged);
     };
   }, []);
-  return hash;
+  const formattedHash = hash.replace("#", "");
+  return hash
+    ? pages.find((page) => slug(page.title) === formattedHash)
+    : undefined;
 };
 
-export default useHash;
+export default useHashPage;

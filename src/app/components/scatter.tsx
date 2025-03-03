@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef, useState } from "react";
 import { Box, Grid } from "@radix-ui/themes";
 import NextLink from "next/link";
