@@ -22,8 +22,8 @@ const useHashPage = (pages: PageData[]) => {
     : undefined;
 };
 
-export function setHash(hash: string) {
-  window.location.hash = `#${slug(hash)}`;
+export function setHash(hash?: string) {
+  window.location.hash = hash ? slug(hash) : "";
 }
 
 export default useHashPage;

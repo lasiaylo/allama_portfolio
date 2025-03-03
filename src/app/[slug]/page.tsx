@@ -42,9 +42,9 @@ export default async function Page({
       justify={"center"}
       align={"center"}
     >
-      <PageDetailedView pages={pages} />
       <Scatter pages={pages} />
       <PageSelect tabs={tabNames} pages={pages} selectedTab={selectedTab} />
+      <PageDetailedView pages={pages} />
     </Flex>
   );
 }

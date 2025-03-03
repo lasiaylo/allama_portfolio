@@ -6,7 +6,7 @@ import { PageTitle } from "@/app/components/PageTitle";
 import React from "react";
 import classNames from "classnames";
 import { PageData } from "@/app/types";
-import useHashPage from "@/app/hooks/useHashPage";
+import useHashPage, { setHash } from "@/app/hooks/useHashPage";
 import { useHover } from "@/app/stores";
 
 export function PageDetailedView({ pages }: { pages: PageData[] }) {
@@ -18,42 +18,51 @@ export function PageDetailedView({ pages }: { pages: PageData[] }) {
   const onlyHover = page === undefined && id;
   return (
     <Flex
-      className={classNames("float", {
+      className={classNames("debug-blue", "float", {
         "no-select": onlyHover,
       })}
       position={"absolute"}
-      direction={"column"}
-      top={"27%"}
-      width={"50%"}
-      maxWidth={"600px"}
+      width={"100%"}
+      height={"100%"}
       justify={"center"}
-      align={"center"}
+      onClick={() => setHash()}
     >
-      {onlyHover && (
-        <Flex
-          height={"360px"}
-          width={"600px"}
-          justify={"center"}
-          align={"center"}
-        >
-          <PageTitle hover={pages.find((page) => page.sys.id === id)?.title} />
-        </Flex>
-      )}
-      {page && (
-        <a href={page.link}>
-          <Flex justify={"center"} align={"center"}>
-            <Image
-              className={"image"}
-              src={page?.previewImage.url}
-              alt={`${page.title} preview`}
-              height={"360"}
-              width={"600"}
+      <Flex
+        className={"debug-green"}
+        direction={"column"}
+        position={"relative"}
+        top={"27%"}
+        width={"50%"}
+        maxWidth={"600px"}
+      >
+        {onlyHover && (
+          <Flex
+            height={"360px"}
+            width={"600px"}
+            justify={"center"}
+            align={"center"}
+          >
+            <PageTitle
+              hover={pages.find((page) => page.sys.id === id)?.title}
             />
-            <PageTitle selected={page} />
           </Flex>
-        </a>
-      )}
-      {page && <PageDetails page={page} />}
+        )}
+        {page && (
+          <a href={page.link}>
+            <Flex justify={"center"} align={"center"}>
+              <Image
+                className={"image"}
+                src={page?.previewImage.url}
+                alt={`${page.title} preview`}
+                height={"360"}
+                width={"600"}
+              />
+              <PageTitle selected={page} />
+            </Flex>
+          </a>
+        )}
+        {page && <PageDetails page={page} />}
+      </Flex>
     </Flex>
   );
 }
