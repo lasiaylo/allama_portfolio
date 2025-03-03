@@ -25,7 +25,7 @@ export function PageSelect({
   const selectedPage = useHashPage(pages ?? []);
   return (
     <Flex
-      className={"page-select card"}
+      className={"card float"}
       p={"2"}
       direction={"column"}
       position={"absolute"}

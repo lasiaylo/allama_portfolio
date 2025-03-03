@@ -31,9 +31,12 @@ ul {
 }
 
 .card {
-  z-index: 1;
   background-color: #fffef8;
   border-radius: 20px;
+}
+
+.float {
+  z-index: 1;
 }
 
 .page-details {
@@ -83,11 +86,6 @@ ul {
 .fill {
   width: 100%;
   height: 100%;
-}
-
-.page-select {
-  z-index: 1;
-  /*text-align: end;*/
 }
 
 .selected {

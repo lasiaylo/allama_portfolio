@@ -7,9 +7,11 @@ import { PageData } from "@/app/types";
 import { Flex } from "@radix-ui/themes";
 import { Scatter } from "@/app/components/scatter";
 import { PageSelect } from "@/app/components/pageSelect";
+import { PageDetailedView } from "@/app/components/pageDetailedView";
 
 // Return a list of `params` to populate the [slug] dynamic segment
 export async function generateStaticParams() {
+  // @ts-ignore
   const tabNames: string[] = (await FetchTabNames()).map((tab) =>
     slug(tab.name),
   );
@@ -40,9 +42,9 @@ export default async function Page({
       justify={"center"}
       align={"center"}
     >
+      <PageDetailedView pages={pages} />
       <Scatter pages={pages} />
       <PageSelect tabs={tabNames} pages={pages} selectedTab={selectedTab} />
-      <Playground pages={pages} />
     </Flex>
   );
 }

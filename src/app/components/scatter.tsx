@@ -16,9 +16,10 @@ export function Scatter({ pages }: { pages: PageData[] }) {
   const htmlRef = useRef<Record<string, Element | null>>({});
 
   useEffect(() => {
-    const bounds: Record<string, DOMRect> = {};
+    const bounds: Record<string, Element> = {};
     Object.keys(htmlRef.current).forEach((key) => {
-      bounds[key] = htmlRef.current[key];
+      const el = htmlRef.current[key];
+      if (el) bounds[key] = el;
     });
     setBounds(bounds);
   }, []);

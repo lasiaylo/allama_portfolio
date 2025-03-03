@@ -1,25 +1,24 @@
-﻿import { Box, Flex, Text } from "@radix-ui/themes";
+﻿"use client";
+
+import { Box, Flex, Text } from "@radix-ui/themes";
 import Image from "next/image";
 import { PageTitle } from "@/app/components/PageTitle";
 import React from "react";
 import classNames from "classnames";
 import { PageData } from "@/app/types";
+import useHashPage from "@/app/hooks/useHashPage";
+import { useHover } from "@/app/stores";
 
-export function PageDetailedView({
-  page,
-  hover,
-}: {
-  page?: PageData;
-  hover?: string;
-}) {
-  if (page === undefined && hover === undefined) return;
+export function PageDetailedView({ pages }: { pages: PageData[] }) {
+  const page = useHashPage(pages);
+  const { id } = useHover();
 
-  const onlyHover = page === undefined && hover;
+  if (page === undefined && id === undefined) return;
 
+  const onlyHover = page === undefined && id;
   return (
     <Flex
-      className={classNames({
-        card: !onlyHover,
+      className={classNames("float", {
         "no-select": onlyHover,
       })}
       position={"absolute"}
@@ -30,6 +29,16 @@ export function PageDetailedView({
       justify={"center"}
       align={"center"}
     >
+      {onlyHover && (
+        <Flex
+          height={"360px"}
+          width={"600px"}
+          justify={"center"}
+          align={"center"}
+        >
+          <PageTitle hover={pages.find((page) => page.sys.id === id)?.title} />
+        </Flex>
+      )}
       {page && (
         <a href={page.link}>
           <Flex justify={"center"} align={"center"}>
@@ -43,16 +52,6 @@ export function PageDetailedView({
             <PageTitle selected={page} />
           </Flex>
         </a>
-      )}
-      {onlyHover && (
-        <Flex
-          height={"360px"}
-          width={"600px"}
-          justify={"center"}
-          align={"center"}
-        >
-          <PageTitle hover={hover} />
-        </Flex>
       )}
       {page && <PageDetails page={page} />}
     </Flex>
