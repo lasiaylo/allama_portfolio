@@ -12,8 +12,7 @@ import { useHover } from "@/app/stores";
 export function PageDetailedView({ pages }: { pages: PageData[] }) {
   const page = useHashPage(pages);
   const { id } = useHover();
-
-  if (page === undefined && id === undefined) return;
+  if (page === undefined && (id == null || id === "")) return;
 
   const onlyHover = page === undefined && id;
   return (
@@ -30,7 +29,8 @@ export function PageDetailedView({ pages }: { pages: PageData[] }) {
       <Flex
         className={"debug-green"}
         direction={"column"}
-        position={"relative"}
+        position={"absolute"}
+        align={"center"}
         top={"27%"}
         width={"50%"}
         maxWidth={"600px"}
