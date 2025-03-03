@@ -8,13 +8,9 @@ import { slug } from "@/app/util/slugUtil";
 import classNames from "classnames";
 import { PageData } from "@/app/types";
 import { setHoverId } from "@/app/stores";
-import useHashPage from "@/app/hooks/useHashPage";
+import useHashPage, { setHash } from "@/app/hooks/useHashPage";
 
 const PATH = "/";
-
-export function GetPageHref(page: PageData) {
-  return `#${slug(page.title)}`;
-}
 
 export function PageSelect({
   tabs,
@@ -47,12 +43,13 @@ export function PageSelect({
       />
       <TabSelector
         tabs={p.map((page) => ({
-          href: GetPageHref(page),
+          href: page.title.toLowerCase(),
           label: page.title.toLowerCase(),
           id: page.sys.id,
         }))}
         selectedId={selectedPage?.sys.id ?? ""}
         onHover={setHoverId}
+        isHash={true}
       />
     </Flex>
   );
@@ -62,6 +59,7 @@ export function TabSelector({
   tabs,
   selectedId,
   onHover,
+  isHash,
 }: {
   tabs: {
     id: string;
@@ -70,6 +68,7 @@ export function TabSelector({
   }[];
   selectedId: string;
   onHover?: (id?: string) => void;
+  isHash?: boolean;
 }) {
   return (
     <Root orientation={"vertical"}>
@@ -82,9 +81,13 @@ export function TabSelector({
             onMouseLeave={() => (onHover ? onHover() : {})}
           >
             <Link asChild className="NavigationMenuLink">
-              <NextLink href={href} prefetch={true}>
-                {label}
-              </NextLink>
+              {isHash ? (
+                <Flex onClick={() => setHash(href)}>{label}</Flex>
+              ) : (
+                <NextLink href={href} prefetch={true}>
+                  {label}
+                </NextLink>
+              )}
             </Link>
           </Item>
         ))}
