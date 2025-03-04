@@ -6,13 +6,17 @@ import { PageTitle } from "@/app/components/PageTitle";
 import React from "react";
 import classNames from "classnames";
 import { PageData } from "@/app/types";
-import useHashPage, { setHash } from "@/app/hooks/useHashPage";
+import useHashPage, { isHashSet, setHash } from "@/app/hooks/useHashPage";
 import { useHover } from "@/app/stores";
+import { animated, useSpring } from "react-spring";
+import { Markdown } from "@/app/components/markdown";
 
-export function PageDetailedView({ pages }: { pages: PageData[] }) {
+const COLOR = `0, 0, 0`;
+
+export function DetailedView({ pages }: { pages: PageData[] }) {
   const page = useHashPage(pages);
   const { id } = useHover();
-  if (page === undefined && (id == null || id === "")) return;
+  if (page === undefined && !isHashSet(id)) return;
 
   const onlyHover = page === undefined && id;
   return (
@@ -26,13 +30,12 @@ export function PageDetailedView({ pages }: { pages: PageData[] }) {
       justify={"center"}
       onClick={() => setHash()}
     >
+      <animated.div />
       <Flex
-        className={"debug-green"}
         direction={"column"}
         position={"absolute"}
         align={"center"}
-        top={"27%"}
-        width={"50%"}
+        top={"30%"}
         maxWidth={"600px"}
       >
         {onlyHover && (
@@ -86,7 +89,7 @@ function PageDetails({ page }: { page: PageData }) {
         </ul>
       </Flex>
       <Box>
-        <Text>{description}</Text>
+        <Markdown text={description} />
       </Box>
     </Flex>
   );

@@ -7,7 +7,7 @@ import { PageData } from "@/app/types";
 import { Flex } from "@radix-ui/themes";
 import { Scatter } from "@/app/components/scatter";
 import { PageSelect } from "@/app/components/pageSelect";
-import { PageDetailedView } from "@/app/components/pageDetailedView";
+import { DetailedView } from "@/app/components/detailedView";
 
 // Return a list of `params` to populate the [slug] dynamic segment
 export async function generateStaticParams() {
@@ -44,7 +44,7 @@ export default async function Page({
     >
       <Scatter pages={pages} />
       <PageSelect tabs={tabNames} pages={pages} selectedTab={selectedTab} />
-      <PageDetailedView pages={pages} />
+      <DetailedView pages={pages} />
     </Flex>
   );
 }

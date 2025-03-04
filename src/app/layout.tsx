@@ -8,6 +8,7 @@ import { FetchPersonalInfo } from "@/lib/contentful";
 
 import { Fraunces } from "next/font/google";
 import { Spotlight } from "@/app/components/spotlight";
+import { Markdown } from "@/app/components/markdown";
 
 // If loading a variable font, you don't need to specify the font weight
 const fraunces = Fraunces({
@@ -84,7 +85,7 @@ function PersonalInfoCard({
         height={"125"}
         width={"125"}
       />
-      <Text>{description}</Text>
+      <Markdown text={description} />
     </Flex>
   );
 }
