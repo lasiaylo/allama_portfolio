@@ -1,6 +1,5 @@
 import "@radix-ui/themes/styles.css";
 import { FetchPages, FetchTabNames } from "@/lib/contentful";
-import { Playground } from "@/app/components/playground";
 import React from "react";
 import { slug } from "@/app/util/slugUtil";
 import { PageData } from "@/app/types";

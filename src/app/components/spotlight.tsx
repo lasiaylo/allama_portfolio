@@ -4,11 +4,16 @@ import { animated, useSpring } from "react-spring";
 import React, { useEffect, useRef } from "react";
 import { Position } from "@/app/components/scatter";
 import { getHoverBound, useHover } from "@/app/stores";
+import { isHashSet, useHash } from "@/app/hooks/useHashPage";
+import { to } from "@react-spring/core";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
 const BIG_SIZE = 120;
 const SIZE = 40;
+
+const WHITE = [255, 254, 248];
+const BLACK = [0, 0, 0];
 
 const CONFIG = {
   mass: 3,
@@ -19,63 +24,102 @@ const CONFIG = {
   velocity: 0,
 };
 
+const FAST = {
+  mass: 1,
+  tension: 10,
+  friction: 0,
+  clamp: true,
+};
+
 export function Spotlight() {
-  function getPos(x: number, y: number, size: number) {
+  function getPos(xPos: number, yPos: number) {
     const offsetBound = offset.current?.getBoundingClientRect();
-    return [x - (offsetBound?.x ?? 0), y - (offsetBound?.y ?? 0), size];
+    return {
+      x: xPos - (offsetBound?.x ?? 0),
+      y: yPos - (offsetBound?.y ?? 0),
+    };
   }
+
   const { id } = useHover();
   const bound = getHoverBound(id);
-
+  const hashSet = isHashSet(useHash());
   const offset = useRef<Element>(null);
-  const lastPos = useRef([0, 0, 40]);
+  const isExpand = useRef(false);
 
-  const [{ pos }, api] = useSpring(
-    () => ({ pos: [0, 0, 40], CONFIG }),
+  const [{ x, y, size, color }, api] = useSpring(
+    () => ({
+      x: 0,
+      y: 0,
+      size: 40,
+      color: WHITE,
+      config: CONFIG,
+    }),
     [CONFIG],
   );
 
   useEffect(() => {
     const updateMousePos = (e: MouseEvent) => {
+      let pos, size;
       const { clientX, clientY } = e;
-      let pos;
       if (bound) {
         const { x, y, width, height } = bound;
-        const centerX = x + width / 2;
-        const centerY = y + height / 2;
+        const [centerX, centerY] = [x + width / 2, y + height / 2];
         const isInBounds = IsInBounds({ x: clientX, y: clientY }, bound);
         pos = getPos(
           isInBounds ? centerX + (clientX - centerX) / 4 : centerX,
           isInBounds ? centerY + (clientY - centerY) / 4 : centerY,
-          BIG_SIZE,
         );
+        size = BIG_SIZE;
       } else {
-        pos = getPos(clientX, clientY, SIZE);
+        pos = getPos(clientX, clientY);
+        size = SIZE;
       }
-
-      api.start({ pos });
-      lastPos.current = pos;
+      api.start({ ...pos, size, color: WHITE, config: CONFIG });
     };
-    window.addEventListener("mousemove", updateMousePos);
+    if (hashSet) {
+      api.start({
+        to: async (next) => {
+          await next({
+            size: 0,
+            color: BLACK,
+            config: FAST,
+          });
+          isExpand.current = true;
+          await next({
+            ...getPos(window.innerWidth / 2, window.innerHeight / 2),
+            size: 60,
+            config: CONFIG,
+          });
+        },
+      });
+    } else {
+      isExpand.current = false;
+      window.addEventListener("mousemove", updateMousePos);
+    }
     return () => {
       window.removeEventListener("mousemove", updateMousePos);
     };
-  }, [api, bound]);
+  }, [api, bound, hashSet]);
+
   return (
     <animated.div
       // @ts-ignore
       ref={offset}
       className={"spotlight no-select"}
       style={{
-        background: pos.to(
-          (x, y, s) =>
-            `radial-gradient(${s}px circle at ${x}px ${y}px, rgba(${COLOR},0), rgba(${COLOR},0.2) 85%, rgba(${COLOR})`,
-          // `radial-gradient(${s}px circle at ${x}px ${y}px, rgba(255, 0, 0, 1), rgba(${COLOR},0) 30%`,
-        ),
+        background: to([x, y, size, color], (x, y, size, color) => {
+          const rgb = `${color[0]}, ${color[1]}, ${color[2]}`;
+          return !isExpand.current
+            ? `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`
+            : `radial-gradient(ellipse at center, rgb(${COLOR}), rgb(${BLACK})${size}%)`;
+        }),
       }}
     />
   );
 }
+
+// `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`
+// : `radial-gradient(ellipse at center, rgb(${COLOR}), rgb(0, 0, 0)${size}%)`;
 
 function IsInBounds(position: Position, domRect: DOMRect) {
   const [clientX, clientY] = [position.x, position.y];
