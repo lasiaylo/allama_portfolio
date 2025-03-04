@@ -31,8 +31,18 @@ ul {
 }
 
 .card {
-  background-color: #fffef8;
-  border-radius: 20px;
+  background-color: transparent;
+}
+
+.transition {
+  transition: color 500ms ease-in;
+}
+
+.dark {
+  color: #fffef8;
+}
+.light {
+  color: #1c2024;
 }
 
 .float {

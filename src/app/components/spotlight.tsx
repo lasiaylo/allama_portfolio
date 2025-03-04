@@ -5,7 +5,7 @@ import React, { useEffect, useRef } from "react";
 import { Position } from "@/app/components/scatter";
 import { getHoverBound, useHover } from "@/app/stores";
 import { isHashSet, useHash } from "@/app/hooks/useHashPage";
-import { to } from "@react-spring/core";
+import { to, easings, AnimationConfig } from "@react-spring/core";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
@@ -30,6 +30,19 @@ const FAST = {
   friction: 0,
   clamp: true,
 };
+
+const EASE = {
+  easing: easings.easeInCubic,
+  duration: 500,
+  clamp: true,
+};
+
+// @ts-ignore
+function config(cfg) {
+  return (key: string) => {
+    return key === "color" ? EASE : cfg;
+  };
+}
 
 export function Spotlight() {
   function getPos(xPos: number, yPos: number) {
@@ -74,7 +87,7 @@ export function Spotlight() {
         pos = getPos(clientX, clientY);
         size = SIZE;
       }
-      api.start({ ...pos, size, color: WHITE, config: CONFIG });
+      api.start({ ...pos, size, color: WHITE, config: config(CONFIG) });
     };
     if (hashSet) {
       api.start({
@@ -82,13 +95,13 @@ export function Spotlight() {
           await next({
             size: 0,
             color: BLACK,
-            config: FAST,
+            config: config(FAST),
           });
           isExpand.current = true;
           await next({
             ...getPos(window.innerWidth / 2, window.innerHeight / 2),
             size: 60,
-            config: CONFIG,
+            config: config(CONFIG),
           });
         },
       });

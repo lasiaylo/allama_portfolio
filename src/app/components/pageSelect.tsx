@@ -9,6 +9,7 @@ import classNames from "classnames";
 import { PageData } from "@/app/types";
 import { setHoverId } from "@/app/stores";
 import useHashPage, { setHash } from "@/app/hooks/useHashPage";
+import { useTransitionColor } from "@/app/components/personalInfoCard";
 
 const PATH = "/";
 
@@ -25,7 +26,7 @@ export function PageSelect({
   const selectedPage = useHashPage(pages ?? []);
   return (
     <Flex
-      className={"card float"}
+      className={classNames("card", "float", useTransitionColor())}
       p={"2"}
       direction={"column"}
       position={"absolute"}

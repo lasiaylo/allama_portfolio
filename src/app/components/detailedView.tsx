@@ -2,7 +2,7 @@
 
 import { Box, Flex, Text } from "@radix-ui/themes";
 import Image from "next/image";
-import { PageTitle } from "@/app/components/PageTitle";
+import { PageTitle } from "@/app/components/pageTitle";
 import React from "react";
 import classNames from "classnames";
 import { PageData } from "@/app/types";

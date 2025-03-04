@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./page.css";
 import React from "react";
-import { Box, Flex, Heading, Text, Theme } from "@radix-ui/themes";
-import Image from "next/image";
+import { Box, Flex, Text, Theme } from "@radix-ui/themes";
 import { FetchPersonalInfo } from "@/lib/contentful";
 
 import { Fraunces } from "next/font/google";
 import { Spotlight } from "@/app/components/spotlight";
-import { Markdown } from "@/app/components/markdown";
+import {
+  ContactInfo,
+  PersonalInfoCard,
+} from "@/app/components/personalInfoCard";
 
 // If loading a variable font, you don't need to specify the font weight
 const fraunces = Fraunces({
@@ -43,49 +45,11 @@ export default async function RootLayout({
                 profilePicUrl={profilePic.url}
                 description={description}
               />
-              <Box
-                className={"card"}
-                p={"2"}
-                position={"absolute"}
-                bottom="0"
-                right={"0"}
-              >
-                <Text>{contactEmail}</Text>
-              </Box>
+              <ContactInfo email={contactEmail} />
             </Flex>
           </Flex>
         </Theme>
       </body>
     </html>
-  );
-}
-
-function PersonalInfoCard({
-  name,
-  profilePicUrl,
-  description,
-}: {
-  name: string;
-  profilePicUrl: string;
-  description: string;
-}) {
-  return (
-    <Flex
-      className={"card"}
-      position={"absolute"}
-      p={"2"}
-      direction={"column"}
-      maxWidth={"220px"}
-      gap={"4"}
-    >
-      <Heading>{name}</Heading>
-      <Image
-        src={profilePicUrl}
-        alt={"Allamaprabhu picture"}
-        height={"125"}
-        width={"125"}
-      />
-      <Markdown text={description} />
-    </Flex>
   );
 }
