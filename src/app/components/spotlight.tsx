@@ -5,7 +5,7 @@ import React, { useEffect, useRef } from "react";
 import { Position } from "@/app/components/scatter";
 import { getHoverBound, useHover } from "@/app/stores";
 import { isHashSet, useHash } from "@/app/hooks/useHashPage";
-import { to, easings, AnimationConfig } from "@react-spring/core";
+import { easings, to } from "@react-spring/core";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
@@ -44,6 +44,15 @@ function config(cfg) {
   };
 }
 
+function getRandomPos() {
+  return {
+    x: Math.random() * (window.innerWidth / 2) + window.innerWidth / 4,
+    y: Math.random() * (window.innerHeight / 2) + window.innerHeight / 4,
+  };
+}
+
+const RAND_RANGE = 200;
+
 export function Spotlight() {
   function getPos(xPos: number, yPos: number) {
     const offsetBound = offset.current?.getBoundingClientRect();
@@ -58,22 +67,26 @@ export function Spotlight() {
   const hashSet = isHashSet(useHash());
   const offset = useRef<Element>(null);
   const isExpand = useRef(false);
+  const lastPos = useRef(getRandomPos());
 
   const [{ x, y, size, color }, api] = useSpring(
     () => ({
-      x: 0,
-      y: 0,
+      ...lastPos.current,
       size: 40,
       color: WHITE,
       config: CONFIG,
+      immediate: false,
     }),
     [CONFIG],
   );
 
   useEffect(() => {
     const updateMousePos = (e: MouseEvent) => {
-      let pos, size;
       const { clientX, clientY } = e;
+      lastPos.current = { x: clientX, y: clientY };
+      if (hashSet) return;
+      let pos, size;
+      isExpand.current = false;
       if (bound) {
         const { x, y, width, height } = bound;
         const [centerX, centerY] = [x + width / 2, y + height / 2];
@@ -87,8 +100,22 @@ export function Spotlight() {
         pos = getPos(clientX, clientY);
         size = SIZE;
       }
-      api.start({ ...pos, size, color: WHITE, config: config(CONFIG) });
+      api.start({
+        ...pos,
+        size,
+        color: WHITE,
+        config: config(CONFIG),
+        immediate: false,
+      });
     };
+
+    window.addEventListener("mousemove", updateMousePos);
+    return () => {
+      window.removeEventListener("mousemove", updateMousePos);
+    };
+  }, [api, bound, hashSet]);
+
+  useEffect(() => {
     if (hashSet) {
       api.start({
         to: async (next) => {
@@ -104,15 +131,23 @@ export function Spotlight() {
             config: config(CONFIG),
           });
         },
+        immediate: false,
       });
     } else {
       isExpand.current = false;
-      window.addEventListener("mousemove", updateMousePos);
+      api.set({
+        x: lastPos.current.x - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
+        y: lastPos.current.y - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
+      });
+      api.start({
+        ...getPos(lastPos.current.x, lastPos.current.y),
+        color: WHITE,
+        size: SIZE,
+        config: config(CONFIG),
+        // immediate: (key) => key === "x" || key === "y",
+      });
     }
-    return () => {
-      window.removeEventListener("mousemove", updateMousePos);
-    };
-  }, [api, bound, hashSet]);
+  }, [api, hashSet]);
 
   return (
     <animated.div
