@@ -6,6 +6,7 @@ import { Markdown } from "@/app/components/markdown";
 import React from "react";
 import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 import classNames from "classnames";
+import NextLink from "next/link";
 
 export function PersonalInfoCard({
   name,
@@ -25,7 +26,9 @@ export function PersonalInfoCard({
       maxWidth={"220px"}
       gap={"4"}
     >
-      <Heading>{name}</Heading>
+      <NextLink href={"/"}>
+        <Heading>{name}</Heading>
+      </NextLink>
       <Image
         src={profilePicUrl}
         alt={"Allamaprabhu picture"}
