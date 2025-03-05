@@ -168,7 +168,7 @@ export function Spotlight() {
         config: config(CONFIG),
       });
       state.current = SpotlightState.FOLLOW;
-    }, 250);
+    }, 350);
 
     return () => clearTimeout(timeout);
   }, [api, hashSet, hidden]);
@@ -180,8 +180,9 @@ export function Spotlight() {
         ref={offset}
         className={"spotlight no-select"}
         style={{
-          background: to([x, y, size, color], (x, y, size, color) => {
-            const rgb = `${color[0]}, ${color[1]}, ${color[2]}`;
+          background: to([x, y, size, color], (x, y, size, [r, g, b]) => {
+            // @ts-ignore
+            const rgb = `${r}, ${g}, ${b}`;
             return state.current !== SpotlightState.VIGNETTE
               ? `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`
               : `radial-gradient(ellipse at center, rgb(${COLOR}), rgb(${BLACK})${size}%)`;
