@@ -1,7 +1,7 @@
 "use client";
 
-import React, { ReactNode } from "react";
-import { Flex } from "@radix-ui/themes";
+import React from "react";
+import { Box, Flex } from "@radix-ui/themes";
 import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
 import NextLink from "next/link";
 import { slug } from "@/app/util/slugUtil";
@@ -9,7 +9,7 @@ import classNames from "classnames";
 import { PageData } from "@/app/types";
 import { setHover, setSpotlight } from "@/app/stores";
 import useHashPage, { setHash } from "@/app/hooks/useHashPage";
-import { useTransitionColor } from "@/app/components/personalInfoCard";
+import { GetCardStyle, INFO_WIDTH } from "@/app/components/personalInfoCard";
 
 const PATH = "/";
 
@@ -26,24 +26,25 @@ export function PageSelect({
   const selectedPage = useHashPage(pages ?? []);
   return (
     <Flex
-      className={classNames("card", "float", useTransitionColor())}
-      p={"2"}
+      className={GetCardStyle()}
       direction={"column"}
       position={"absolute"}
-      left={"220px"}
+      left={`${INFO_WIDTH - 1}px`}
       top={"0"}
-      gap={"3"}
-      onMouseOver={() => setSpotlight(true)}
+      gap={"4"}
+      onMouseEnter={() => setSpotlight(true)}
       onMouseLeave={() => setSpotlight(false)}
     >
-      <TabSelector
-        tabs={tabs.map((tab) => ({
-          href: `${PATH}${slug(tab)}`,
-          label: tab.toUpperCase(),
-          id: slug(tab),
-        }))}
-        selectedId={slug(selectedTab ?? "")}
-      />
+      <Box pt={"4"}>
+        <TabSelector
+          tabs={tabs.map((tab) => ({
+            href: `${PATH}${slug(tab)}`,
+            label: tab.toUpperCase(),
+            id: slug(tab),
+          }))}
+          selectedId={slug(selectedTab ?? "")}
+        />
+      </Box>
       <TabSelector
         tabs={p.map((page) => ({
           href: page.title.toLowerCase(),

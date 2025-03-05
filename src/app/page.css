@@ -32,7 +32,7 @@ ul {
   pointer-events: none;
 }
 
-.card {
+.transparent {
   background-color: transparent;
 }
 
@@ -49,6 +49,10 @@ ul {
 
 .float {
   z-index: 1;
+}
+
+.float-2 {
+  z-index: 2;
 }
 
 .fade-in {
@@ -123,6 +127,9 @@ ul {
 
 .debug-green {
   border: green dashed 1px;
+}
+.debug-fill {
+  background: blue;
 }
 
 .spotlight {

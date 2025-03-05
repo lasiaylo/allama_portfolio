@@ -3,7 +3,7 @@
 import { Box, Flex, Text } from "@radix-ui/themes";
 import Image from "next/image";
 import { PageTitle } from "@/app/components/pageTitle";
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import classNames from "classnames";
 import { PageData } from "@/app/types";
 import useHashPage, { isHashSet, setHash } from "@/app/hooks/useHashPage";

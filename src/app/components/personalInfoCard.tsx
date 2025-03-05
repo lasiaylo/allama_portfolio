@@ -9,6 +9,8 @@ import classNames from "classnames";
 import NextLink from "next/link";
 import { setSpotlight } from "@/app/stores";
 
+export const INFO_WIDTH = 220;
+
 export function PersonalInfoCard({
   name,
   profilePicUrl,
@@ -20,13 +22,13 @@ export function PersonalInfoCard({
 }) {
   return (
     <Flex
-      className={classNames("card", useTransitionColor())}
+      className={GetCardStyle()}
       position={"absolute"}
       p={"2"}
       direction={"column"}
-      maxWidth={"220px"}
+      width={`${INFO_WIDTH}px`}
       gap={"4"}
-      onMouseOver={() => setSpotlight(true)}
+      onMouseEnter={() => setSpotlight(true)}
       onMouseLeave={() => setSpotlight(false)}
     >
       <NextLink href={"/"}>
@@ -46,7 +48,7 @@ export function PersonalInfoCard({
 export function ContactInfo({ email }: { email: string }) {
   return (
     <Box
-      className={classNames("card", useTransitionColor())}
+      className={GetCardStyle()}
       p={"2"}
       position={"absolute"}
       bottom="0"
@@ -66,4 +68,8 @@ export function useTransitionColor() {
     dark: isHash,
     light: !isHash,
   };
+}
+
+export function GetCardStyle() {
+  return classNames("transparent", "float-2", useTransitionColor());
 }

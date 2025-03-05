@@ -35,5 +35,6 @@ export function setBounds(bounds?: Record<string, Element>) {
 }
 
 export function setSpotlight(hidden: boolean) {
+  console.log(hidden);
   useSpotlight.setState(() => ({ hidden }));
 }

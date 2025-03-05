@@ -1,9 +1,9 @@
 "use client";
 
 import { animated, useSpring } from "react-spring";
-import React, { useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import { Position } from "@/app/components/scatter";
-import { getHoverBound, useSpotlight, useHover } from "@/app/stores";
+import { getHoverBound, useHover, useSpotlight } from "@/app/stores";
 import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
 import { TOP_OFFSET } from "@/app/components/detailedView";
@@ -16,13 +16,20 @@ const SIZE = 40;
 const WHITE = [255, 254, 248];
 const BLACK = [0, 0, 0];
 
-const CONFIG = {
+const SLOW = {
+  mass: 1,
+  tension: 80,
+  friction: 25,
+  clamp: false,
+  precision: 0.01,
+};
+
+const NORMAL = {
   mass: 3,
   tension: 100,
   friction: 25,
   clamp: false,
   precision: 0.01,
-  velocity: 0,
 };
 
 const FAST = {
@@ -61,11 +68,13 @@ function getRandomPos() {
 
 enum SpotlightState {
   FOLLOW,
-  VIGNETTE,
   HIDDEN,
+  PREVIEW,
+  VIGNETTE,
 }
 
 const RAND_RANGE = 200;
+const VIGNETTE_SIZE = 400;
 
 export function Spotlight() {
   function getPos(xPos: number, yPos: number) {
@@ -74,6 +83,11 @@ export function Spotlight() {
       x: xPos - (offsetBound?.x ?? 0),
       y: yPos - (offsetBound?.y ?? 0),
     };
+  }
+
+  function getCenter(rect: DOMRect) {
+    const { x, y, width, height } = rect;
+    return { centerX: x + width / 2, centerY: y + height / 2 };
   }
 
   const { hidden } = useSpotlight();
@@ -89,36 +103,49 @@ export function Spotlight() {
       ...lastPos.current,
       size: 40,
       color: WHITE,
-      config: CONFIG,
+      config: NORMAL,
       immediate: false,
     }),
-    [CONFIG],
+    [NORMAL],
   );
+
+  const reset = useCallback(() => {
+    api.set({
+      x: lastPos.current.x - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
+      y: lastPos.current.y - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
+      size: 0,
+    });
+    api.start({
+      ...getPos(lastPos.current.x, lastPos.current.y),
+      color: WHITE,
+      size: SIZE,
+      config: config(NORMAL),
+    });
+    state.current = SpotlightState.FOLLOW;
+  }, [api]);
 
   useEffect(() => {
     const updateMousePos = (e: MouseEvent) => {
       const { clientX, clientY } = e;
       lastPos.current = { x: clientX, y: clientY };
       if (state.current !== SpotlightState.FOLLOW) return;
-      let pos, size;
+
+      let pos;
       if (bound) {
-        const { x, y, width, height } = bound;
-        const [centerX, centerY] = [x + width / 2, y + height / 2];
+        const { centerX, centerY } = getCenter(bound);
         const isInBounds = IsInBounds({ x: clientX, y: clientY }, bound);
         pos = getPos(
-          isInBounds ? centerX + (clientX - centerX) / 4 : centerX,
-          isInBounds ? centerY + (clientY - centerY) / 4 : centerY,
+          isInBounds ? centerX + (clientX - centerX) / 1.7 : centerX,
+          isInBounds ? centerY + (clientY - centerY) / 1.7 : centerY,
         );
-        size = BIG_SIZE;
       } else {
         pos = getPos(clientX, clientY);
-        size = SIZE;
       }
       api.start({
         ...pos,
-        size,
+        size: bound ? BIG_SIZE : SIZE,
+        config: (key) => (key === "size" ? SLOW : NORMAL),
         color: WHITE,
-        immediate: false,
       });
     };
 
@@ -126,18 +153,49 @@ export function Spotlight() {
     return () => {
       window.removeEventListener("mousemove", updateMousePos);
     };
-  }, [api, bound, hashSet, hidden]);
+  }, [api, bound, hashSet]);
 
+  const timeout = useRef<NodeJS.Timeout | undefined>();
   useEffect(() => {
+    clearTimeout(timeout.current);
     if (hidden) {
-      state.current = SpotlightState.HIDDEN;
-      api.start({
-        size: 0,
-        color: WHITE,
-        config: config(FASTEST),
-      });
+      if (bound) {
+        const { centerX, centerY } = getCenter(bound);
+        const pos = getPos(centerX, centerY);
+        if (state.current === SpotlightState.HIDDEN) {
+          api.set(pos);
+        }
+        state.current = SpotlightState.PREVIEW;
+        api.start({
+          ...pos,
+          size: BIG_SIZE,
+          color: WHITE,
+          config: config(NORMAL),
+        });
+      } else if (
+        state.current === SpotlightState.FOLLOW ||
+        state.current === SpotlightState.PREVIEW
+      ) {
+        state.current = SpotlightState.HIDDEN;
+        api.start({
+          size: 0,
+          color: WHITE,
+          config: config(FASTEST),
+        });
+      }
       return;
     }
+
+    if (state.current === SpotlightState.HIDDEN) {
+      timeout.current = setTimeout(reset, 350);
+      return () => {
+        clearTimeout(timeout.current);
+      };
+    }
+    state.current = SpotlightState.FOLLOW;
+  }, [api, reset, hidden, bound]);
+
+  useEffect(() => {
     if (hashSet) {
       api.start({
         to: async (next) => {
@@ -149,30 +207,15 @@ export function Spotlight() {
           state.current = SpotlightState.VIGNETTE;
           await next({
             ...getPos(window.innerWidth / 2, window.innerHeight / 2),
-            size: 400,
-            config: config(CONFIG),
+            size: VIGNETTE_SIZE,
+            config: config(NORMAL),
           });
         },
       });
       return;
     }
-    const timeout = setTimeout(() => {
-      api.set({
-        x: lastPos.current.x - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
-        y: lastPos.current.y - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
-        size: 0,
-      });
-      api.start({
-        ...getPos(lastPos.current.x, lastPos.current.y),
-        color: WHITE,
-        size: SIZE,
-        config: config(CONFIG),
-      });
-      state.current = SpotlightState.FOLLOW;
-    }, 350);
-
-    return () => clearTimeout(timeout);
-  }, [api, hashSet, hidden]);
+    reset();
+  }, [api, reset, hashSet]);
 
   return (
     <>
@@ -181,6 +224,7 @@ export function Spotlight() {
         ref={offset}
         className={"spotlight no-select"}
         style={{
+          // @ts-ignore
           background: to([x, y, size, color], (x, y, size, [r, g, b]) => {
             // @ts-ignore
             const rgb = `${r}, ${g}, ${b}`;

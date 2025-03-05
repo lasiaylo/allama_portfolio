@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Box, Grid } from "@radix-ui/themes";
+import { Box, Flex, Grid } from "@radix-ui/themes";
 import Image from "next/image";
 import { PageData } from "@/app/types";
 import { setBounds, setHover } from "@/app/stores";
@@ -11,6 +11,13 @@ export type Position = {
   x: number;
   y: number;
 };
+
+const BANNED = [
+  { x: 1, y: 1 },
+  { x: 2, y: 1 },
+  { x: 1, y: 2 },
+  { x: 2, y: 2 },
+];
 
 export function Scatter({ pages }: { pages: PageData[] }) {
   const htmlRef = useRef<Record<string, Element | null>>({});
@@ -27,8 +34,11 @@ export function Scatter({ pages }: { pages: PageData[] }) {
   const [positions, setPositions] = useState<Position[]>([]);
   useEffect(() => {
     const possible: Position[] = [];
-    for (let x = 0; x < 4; x++) {
-      for (let y = 0; y < 4; y++) {
+    for (let x = 1; x < 4; x++) {
+      for (let y = 1; y <= 4; y++) {
+        if (BANNED.find((ban) => x === ban.x && y === ban.y)) {
+          continue;
+        }
         possible.push({ x, y });
       }
     }
@@ -45,20 +55,23 @@ export function Scatter({ pages }: { pages: PageData[] }) {
 
   return (
     <Grid
-      className={"scatter fill"}
-      ml={"90px"}
-      mr={"90px"}
-      pb={"20px"}
+      className={"debug-green scatter fill"}
+      pt={"4"}
+      pb={"45px"}
       columns={"4"}
       rows={"4"}
     >
       {pages.map((page, idx) => {
         return (
-          <Box
+          <Flex
+            className={"debug-green"}
+            position={"relative"}
             key={idx}
             gridColumn={`${positions[idx]?.x}`}
             gridRow={`${positions[idx]?.y}`}
             onClick={() => setHash(page.title)}
+            align={"center"}
+            justify={"center"}
           >
             <Image
               ref={(ref) => {
@@ -72,7 +85,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
               onMouseEnter={() => setHover(page.sys.id)}
               onMouseLeave={() => setHover()}
             />
-          </Box>
+          </Flex>
         );
       })}
     </Grid>
