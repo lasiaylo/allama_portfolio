@@ -6,7 +6,7 @@ body {
 
 #root {
   overflow: clip;
-  --color-background: #fffef8;
+  --background: #fffef8;
   --light: #fffef8;
   --dark: #1c2024;
 }
@@ -69,7 +69,11 @@ ul {
 }
 
 .page-details {
-  background-color: var(--dark);
+  background-color: black;
+}
+
+.shadow {
+  box-shadow: rgba(0, 0, 0, 0.5) 0 0 20px;
 }
 
 .overflow {

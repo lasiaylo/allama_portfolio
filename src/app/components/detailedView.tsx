@@ -51,23 +51,21 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           </Flex>
         )}
         {page && (
-          <a href={page.link}>
-            <Flex className={"fade-in"} direction={"column"} gap={"4"}>
-              <a href={page.link}>
-                <Flex justify={"center"} align={"center"}>
-                  <Image
-                    className={"image"}
-                    src={page?.previewImage.url}
-                    alt={`${page.title} preview`}
-                    height={"360"}
-                    width={"600"}
-                  />
-                  <PageTitle selected={page} />
-                </Flex>
-              </a>
-              <PageDetails page={page} />
-            </Flex>
-          </a>
+          <Flex className={"fade-in shadow"} direction={"column"}>
+            <a href={page.link}>
+              <Flex justify={"center"} align={"center"}>
+                <Image
+                  className={"image"}
+                  src={page?.previewImage.url}
+                  alt={`${page.title} preview`}
+                  height={"360"}
+                  width={"600"}
+                />
+                <PageTitle selected={page} />
+              </Flex>
+            </a>
+            <PageDetails page={page} />
+          </Flex>
         )}
       </Flex>
     </Flex>
@@ -75,13 +73,12 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
 }
 
 function PageDetails({ page }: { page: PageData }) {
-  const ref = useRef();
   const { description, yearStart, yearFinished, roles } = page;
   const formattedFinished = new Date(yearFinished).getFullYear();
   const formattedStart = yearStart ? new Date(yearStart).getFullYear() : null;
 
   return (
-    <Flex className="page-details dark" gap="9" width={"100%"}>
+    <Flex className="page-details dark" p="2" pt="4" gap="9" width={"100%"}>
       <Flex direction={"column"} gap={"3"}>
         <Text>
           {formattedStart == null
