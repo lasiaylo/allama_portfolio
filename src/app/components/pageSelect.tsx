@@ -7,7 +7,7 @@ import NextLink from "next/link";
 import { slug } from "@/app/util/slugUtil";
 import classNames from "classnames";
 import { PageData } from "@/app/types";
-import { setHoverId } from "@/app/stores";
+import { setHover, setSpotlight } from "@/app/stores";
 import useHashPage, { setHash } from "@/app/hooks/useHashPage";
 import { useTransitionColor } from "@/app/components/personalInfoCard";
 
@@ -33,6 +33,8 @@ export function PageSelect({
       left={"220px"}
       top={"0"}
       gap={"3"}
+      onMouseOver={() => setSpotlight(true)}
+      onMouseLeave={() => setSpotlight(false)}
     >
       <TabSelector
         tabs={tabs.map((tab) => ({
@@ -49,7 +51,7 @@ export function PageSelect({
           id: page.sys.id,
         }))}
         selectedId={selectedPage?.sys.id ?? ""}
-        onHover={setHoverId}
+        onHover={setHover}
         isHash={true}
       />
     </Flex>

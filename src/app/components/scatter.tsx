@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Box, Grid } from "@radix-ui/themes";
 import Image from "next/image";
 import { PageData } from "@/app/types";
-import { setBounds, setHoverId } from "@/app/stores";
+import { setBounds, setHover } from "@/app/stores";
 import { setHash } from "@/app/hooks/useHashPage";
 
 export type Position = {
@@ -69,8 +69,8 @@ export function Scatter({ pages }: { pages: PageData[] }) {
               alt={`${page.title} thumbnail`}
               height={"225"}
               width={"375"}
-              onMouseOver={() => setHoverId(page.sys.id)}
-              onMouseLeave={() => setHoverId()}
+              onMouseEnter={() => setHover(page.sys.id)}
+              onMouseLeave={() => setHover()}
             />
           </Box>
         );

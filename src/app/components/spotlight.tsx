@@ -3,7 +3,7 @@
 import { animated, useSpring } from "react-spring";
 import React, { useEffect, useRef } from "react";
 import { Position } from "@/app/components/scatter";
-import { getHoverBound, useHover } from "@/app/stores";
+import { getHoverBound, useSpotlight, useHover } from "@/app/stores";
 import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
 
@@ -27,6 +27,13 @@ const CONFIG = {
 const FAST = {
   mass: 1,
   tension: 10,
+  friction: 0,
+  clamp: true,
+};
+
+const FASTEST = {
+  mass: 1,
+  tension: 50,
   friction: 0,
   clamp: true,
 };
@@ -62,9 +69,10 @@ export function Spotlight() {
     };
   }
 
-  const { id } = useHover();
-  const bound = getHoverBound(id);
+  const { hidden } = useSpotlight();
+  const bound = getHoverBound(useHover().id);
   const hashSet = isHashSet(useHash());
+
   const offset = useRef<Element>(null);
   const isExpand = useRef(false);
   const lastPos = useRef(getRandomPos());
@@ -84,7 +92,7 @@ export function Spotlight() {
     const updateMousePos = (e: MouseEvent) => {
       const { clientX, clientY } = e;
       lastPos.current = { x: clientX, y: clientY };
-      if (hashSet) return;
+      if (hidden || hashSet) return;
       let pos, size;
       isExpand.current = false;
       if (bound) {
@@ -113,9 +121,16 @@ export function Spotlight() {
     return () => {
       window.removeEventListener("mousemove", updateMousePos);
     };
-  }, [api, bound, hashSet]);
+  }, [api, bound, hashSet, hidden]);
 
   useEffect(() => {
+    if (hidden) {
+      api.start({
+        size: 0,
+        config: config(FASTEST),
+      });
+      return;
+    }
     if (hashSet) {
       api.start({
         to: async (next) => {
@@ -131,38 +146,41 @@ export function Spotlight() {
             config: config(CONFIG),
           });
         },
-        immediate: false,
       });
-    } else {
-      isExpand.current = false;
-      api.set({
-        x: lastPos.current.x - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
-        y: lastPos.current.y - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
-      });
-      api.start({
-        ...getPos(lastPos.current.x, lastPos.current.y),
-        color: WHITE,
-        size: SIZE,
-        config: config(CONFIG),
-        // immediate: (key) => key === "x" || key === "y",
-      });
+      return;
     }
-  }, [api, hashSet]);
+
+    isExpand.current = false;
+    api.set({
+      x: lastPos.current.x - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
+      y: lastPos.current.y - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
+      size: 0,
+    });
+    api.start({
+      ...getPos(lastPos.current.x, lastPos.current.y),
+      color: WHITE,
+      size: SIZE,
+      config: config(CONFIG),
+      // immediate: (key) => key === "x" || key === "y",
+    });
+  }, [api, hashSet, hidden]);
 
   return (
-    <animated.div
-      // @ts-ignore
-      ref={offset}
-      className={"spotlight no-select"}
-      style={{
-        background: to([x, y, size, color], (x, y, size, color) => {
-          const rgb = `${color[0]}, ${color[1]}, ${color[2]}`;
-          return !isExpand.current
-            ? `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`
-            : `radial-gradient(ellipse at center, rgb(${COLOR}), rgb(${BLACK})${size}%)`;
-        }),
-      }}
-    />
+    <>
+      <animated.div
+        // @ts-ignore
+        ref={offset}
+        className={"spotlight no-select"}
+        style={{
+          background: to([x, y, size, color], (x, y, size, color) => {
+            const rgb = `${color[0]}, ${color[1]}, ${color[2]}`;
+            return !isExpand.current
+              ? `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`
+              : `radial-gradient(ellipse at center, rgb(${COLOR}), rgb(${BLACK})${size}%)`;
+          }),
+        }}
+      />
+    </>
   );
 }
 

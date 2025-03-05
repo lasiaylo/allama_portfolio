@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./page.css";
 import React from "react";
-import { Box, Flex, Text, Theme } from "@radix-ui/themes";
+import { Flex, Theme } from "@radix-ui/themes";
 import { FetchPersonalInfo } from "@/lib/contentful";
 
 import { Fraunces } from "next/font/google";

@@ -7,6 +7,7 @@ import React from "react";
 import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 import classNames from "classnames";
 import NextLink from "next/link";
+import { setSpotlight } from "@/app/stores";
 
 export function PersonalInfoCard({
   name,
@@ -25,6 +26,8 @@ export function PersonalInfoCard({
       direction={"column"}
       maxWidth={"220px"}
       gap={"4"}
+      onMouseOver={() => setSpotlight(true)}
+      onMouseLeave={() => setSpotlight(false)}
     >
       <NextLink href={"/"}>
         <Heading>{name}</Heading>
@@ -48,6 +51,8 @@ export function ContactInfo({ email }: { email: string }) {
       position={"absolute"}
       bottom="0"
       right={"0"}
+      onMouseOver={() => setSpotlight(true)}
+      onMouseLeave={() => setSpotlight(false)}
     >
       <Text>{email}</Text>
     </Box>

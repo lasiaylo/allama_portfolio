@@ -8,13 +8,21 @@ type BoundState = {
   bounds?: Record<string, Element>;
 };
 
+type SpotlightState = {
+  hidden: boolean;
+};
+
 export const useHover = create<HoverState>(() => ({
   id: "",
 }));
 
 export const useBounds = create<BoundState>(() => ({}));
 
-export function setHoverId(id?: string) {
+export const useSpotlight = create<SpotlightState>(() => ({
+  hidden: false,
+}));
+
+export function setHover(id?: string) {
   useHover.setState(() => ({ id }));
 }
 
@@ -24,4 +32,8 @@ export function getHoverBound(id?: string) {
 
 export function setBounds(bounds?: Record<string, Element>) {
   useBounds.setState(() => ({ bounds }));
+}
+
+export function setSpotlight(hidden: boolean) {
+  useSpotlight.setState(() => ({ hidden }));
 }
