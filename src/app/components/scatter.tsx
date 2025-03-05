@@ -55,7 +55,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
 
   return (
     <Grid
-      className={"debug-green scatter fill"}
+      className={"scatter fill"}
       pt={"4"}
       pb={"45px"}
       columns={"4"}
@@ -64,7 +64,6 @@ export function Scatter({ pages }: { pages: PageData[] }) {
       {pages.map((page, idx) => {
         return (
           <Flex
-            className={"debug-green"}
             position={"relative"}
             key={idx}
             gridColumn={`${positions[idx]?.x}`}
