@@ -60,6 +60,7 @@ function config(cfg) {
 }
 
 function getRandomPos() {
+  if (typeof window === "undefined") return { x: 0, y: 0 };
   return {
     x: Math.random() * (window.innerWidth / 2) + window.innerWidth / 4,
     y: Math.random() * (window.innerHeight / 2) + window.innerHeight / 4,
