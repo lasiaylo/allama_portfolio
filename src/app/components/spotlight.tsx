@@ -58,6 +58,12 @@ function getRandomPos() {
   };
 }
 
+enum SpotlightState {
+  FOLLOW,
+  VIGNETTE,
+  HIDDEN,
+}
+
 const RAND_RANGE = 200;
 
 export function Spotlight() {
@@ -74,7 +80,7 @@ export function Spotlight() {
   const hashSet = isHashSet(useHash());
 
   const offset = useRef<Element>(null);
-  const isExpand = useRef(false);
+  const state = useRef(SpotlightState.HIDDEN);
   const lastPos = useRef(getRandomPos());
 
   const [{ x, y, size, color }, api] = useSpring(
@@ -92,9 +98,8 @@ export function Spotlight() {
     const updateMousePos = (e: MouseEvent) => {
       const { clientX, clientY } = e;
       lastPos.current = { x: clientX, y: clientY };
-      if (hidden || hashSet) return;
+      if (state.current !== SpotlightState.FOLLOW) return;
       let pos, size;
-      isExpand.current = false;
       if (bound) {
         const { x, y, width, height } = bound;
         const [centerX, centerY] = [x + width / 2, y + height / 2];
@@ -112,7 +117,6 @@ export function Spotlight() {
         ...pos,
         size,
         color: WHITE,
-        config: config(CONFIG),
         immediate: false,
       });
     };
@@ -125,8 +129,10 @@ export function Spotlight() {
 
   useEffect(() => {
     if (hidden) {
+      state.current = SpotlightState.HIDDEN;
       api.start({
         size: 0,
+        color: WHITE,
         config: config(FASTEST),
       });
       return;
@@ -139,7 +145,7 @@ export function Spotlight() {
             color: BLACK,
             config: config(FAST),
           });
-          isExpand.current = true;
+          state.current = SpotlightState.VIGNETTE;
           await next({
             ...getPos(window.innerWidth / 2, window.innerHeight / 2),
             size: 60,
@@ -149,20 +155,22 @@ export function Spotlight() {
       });
       return;
     }
+    const timeout = setTimeout(() => {
+      api.set({
+        x: lastPos.current.x - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
+        y: lastPos.current.y - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
+        size: 0,
+      });
+      api.start({
+        ...getPos(lastPos.current.x, lastPos.current.y),
+        color: WHITE,
+        size: SIZE,
+        config: config(CONFIG),
+      });
+      state.current = SpotlightState.FOLLOW;
+    }, 250);
 
-    isExpand.current = false;
-    api.set({
-      x: lastPos.current.x - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
-      y: lastPos.current.y - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
-      size: 0,
-    });
-    api.start({
-      ...getPos(lastPos.current.x, lastPos.current.y),
-      color: WHITE,
-      size: SIZE,
-      config: config(CONFIG),
-      // immediate: (key) => key === "x" || key === "y",
-    });
+    return () => clearTimeout(timeout);
   }, [api, hashSet, hidden]);
 
   return (
@@ -174,7 +182,7 @@ export function Spotlight() {
         style={{
           background: to([x, y, size, color], (x, y, size, color) => {
             const rgb = `${color[0]}, ${color[1]}, ${color[2]}`;
-            return !isExpand.current
+            return state.current !== SpotlightState.VIGNETTE
               ? `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`
               : `radial-gradient(ellipse at center, rgb(${COLOR}), rgb(${BLACK})${size}%)`;
           }),
