@@ -108,7 +108,6 @@ export function Spotlight() {
     }),
     [NORMAL],
   );
-
   const reset = useCallback(() => {
     api.set({
       x: lastPos.current.x - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
@@ -157,6 +156,8 @@ export function Spotlight() {
 
   const timeout = useRef<NodeJS.Timeout | undefined>();
   useEffect(() => {
+    if (state.current === SpotlightState.VIGNETTE) return;
+
     clearTimeout(timeout.current);
     if (hidden) {
       if (bound) {
