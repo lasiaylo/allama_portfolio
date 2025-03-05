@@ -7,6 +7,8 @@ body {
 #root {
   overflow: clip;
   --color-background: #fffef8;
+  --light: #fffef8;
+  --dark: #1c2024;
 }
 
 h1 {
@@ -49,9 +51,52 @@ ul {
   z-index: 1;
 }
 
+.fade-in {
+  opacity: 1;
+  animation-name: fadeInOpacity;
+  animation-iteration-count: 1;
+  animation-timing-function: ease-in;
+  animation-duration: 500ms;
+}
+
+@keyframes fadeInOpacity {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 .page-details {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  background-color: var(--dark);
+}
+
+.overflow {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black var(--top-mask-size, 0),
+    black calc(100% - var(--bottom-mask-size, 0)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black var(--top-mask-size, 0),
+    black calc(100% - var(--bottom-mask-size, 0)),
+    transparent 100%
+  );
+  --top-mask-size: 0px;
+  --bottom-mask-size: 0px;
+}
+
+.top-overflowing {
+  --top-mask-size: 48px !important;
+}
+
+.bottom-overflowing {
+  --bottom-mask-size: 48px !important;
 }
 
 .radix-themes {

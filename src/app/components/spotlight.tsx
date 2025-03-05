@@ -6,6 +6,7 @@ import { Position } from "@/app/components/scatter";
 import { getHoverBound, useSpotlight, useHover } from "@/app/stores";
 import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
+import { TOP_OFFSET } from "@/app/components/detailedView";
 
 // const NICE = "255, 254, 248";
 const COLOR = `255, 254, 248`;
@@ -148,7 +149,7 @@ export function Spotlight() {
           state.current = SpotlightState.VIGNETTE;
           await next({
             ...getPos(window.innerWidth / 2, window.innerHeight / 2),
-            size: 60,
+            size: 400,
             config: config(CONFIG),
           });
         },
@@ -185,7 +186,7 @@ export function Spotlight() {
             const rgb = `${r}, ${g}, ${b}`;
             return state.current !== SpotlightState.VIGNETTE
               ? `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`
-              : `radial-gradient(ellipse at center, rgb(${COLOR}), rgb(${BLACK})${size}%)`;
+              : `radial-gradient(ellipse at center calc(${TOP_OFFSET}vh + ${180}px), rgb(${COLOR}), rgb(${BLACK})${size}px)`;
           }),
         }}
       />
