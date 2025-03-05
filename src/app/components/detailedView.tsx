@@ -8,10 +8,8 @@ import classNames from "classnames";
 import { PageData } from "@/app/types";
 import useHashPage, { isHashSet, setHash } from "@/app/hooks/useHashPage";
 import { useHover } from "@/app/stores";
-import { animated, useSpring } from "react-spring";
+import { animated } from "react-spring";
 import { Markdown } from "@/app/components/markdown";
-
-const COLOR = `0, 0, 0`;
 
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const page = useHashPage(pages);
@@ -21,7 +19,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
   const onlyHover = page === undefined && id;
   return (
     <Flex
-      className={classNames("debug-blue", "float", {
+      className={classNames("float", {
         "no-select": onlyHover,
       })}
       position={"absolute"}
