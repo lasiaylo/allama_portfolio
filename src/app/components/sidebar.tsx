@@ -72,5 +72,5 @@ export function ContactInfo({ email }: { email: string }) {
 }
 
 export function GetCardStyle() {
-  return "transparent float-2 light";
+  return "float-2";
 }

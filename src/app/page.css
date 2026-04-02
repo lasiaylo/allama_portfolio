@@ -6,8 +6,6 @@ body {
 
 #root {
   overflow: clip;
-  --background: #fffef8;
-  --light: #fffef8;
 }
 
 h1 {

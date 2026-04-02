@@ -31,6 +31,7 @@ export default async function RootLayout({
   const { name, description, contactEmail, profilePic } =
     await FetchPersonalInfo();
 
+  // @ts-ignore
   const tabNames: string[] = (await FetchTabNames()).map((tab) => tab.name);
   return (
     <html lang="en" className={fraunces.variable}>
@@ -38,14 +39,14 @@ export default async function RootLayout({
         <Theme accentColor={"indigo"}>
           <Flex className={"full"}>
             <Flex m="5" position="relative" flexGrow={"1"}>
-              {children}
-              <Spotlight />
               <Sidebar
                 name={name}
                 profilePicUrl={profilePic.url}
                 description={description}
                 tabNames={tabNames}
               />
+              {children}
+              <Spotlight />
               <ContactInfo email={contactEmail} />
             </Flex>
           </Flex>

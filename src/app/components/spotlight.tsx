@@ -6,15 +6,11 @@ import { Position } from "@/app/components/scatter";
 import { getHoverBound, useHover, useSpotlight } from "@/app/stores";
 import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
-import { TOP_OFFSET } from "@/app/components/detailedView";
 
-// const NICE = "255, 254, 248";
-const COLOR = `255, 254, 248`;
 const BIG_SIZE = 120;
 const SIZE = 40;
 
-const WHITE = [255, 254, 248];
-const BLACK = [0, 0, 0];
+const WHITE = [255, 255, 255];
 
 const SLOW = {
   mass: 1,
@@ -194,28 +190,6 @@ export function Spotlight() {
     state.current = SpotlightState.FOLLOW;
   }, [api, reset, hidden, bound]);
 
-  // useEffect(() => {
-  //   if (hashSet) {
-  //     api.start({
-  //       to: async (next) => {
-  //         await next({
-  //           size: 0,
-  //           color: BLACK,
-  //           config: config(FAST),
-  //         });
-  //         state.current = SpotlightState.VIGNETTE;
-  //         await next({
-  //           ...getPos(window.innerWidth / 2, window.innerHeight / 2),
-  //           size: VIGNETTE_SIZE,
-  //           config: config(NORMAL),
-  //         });
-  //       },
-  //     });
-  //     return;
-  //   }
-  //   reset();
-  // }, [api, reset, hashSet]);
-
   return (
     <>
       <animated.div
@@ -234,9 +208,6 @@ export function Spotlight() {
     </>
   );
 }
-
-// `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`
-// : `radial-gradient(ellipse at center, rgb(${COLOR}), rgb(0, 0, 0)${size}%)`;
 
 function IsInBounds(position: Position, domRect: DOMRect) {
   const [clientX, clientY] = [position.x, position.y];
