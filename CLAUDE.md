@@ -32,7 +32,7 @@ Next.js 15 App Router portfolio site. Content comes from **Contentful CMS** via 
 - `pageSelect.tsx` — Tab navigation + project list
 - `detailedView.tsx` — Modal overlay for project details (triggered by URL hash)
 - `spotlight.tsx` — Cursor-following spotlight effect using react-spring (states: FOLLOW, PREVIEW, VIGNETTE)
-- `personalInfoCard.tsx` — Profile sidebar
+- `contactInfo.tsx` — Profile sidebar
 
 ### Styling
 

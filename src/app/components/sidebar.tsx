@@ -4,25 +4,27 @@ import { Box, Flex, Heading, Text } from "@radix-ui/themes";
 import Image from "next/image";
 import { Markdown } from "@/app/components/markdown";
 import React from "react";
-import classNames from "classnames";
 import NextLink from "next/link";
 import { setSpotlight } from "@/app/stores";
+import { TabSelector } from "@/app/components/pageSelect";
+import { slug } from "@/app/util/slugUtil";
 
 export const INFO_WIDTH = 220;
 
-export function PersonalInfoCard({
+export function Sidebar({
   name,
   profilePicUrl,
   description,
+  tabNames,
 }: {
   name: string;
   profilePicUrl: string;
   description: string;
+  tabNames: string[];
 }) {
   return (
     <Flex
       className={GetCardStyle()}
-      position={"absolute"}
       p={"2"}
       direction={"column"}
       width={`${INFO_WIDTH}px`}
@@ -40,6 +42,15 @@ export function PersonalInfoCard({
         width={"125"}
       />
       <Markdown text={description} />
+      <Box pt={"4"}>
+        <TabSelector
+          tabs={tabNames.map((tab) => ({
+            href: `/${slug(tab)}`,
+            label: tab.toUpperCase(),
+            id: slug(tab),
+          }))}
+        />
+      </Box>
     </Flex>
   );
 }
@@ -61,5 +72,5 @@ export function ContactInfo({ email }: { email: string }) {
 }
 
 export function GetCardStyle() {
-  return classNames("transparent", "float-2", "light");
+  return "transparent float-2 light";
 }
