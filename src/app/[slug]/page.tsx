@@ -25,7 +25,6 @@ export default async function Page({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  // @ts-ignore
   const tabNames: string[] = (await FetchTabNames()).map((tab) => tab.name);
   const res = await params;
   const selectedTab =
