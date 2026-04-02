@@ -33,8 +33,6 @@ export default async function RootLayout({
   const { name, description, contactEmail, profilePic } =
     await FetchPersonalInfo();
 
-  // @ts-ignore
-
   const names = await FetchTabandPageNames();
   const tabDict: Map<string, TabMeta> = new Map<string, TabMeta>();
   // @ts-ignore
