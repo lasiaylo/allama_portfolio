@@ -78,7 +78,7 @@ function PageDetails({ page }: { page: PageData }) {
   const formattedStart = yearStart ? new Date(yearStart).getFullYear() : null;
 
   return (
-    <Flex className="page-details dark" p="2" pt="4" gap="9" width={"100%"}>
+    <Flex className="page-details" p="2" pt="4" gap="9" width={"100%"}>
       <Flex direction={"column"} gap={"3"}>
         <Text>
           {formattedStart == null

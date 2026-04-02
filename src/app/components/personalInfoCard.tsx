@@ -4,7 +4,6 @@ import { Box, Flex, Heading, Text } from "@radix-ui/themes";
 import Image from "next/image";
 import { Markdown } from "@/app/components/markdown";
 import React from "react";
-import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 import classNames from "classnames";
 import NextLink from "next/link";
 import { setSpotlight } from "@/app/stores";
@@ -61,15 +60,6 @@ export function ContactInfo({ email }: { email: string }) {
   );
 }
 
-export function useTransitionColor() {
-  const isHash = isHashSet(useHash());
-  return {
-    transition: true,
-    dark: isHash,
-    light: !isHash,
-  };
-}
-
 export function GetCardStyle() {
-  return classNames("transparent", "float-2", useTransitionColor());
+  return classNames("transparent", "float-2", "light");
 }

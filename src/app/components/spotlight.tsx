@@ -71,7 +71,6 @@ enum SpotlightState {
   FOLLOW,
   HIDDEN,
   PREVIEW,
-  VIGNETTE,
 }
 
 const RAND_RANGE = 200;
@@ -157,8 +156,6 @@ export function Spotlight() {
 
   const timeout = useRef<NodeJS.Timeout | undefined>();
   useEffect(() => {
-    if (state.current === SpotlightState.VIGNETTE) return;
-
     clearTimeout(timeout.current);
     if (hidden) {
       if (bound) {
@@ -197,27 +194,27 @@ export function Spotlight() {
     state.current = SpotlightState.FOLLOW;
   }, [api, reset, hidden, bound]);
 
-  useEffect(() => {
-    if (hashSet) {
-      api.start({
-        to: async (next) => {
-          await next({
-            size: 0,
-            color: BLACK,
-            config: config(FAST),
-          });
-          state.current = SpotlightState.VIGNETTE;
-          await next({
-            ...getPos(window.innerWidth / 2, window.innerHeight / 2),
-            size: VIGNETTE_SIZE,
-            config: config(NORMAL),
-          });
-        },
-      });
-      return;
-    }
-    reset();
-  }, [api, reset, hashSet]);
+  // useEffect(() => {
+  //   if (hashSet) {
+  //     api.start({
+  //       to: async (next) => {
+  //         await next({
+  //           size: 0,
+  //           color: BLACK,
+  //           config: config(FAST),
+  //         });
+  //         state.current = SpotlightState.VIGNETTE;
+  //         await next({
+  //           ...getPos(window.innerWidth / 2, window.innerHeight / 2),
+  //           size: VIGNETTE_SIZE,
+  //           config: config(NORMAL),
+  //         });
+  //       },
+  //     });
+  //     return;
+  //   }
+  //   reset();
+  // }, [api, reset, hashSet]);
 
   return (
     <>
@@ -230,9 +227,7 @@ export function Spotlight() {
           background: to([x, y, size, color], (x, y, size, [r, g, b]) => {
             // @ts-ignore
             const rgb = `${r}, ${g}, ${b}`;
-            return state.current !== SpotlightState.VIGNETTE
-              ? `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`
-              : `radial-gradient(ellipse at center calc(${TOP_OFFSET}vh + ${180}px), rgb(${COLOR}), rgb(${BLACK})${size}px)`;
+            return `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`;
           }),
         }}
       />
