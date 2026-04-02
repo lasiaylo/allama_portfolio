@@ -3,12 +3,14 @@ import "./globals.css";
 import "./page.css";
 import React from "react";
 import { Flex, Theme } from "@radix-ui/themes";
-import { FetchPersonalInfo, FetchTabNames } from "@/lib/contentful";
+import { FetchPersonalInfo, FetchTabandPageNames } from "@/lib/contentful";
 
 import { Fraunces } from "next/font/google";
 import { Spotlight } from "@/app/components/spotlight";
 import { ContactInfo } from "@/app/components/contactInfo";
 import { Sidebar } from "@/app/components/sidebar";
+import { TabMeta } from "@/app/types";
+import { slug } from "@/app/util/slugUtil";
 
 // If loading a variable font, you don't need to specify the font weight
 const fraunces = Fraunces({
@@ -32,7 +34,18 @@ export default async function RootLayout({
     await FetchPersonalInfo();
 
   // @ts-ignore
-  const tabNames: string[] = (await FetchTabNames()).map((tab) => tab.name);
+
+  const names = await FetchTabandPageNames();
+  const tabDict: Map<string, TabMeta> = new Map<string, TabMeta>();
+  // @ts-ignore
+  names.forEach((tab) => {
+    tabDict.set(slug(tab.name), {
+      // @ts-ignore
+      name: tab.name,
+      pages: tab.pagesCollection.items,
+    });
+  });
+
   return (
     <html lang="en" className={fraunces.variable}>
       <body>
@@ -43,7 +56,7 @@ export default async function RootLayout({
                 name={name}
                 profilePicUrl={profilePic.url}
                 description={description}
-                tabNames={tabNames}
+                tabs={tabDict}
               />
               {children}
               <Spotlight />

@@ -1,5 +1,5 @@
 import "@radix-ui/themes/styles.css";
-import { FetchPages, FetchTabNames } from "@/lib/contentful";
+import { FetchPages, FetchTabandPageNames } from "@/lib/contentful";
 import React from "react";
 import { slug } from "@/app/util/slugUtil";
 import { PageData } from "@/app/types";
@@ -11,7 +11,7 @@ import { DetailedView } from "@/app/components/detailedView";
 // Return a list of `params` to populate the [slug] dynamic segment
 export async function generateStaticParams() {
   // @ts-ignore
-  const tabNames: string[] = (await FetchTabNames()).map((tab) =>
+  const tabNames: string[] = (await FetchTabandPageNames()).map((tab) =>
     slug(tab.name),
   );
 
@@ -25,8 +25,10 @@ export default async function Page({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  // @ts-ignore
-  const tabNames: string[] = (await FetchTabNames()).map((tab) => tab.name);
+  const tabNames: string[] = (await FetchTabandPageNames()).map(
+    // @ts-ignore
+    (tab) => tab.name,
+  );
   const res = await params;
   const selectedTab =
     tabNames.find((name) => slug(name) === res.slug) ?? tabNames[0];
@@ -42,7 +44,6 @@ export default async function Page({
       align={"center"}
     >
       <Scatter pages={pages} />
-      <PageSelect tabs={tabNames} pages={pages} selectedTab={selectedTab} />
       <DetailedView pages={pages} />
     </Flex>
   );

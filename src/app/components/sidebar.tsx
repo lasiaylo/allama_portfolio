@@ -1,26 +1,26 @@
 "use client";
 
-import { Box, Flex, Heading, Text } from "@radix-ui/themes";
+import { Flex, Heading } from "@radix-ui/themes";
 import Image from "next/image";
 import { Markdown } from "@/app/components/markdown";
 import React from "react";
 import NextLink from "next/link";
 import { setSpotlight } from "@/app/stores";
-import { TabSelector } from "@/app/components/pageSelect";
-import { slug } from "@/app/util/slugUtil";
+import { PageSelect } from "@/app/components/pageSelect";
+import { TabMeta } from "@/app/types";
 
-export const INFO_WIDTH = 220;
+export const INFO_WIDTH = 300;
 
 export function Sidebar({
   name,
   profilePicUrl,
   description,
-  tabNames,
+  tabs,
 }: {
   name: string;
   profilePicUrl: string;
   description: string;
-  tabNames: string[];
+  tabs: Map<string, TabMeta>;
 }) {
   return (
     <Flex
@@ -42,32 +42,8 @@ export function Sidebar({
         width={"125"}
       />
       <Markdown text={description} />
-      <Box pt={"4"}>
-        <TabSelector
-          tabs={tabNames.map((tab) => ({
-            href: `/${slug(tab)}`,
-            label: tab.toUpperCase(),
-            id: slug(tab),
-          }))}
-        />
-      </Box>
+      <PageSelect tabs={tabs} />
     </Flex>
-  );
-}
-
-export function ContactInfo({ email }: { email: string }) {
-  return (
-    <Box
-      className={GetCardStyle()}
-      p={"2"}
-      position={"absolute"}
-      bottom="0"
-      right={"0"}
-      onMouseOver={() => setSpotlight(true)}
-      onMouseLeave={() => setSpotlight(false)}
-    >
-      <Text>{email}</Text>
-    </Box>
   );
 }
 

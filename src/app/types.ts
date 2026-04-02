@@ -4,6 +4,14 @@ export type Media = {
   height: number;
 };
 
+export type TabMeta = {
+  name: string;
+  pages: {
+    sys: { id: string };
+    title: string;
+  }[];
+};
+
 export type PageData = {
   sys: { id: string };
   title: string;

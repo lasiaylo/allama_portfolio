@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { FetchTabNames } from "@/lib/contentful";
+import { FetchTabandPageNames } from "@/lib/contentful";
 import { slug } from "@/app/util/slugUtil";
 
 const nextConfig: NextConfig = {
@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   async redirects() {
-    const tabNames = await FetchTabNames();
+    const tabNames = await FetchTabandPageNames();
     return [
       {
         source: "/",

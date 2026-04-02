@@ -59,15 +59,24 @@ export async function FetchPersonalInfo() {
   return res?.data?.personalInfoCollection?.items[0];
 }
 
-export async function FetchTabNames() {
+export async function FetchTabandPageNames() {
   const res = await fetchGraphQL(
     `query {
-      tabCollection {
-        items {
-          name
+        tabCollection {
+          items {
+            name
+            pagesCollection {
+              items {
+                sys {
+                  id
+                }
+                title
+                
+              }
+            }
+          }
         }
       }
-    }
     `,
   );
   return res?.data?.tabCollection?.items;
