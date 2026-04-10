@@ -70,7 +70,6 @@ enum SpotlightState {
 }
 
 const RAND_RANGE = 200;
-const VIGNETTE_SIZE = 400;
 
 export function Spotlight() {
   function getPos(xPos: number, yPos: number) {

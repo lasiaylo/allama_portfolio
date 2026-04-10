@@ -5,7 +5,6 @@ import { slug } from "@/app/util/slugUtil";
 import { PageData } from "@/app/types";
 import { Flex } from "@radix-ui/themes";
 import { Scatter } from "@/app/components/scatter";
-import { PageSelect } from "@/app/components/pageSelect";
 import { DetailedView } from "@/app/components/detailedView";
 
 // Return a list of `params` to populate the [slug] dynamic segment
@@ -40,8 +39,7 @@ export default async function Page({
       className={"playground"}
       width={"100%"}
       height={"100%"}
-      justify={"center"}
-      align={"center"}
+      direction={"column"}
     >
       <Scatter pages={pages} />
       <DetailedView pages={pages} />

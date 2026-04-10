@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Box, Flex, Grid } from "@radix-ui/themes";
+import { Flex, Grid } from "@radix-ui/themes";
 import Image from "next/image";
 import { PageData } from "@/app/types";
 import { setBounds, setHover } from "@/app/stores";
@@ -55,7 +55,8 @@ export function Scatter({ pages }: { pages: PageData[] }) {
 
   return (
     <Grid
-      className={"scatter fill"}
+      className={"debug-green"}
+      flexGrow={"1"}
       pt={"4"}
       pb={"45px"}
       columns={"4"}

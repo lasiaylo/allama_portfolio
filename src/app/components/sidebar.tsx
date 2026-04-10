@@ -8,6 +8,7 @@ import NextLink from "next/link";
 import { setSpotlight } from "@/app/stores";
 import { PageSelect } from "@/app/components/pageSelect";
 import { TabMeta } from "@/app/types";
+import { ContactInfo } from "@/app/components/contactInfo";
 
 export const INFO_WIDTH = 300;
 
@@ -16,11 +17,13 @@ export function Sidebar({
   profilePicUrl,
   description,
   tabs,
+  contact,
 }: {
   name: string;
   profilePicUrl: string;
   description: string;
   tabs: Map<string, TabMeta>;
+  contact: string;
 }) {
   return (
     <Flex
@@ -43,6 +46,7 @@ export function Sidebar({
       />
       <Markdown text={description} />
       <PageSelect tabs={tabs} />
+      <ContactInfo email={contact} />
     </Flex>
   );
 }

@@ -55,10 +55,10 @@ export default async function RootLayout({
                 profilePicUrl={profilePic.url}
                 description={description}
                 tabs={tabDict}
+                contact={contactEmail}
               />
               {children}
               <Spotlight />
-              <ContactInfo email={contactEmail} />
             </Flex>
           </Flex>
         </Theme>

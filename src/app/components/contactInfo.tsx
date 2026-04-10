@@ -12,7 +12,6 @@ export function ContactInfo({ email }: { email: string }) {
       p={"2"}
       position={"absolute"}
       bottom="0"
-      right={"0"}
       onMouseOver={() => setSpotlight(true)}
       onMouseLeave={() => setSpotlight(false)}
     >
