@@ -37,10 +37,6 @@ ul {
   transition: color 750ms ease-in;
 }
 
-.light {
-  color: #1c2024;
-}
-
 .float {
   z-index: 1;
 }
@@ -124,7 +120,7 @@ ul {
 }
 
 .playground {
-  background-color: #0a0a0a;
+  background-color: var(--foreground);
 }
 
 .full {
