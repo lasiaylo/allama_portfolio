@@ -20,8 +20,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
   return (
     <Flex
       className={"float"}
-      flexGrow={"1"}
-      flexBasis={"200px"}
+      height={"650px"}
       gap={"5"}
       onClick={() => setHash()}
       direction={"column"}
@@ -35,20 +34,13 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
 }
 
 function PageDetails({ page }: { page: PageData }) {
-  const { description, yearStart, yearFinished } = page;
-  const formattedFinished = new Date(yearFinished).getFullYear();
-  const formattedStart = yearStart ? new Date(yearStart).getFullYear() : null;
+  const { description1, year } = page;
+  const yearLabel = new Date(year).getFullYear();
 
   return (
-    <Flex className="page-details fade-in" gap="9" width={"100%"}>
-      <Flex direction={"column"} gap={"3"}>
-        <Text>
-          {formattedStart == null
-            ? formattedFinished
-            : `${formattedStart} – ${formattedFinished}`}
-        </Text>
-      </Flex>
-      <Markdown text={description} />
+    <Flex className="page-details fade-in" gap="6">
+      <Text as={"p"}>{yearLabel}</Text>
+      <Markdown text={description1} />
     </Flex>
   );
 }

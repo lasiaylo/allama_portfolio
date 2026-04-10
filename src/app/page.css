@@ -119,8 +119,11 @@ ul {
   pointer-events: none;
 }
 
-.playground {
-  background-color: var(--foreground);
+.page {
+  background-color: var(--background);
+}
+.page-details {
+  column-count: 3;
 }
 
 .full {

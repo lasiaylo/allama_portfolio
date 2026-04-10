@@ -15,11 +15,9 @@ export type TabMeta = {
 export type PageData = {
   sys: { id: string };
   title: string;
-  description: string;
-  yearFinished: string;
-  roles: string[];
+  description1: string;
+  description2: string;
+  year: string;
   previewImage: Media;
   link: string;
-  previewVideo?: Media;
-  yearStart?: string;
 };

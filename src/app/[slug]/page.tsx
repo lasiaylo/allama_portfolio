@@ -36,7 +36,7 @@ export default async function Page({
   return (
     <Flex
       position={"relative"}
-      className={"playground"}
+      className={"page"}
       width={"100%"}
       height={"100%"}
       direction={"column"}

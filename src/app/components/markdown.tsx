@@ -1,5 +1,8 @@
 import { marked } from "marked";
 
+import parse from "html-react-parser";
+
 export function Markdown({ text }: { text: string }) {
-  return <div dangerouslySetInnerHTML={{ __html: marked.parse(text) }} />;
+  const markdown = marked.parse(text, { async: false });
+  return parse(markdown);
 }

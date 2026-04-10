@@ -54,14 +54,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
   }, [pages]);
 
   return (
-    <Grid
-      className={"debug-green"}
-      flexGrow={"1"}
-      pt={"4"}
-      pb={"45px"}
-      columns={"4"}
-      rows={"4"}
-    >
+    <Grid className={"debug-green"} columns={"4"} rows={"4"}>
       {pages.map((page, idx) => {
         return (
           <Flex
