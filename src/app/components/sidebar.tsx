@@ -1,5 +1,3 @@
-"use client";
-
 import { Flex, Heading } from "@radix-ui/themes";
 import Image from "next/image";
 import { Markdown } from "@/app/components/markdown";
@@ -26,7 +24,7 @@ export function Sidebar({
 }) {
   return (
     <Flex
-      className={GetCardStyle()}
+      className={"float"}
       p={"2"}
       direction={"column"}
       width={`${INFO_WIDTH}px`}
@@ -46,8 +44,4 @@ export function Sidebar({
       <ContactInfo email={contact} />
     </Flex>
   );
-}
-
-export function GetCardStyle() {
-  return "float-2";
 }
