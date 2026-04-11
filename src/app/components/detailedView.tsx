@@ -4,8 +4,8 @@ import { Flex, Heading, Text } from "@radix-ui/themes";
 import React from "react";
 import { PageData } from "@/app/types";
 import useHashPage, { setHash } from "@/app/hooks/useHashPage";
-import { setSpotlight, useHover } from "@/app/stores";
-import { Markdown } from "@/app/components/markdown";
+import { useHover } from "@/app/stores";
+import Markdown from "react-markdown";
 
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const page = useHashPage(pages);
@@ -21,11 +21,9 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
     <Flex
       className={"float"}
       height={"650px"}
-      gap={"5"}
+      gap={"4"}
       onClick={() => setHash()}
       direction={"column"}
-      onMouseEnter={() => setSpotlight(true)}
-      onMouseLeave={() => setSpotlight(false)}
     >
       {title}
       {page && <PageDetails page={page} />}
@@ -38,9 +36,16 @@ function PageDetails({ page }: { page: PageData }) {
   const yearLabel = new Date(year).getFullYear();
 
   return (
-    <Flex className="page-details fade-in" gap="6">
-      <Text as={"p"}>{yearLabel}</Text>
-      <Markdown text={description1} />
-    </Flex>
+    <div className="page-details fade-in">
+      <Text as={"p"}>yearLabel</Text>
+      <Markdown
+        components={{
+          p: ({ children }) => <p>{children}</p>,
+          a: ({ href, children }) => <link href={href}>{children}</link>,
+        }}
+      >
+        {description1}
+      </Markdown>
+    </div>
   );
 }

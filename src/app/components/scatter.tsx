@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Flex, Grid } from "@radix-ui/themes";
 import Image from "next/image";
 import { PageData } from "@/app/types";
-import { setBounds, setHover } from "@/app/stores";
+import { setBounds, setHover, setSpotlight } from "@/app/stores";
 import { setHash } from "@/app/hooks/useHashPage";
 
 export type Position = {
@@ -54,7 +54,13 @@ export function Scatter({ pages }: { pages: PageData[] }) {
   }, [pages]);
 
   return (
-    <Grid className={"debug-green"} columns={"4"} rows={"4"}>
+    <Grid
+      className={"debug-green"}
+      columns={"4"}
+      rows={"4"}
+      onMouseEnter={() => setSpotlight(false)}
+      onMouseLeave={() => setSpotlight(true)}
+    >
       {pages.map((page, idx) => {
         return (
           <Flex

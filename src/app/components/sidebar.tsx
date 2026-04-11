@@ -5,7 +5,6 @@ import Image from "next/image";
 import { Markdown } from "@/app/components/markdown";
 import React from "react";
 import NextLink from "next/link";
-import { setSpotlight } from "@/app/stores";
 import { PageSelect } from "@/app/components/pageSelect";
 import { TabMeta } from "@/app/types";
 import { ContactInfo } from "@/app/components/contactInfo";
@@ -32,8 +31,6 @@ export function Sidebar({
       direction={"column"}
       width={`${INFO_WIDTH}px`}
       gap={"4"}
-      onMouseEnter={() => setSpotlight(true)}
-      onMouseLeave={() => setSpotlight(false)}
     >
       <NextLink href={"/"}>
         <Heading>{name}</Heading>

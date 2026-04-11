@@ -122,8 +122,14 @@ ul {
 .page {
   background-color: var(--background);
 }
+
 .page-details {
-  column-count: 3;
+  column-width: 200px;
+}
+
+p {
+  -moz-column-break-before: always;
+  break-before: column;
 }
 
 .full {
