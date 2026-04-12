@@ -1,11 +1,10 @@
-import { Flex, Heading } from "@radix-ui/themes";
+import { Box, Flex, Heading, Text } from "@radix-ui/themes";
 import Image from "next/image";
 import { Markdown } from "@/app/components/markdown";
 import React from "react";
 import NextLink from "next/link";
 import { PageSelect } from "@/app/components/pageSelect";
 import { TabMeta } from "@/app/types";
-import { ContactInfo } from "@/app/components/contactInfo";
 
 export const INFO_WIDTH = 300;
 
@@ -41,7 +40,9 @@ export function Sidebar({
       />
       <Markdown text={description} />
       <PageSelect tabs={tabs} />
-      <ContactInfo email={contact} />
+      <Box mt={"auto"}>
+        <Text>{contact}</Text>
+      </Box>
     </Flex>
   );
 }

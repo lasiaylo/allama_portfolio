@@ -7,7 +7,6 @@ import { FetchPersonalInfo, FetchTabandPageNames } from "@/lib/contentful";
 
 import { Fraunces } from "next/font/google";
 import { Spotlight } from "@/app/components/spotlight";
-import { ContactInfo } from "@/app/components/contactInfo";
 import { Sidebar } from "@/app/components/sidebar";
 import { TabMeta } from "@/app/types";
 import { slug } from "@/app/util/slugUtil";
