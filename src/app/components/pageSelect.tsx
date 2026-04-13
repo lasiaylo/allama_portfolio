@@ -29,19 +29,17 @@ export function PageSelect({ tabs }: { tabs: Map<string, TabMeta> }) {
           .toArray()}
         selectedTab={currTab}
       />
-      <Box pl={"4"}>
-        <TabSelector
-          // @ts-ignore
-          tabs={currPages.map((page) => ({
-            href: page.title.toLowerCase(),
-            label: page.title.toLowerCase(),
-            id: page.sys.id,
-          }))}
-          onHover={setHover}
-          isHash={true}
-          selectedTab={slug(hash)}
-        />
-      </Box>
+      <TabSelector
+        // @ts-ignore
+        tabs={currPages.map((page) => ({
+          href: page.title.toLowerCase(),
+          label: page.title.toLowerCase(),
+          id: page.sys.id,
+        }))}
+        onHover={setHover}
+        isHash={true}
+        selectedTab={slug(hash)}
+      />
     </>
   );
 }
