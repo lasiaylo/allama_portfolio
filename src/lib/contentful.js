@@ -108,7 +108,6 @@ export async function FetchPages(tabName) {
 }
     `,
   );
-  console.log(res);
   return res?.data?.tabCollection?.items[0]?.pagesCollection.items;
 }
 

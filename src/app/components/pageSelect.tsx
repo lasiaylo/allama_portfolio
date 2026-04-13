@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Box, Link as RadixLink, Text } from "@radix-ui/themes";
+import { Link as RadixLink, Text } from "@radix-ui/themes";
 import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
 import NextLink from "next/link";
 import classNames from "classnames";

@@ -1,14 +1,16 @@
 ﻿"use client";
 
-import { Flex, Heading, Text } from "@radix-ui/themes";
+import { Flex, Heading } from "@radix-ui/themes";
 import React from "react";
 import { PageData } from "@/app/types";
-import useHashPage, { setHash } from "@/app/hooks/useHashPage";
+import { setHash, useHash } from "@/app/hooks/useHashPage";
 import { useHover } from "@/app/stores";
 import { RadixMarkdown } from "./RadixMarkdown";
+import { slug } from "@/app/util/slugUtil";
 
 export function DetailedView({ pages }: { pages: PageData[] }) {
-  const page = useHashPage(pages);
+  const hash = useHash();
+  const page = pages.find((page) => slug(page.title) === hash.replace("#", ""));
   const { id } = useHover();
 
   const title = (
