@@ -5,7 +5,7 @@ import React from "react";
 import { PageData } from "@/app/types";
 import useHashPage, { setHash } from "@/app/hooks/useHashPage";
 import { useHover } from "@/app/stores";
-import Markdown from "react-markdown";
+import { RadixMarkdown } from "./RadixMarkdown";
 
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const page = useHashPage(pages);
@@ -19,8 +19,8 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
 
   return (
     <Flex
-      className={"float"}
-      height={"650px"}
+      className={"float debug-red"}
+      flexBasis={"650px"}
       gap={"4"}
       onClick={() => setHash()}
       direction={"column"}
@@ -37,15 +37,7 @@ function PageDetails({ page }: { page: PageData }) {
 
   return (
     <div className="page-details fade-in">
-      <Text as={"p"}>yearLabel</Text>
-      <Markdown
-        components={{
-          p: ({ children }) => <p>{children}</p>,
-          a: ({ href, children }) => <link href={href}>{children}</link>,
-        }}
-      >
-        {description1}
-      </Markdown>
+      <RadixMarkdown text={description1} />
     </div>
   );
 }

@@ -56,6 +56,8 @@ export function Scatter({ pages }: { pages: PageData[] }) {
   return (
     <Grid
       className={"debug-green"}
+      flexGrow={"0"}
+      flexBasis={"10px"}
       columns={"4"}
       rows={"4"}
       onMouseEnter={() => setSpotlight(false)}

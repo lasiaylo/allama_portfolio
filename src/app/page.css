@@ -37,6 +37,12 @@ ul {
   transition: color 750ms ease-in;
 }
 
+.underline-auto:hover {
+  text-decoration-line: underline;
+  text-underline-offset: calc(0.025em + 2px);
+  text-decoration-thickness: min(2px, max(1px, 0.05em));
+}
+
 .float {
   z-index: 1;
 }

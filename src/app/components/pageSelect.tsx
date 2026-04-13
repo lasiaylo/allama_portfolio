@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Flex } from "@radix-ui/themes";
+import { Link as RadixLink, Text } from "@radix-ui/themes";
 import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
 import NextLink from "next/link";
 import classNames from "classnames";
@@ -14,6 +14,7 @@ import { TabMeta } from "@/app/types";
 export function PageSelect({ tabs }: { tabs: Map<string, TabMeta> }) {
   const currTab = slug(usePathname());
   const hash = useHash();
+
   const currPages = tabs.get(currTab)?.pages;
   return (
     <>
@@ -70,12 +71,28 @@ export function TabSelector({
             onMouseEnter={() => (onHover ? onHover(id) : {})}
             onMouseLeave={() => (onHover ? onHover() : {})}
           >
-            <Link asChild className="NavigationMenuLink">
+            <Link className="NavigationMenuLink">
               {isHash ? (
-                <Flex onClick={() => setHash(href)}>{label}</Flex>
-              ) : (
-                <NextLink href={href} prefetch={true}>
+                <RadixLink
+                  size={"2"}
+                  href={`#${slug(href)}`}
+                  onClick={() => setHash(href)}
+                  color={"gray"}
+                  highContrast
+                  underline={"hover"}
+                >
                   {label}
+                </RadixLink>
+              ) : (
+                <NextLink href={href}>
+                  <Text
+                    className={"rt-Link underline-auto"}
+                    size={"2"}
+                    color={"gray"}
+                    highContrast
+                  >
+                    {label}
+                  </Text>
                 </NextLink>
               )}
             </Link>

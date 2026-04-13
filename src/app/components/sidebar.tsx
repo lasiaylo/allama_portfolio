@@ -1,12 +1,12 @@
 import { Box, Flex, Heading, Text } from "@radix-ui/themes";
 import Image from "next/image";
-import { Markdown } from "@/app/components/markdown";
 import React from "react";
 import NextLink from "next/link";
 import { PageSelect } from "@/app/components/pageSelect";
 import { TabMeta } from "@/app/types";
+import { RadixMarkdown } from "@/app/components/RadixMarkdown";
 
-export const INFO_WIDTH = 300;
+export const INFO_WIDTH = 200;
 
 export function Sidebar({
   name,
@@ -26,7 +26,9 @@ export function Sidebar({
       className={"float"}
       p={"2"}
       direction={"column"}
-      width={`${INFO_WIDTH}px`}
+      flexGrow={"0"}
+      flexShrink={"0"}
+      flexBasis={`${INFO_WIDTH}px`}
       gap={"4"}
     >
       <NextLink href={"/"}>
@@ -35,13 +37,13 @@ export function Sidebar({
       <Image
         src={profilePicUrl}
         alt={"Allamaprabhu picture"}
-        height={"125"}
-        width={"125"}
+        height={"150"}
+        width={"150"}
       />
-      <Markdown text={description} />
+      <RadixMarkdown text={description} />
       <PageSelect tabs={tabs} />
       <Box mt={"auto"}>
-        <Text>{contact}</Text>
+        <Text size={"2"}>{contact}</Text>
       </Box>
     </Flex>
   );
