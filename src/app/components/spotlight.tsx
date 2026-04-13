@@ -99,7 +99,7 @@ export function Spotlight() {
   const [{ x, y, size, color }, api] = useSpring(
     () => ({
       ...lastPos.current,
-      size: 40,
+      size: 0,
       color: WHITE,
       config: NORMAL,
       immediate: false,
@@ -119,13 +119,13 @@ export function Spotlight() {
       size: SIZE,
       config: config(NORMAL),
     });
-    state.current = SpotlightState.FOLLOW;
   }, [api]);
 
   const FollowMouse = useCallback(
     (e: MouseEvent) => {
       const { clientX, clientY } = e;
       lastPos.current = { x: clientX, y: clientY };
+      if (state.current !== SpotlightState.FOLLOW) return;
 
       let pos;
       if (hoverBound) {
@@ -152,10 +152,9 @@ export function Spotlight() {
     (bound: DOMRect) => {
       const { centerX, centerY } = getCenter(bound);
       const pos = getPos(centerX, centerY);
-      if (state.current === SpotlightState.HIDDEN) {
+      if (state.current === SpotlightState.HIDDEN && !size.isAnimating) {
         api.set(pos);
       }
-      state.current = SpotlightState.PREVIEW;
       api.start({
         ...pos,
         size: BIG_SIZE,
@@ -163,21 +162,19 @@ export function Spotlight() {
         config: config(NORMAL),
       });
     },
-    [api],
+    [api, size.isAnimating],
   );
 
   const CloseSpotlight = useCallback(() => {
-    state.current = SpotlightState.HIDDEN;
     api.start({
       size: 0,
       color: WHITE,
-      config: config(FASTEST),
+      config: config(FAST),
     });
   }, [api]);
 
   useEffect(() => {
     const updateMousePos = (e: MouseEvent) => {
-      if (state.current !== SpotlightState.FOLLOW) return;
       FollowMouse(e);
     };
 
@@ -186,8 +183,6 @@ export function Spotlight() {
       window.removeEventListener("mousemove", updateMousePos);
     };
   }, [FollowMouse]);
-
-  const timeout = useRef<NodeJS.Timeout | undefined>();
 
   if (hashBound) {
     FocusSpotlight(hashBound);
@@ -200,14 +195,16 @@ export function Spotlight() {
     state.current = SpotlightState.HIDDEN;
   }
   useEffect(() => {
-    clearTimeout(timeout.current);
-    if (state.current === SpotlightState.HIDDEN && onCanvas) {
-      console.log("START TIMEOUT");
-      timeout.current = setTimeout(SpawnSpotlight, 350);
+    if (state.current == SpotlightState.HIDDEN) {
+      const timeout = setTimeout(() => {
+        SpawnSpotlight();
+        state.current = SpotlightState.FOLLOW;
+      }, 320);
+      return () => clearTimeout(timeout);
+    }
+
+    if (state.current != SpotlightState.FOCUSED) {
       state.current = SpotlightState.FOLLOW;
-      return () => {
-        clearTimeout(timeout.current);
-      };
     }
   }, [SpawnSpotlight, onCanvas]);
 
