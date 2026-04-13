@@ -10,18 +10,20 @@ import { slug } from "@/app/util/slugUtil";
 
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
-  const page = pages.find((page) => slug(page.title) === hash.replace("#", ""));
-  const { id } = useHover();
+  const page = pages.find((page) => slug(page.title) === hash);
+  const { slug: hoverSlug } = useHover();
 
   const title = (
     <Heading as={"h2"} size={"6"}>
-      {page ? page.title : pages.find((page) => page.sys.id === id)?.title}
+      {page
+        ? page.title
+        : pages.find((page) => page.sys.id === hoverSlug)?.title}
     </Heading>
   );
 
   return (
     <Flex
-      className={"float debug-red"}
+      className={"float"}
       flexBasis={"650px"}
       gap={"4"}
       onClick={() => setHash()}

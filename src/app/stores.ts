@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 type HoverState = {
-  id?: string;
+  slug?: string;
 };
 
 type BoundState = {
@@ -9,21 +9,21 @@ type BoundState = {
 };
 
 type SpotlightState = {
-  hidden: boolean;
+  onCanvas: boolean;
 };
 
 export const useHover = create<HoverState>(() => ({
-  id: "",
+  slug: "",
 }));
 
 export const useBounds = create<BoundState>(() => ({}));
 
 export const useSpotlight = create<SpotlightState>(() => ({
-  hidden: false,
+  onCanvas: false,
 }));
 
-export function setHover(id?: string) {
-  useHover.setState(() => ({ id }));
+export function setHover(slug?: string) {
+  useHover.setState(() => ({ slug }));
 }
 
 export function getHoverBound(id?: string) {
@@ -34,6 +34,6 @@ export function setBounds(bounds?: Record<string, Element>) {
   useBounds.setState(() => ({ bounds }));
 }
 
-export function setSpotlight(hidden: boolean) {
-  useSpotlight.setState(() => ({ hidden }));
+export function setSpotlight(onCanvas: boolean) {
+  useSpotlight.setState(() => ({ onCanvas }));
 }

@@ -17,7 +17,7 @@ export const useHash = () => {
       window.removeEventListener("hashchange", onHashChanged);
     };
   }, [currTab]);
-  return hash;
+  return slug(hash);
 };
 
 export function isHashSet(id?: string) {

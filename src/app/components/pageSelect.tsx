@@ -24,7 +24,6 @@ export function PageSelect({ tabs }: { tabs: Map<string, TabMeta> }) {
           .map((tab) => ({
             href: `/${slug(tab.name)}`,
             label: tab.name.toUpperCase(),
-            id: slug(tab.name),
           }))
           .toArray()}
         selectedTab={currTab}
@@ -32,13 +31,12 @@ export function PageSelect({ tabs }: { tabs: Map<string, TabMeta> }) {
       <TabSelector
         // @ts-ignore
         tabs={currPages.map((page) => ({
-          href: page.title.toLowerCase(),
+          href: slug(page.title),
           label: page.title.toLowerCase(),
-          id: page.sys.id,
         }))}
         onHover={setHover}
         isHash={true}
-        selectedTab={slug(hash)}
+        selectedTab={hash}
       />
     </>
   );
@@ -51,7 +49,6 @@ export function TabSelector({
   selectedTab,
 }: {
   tabs: {
-    id: string;
     label: string;
     href: string;
   }[];
@@ -62,20 +59,20 @@ export function TabSelector({
   return (
     <Root orientation={"vertical"}>
       <List>
-        {tabs.map(({ href, label, id }, i) => (
+        {tabs.map(({ href, label }, i) => (
           <Item
             key={i}
             className={classNames({
               selected: slug(label) === selectedTab,
             })}
-            onMouseEnter={() => (onHover ? onHover(id) : {})}
+            onMouseEnter={() => (onHover ? onHover(href) : {})}
             onMouseLeave={() => (onHover ? onHover() : {})}
           >
-            <Link className="NavigationMenuLink">
+            <Link asChild className="NavigationMenuLink">
               {isHash ? (
                 <RadixLink
                   size={"2"}
-                  href={`#${slug(href)}`}
+                  href={`#${href}`}
                   onClick={() => setHash(href)}
                   color={"gray"}
                   highContrast

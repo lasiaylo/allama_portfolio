@@ -64,12 +64,18 @@ function getRandomPos() {
 }
 
 enum SpotlightState {
-  FOLLOW,
   HIDDEN,
+  FOLLOW,
   PREVIEW,
+  FOCUSED,
 }
 
 const RAND_RANGE = 200;
+
+function getCenter(rect: DOMRect) {
+  const { x, y, width, height } = rect;
+  return { centerX: x + width / 2, centerY: y + height / 2 };
+}
 
 export function Spotlight() {
   function getPos(xPos: number, yPos: number) {
@@ -80,14 +86,11 @@ export function Spotlight() {
     };
   }
 
-  function getCenter(rect: DOMRect) {
-    const { x, y, width, height } = rect;
-    return { centerX: x + width / 2, centerY: y + height / 2 };
-  }
-
-  const { hidden } = useSpotlight();
-  const bound = getHoverBound(useHover().id);
-  const hashSet = isHashSet(useHash());
+  const { onCanvas } = useSpotlight();
+  const hash = useHash();
+  const hashSet = isHashSet(hash);
+  const hashBound = getHoverBound(hash);
+  const hoverBound = getHoverBound(useHover().slug);
 
   const offset = useRef<Element>(null);
   const state = useRef(SpotlightState.HIDDEN);
@@ -103,7 +106,8 @@ export function Spotlight() {
     }),
     [NORMAL],
   );
-  const reset = useCallback(() => {
+
+  const SpawnSpotlight = useCallback(() => {
     api.set({
       x: lastPos.current.x - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
       y: lastPos.current.y - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
@@ -118,16 +122,15 @@ export function Spotlight() {
     state.current = SpotlightState.FOLLOW;
   }, [api]);
 
-  useEffect(() => {
-    const updateMousePos = (e: MouseEvent) => {
+  const FollowMouse = useCallback(
+    (e: MouseEvent) => {
       const { clientX, clientY } = e;
       lastPos.current = { x: clientX, y: clientY };
-      if (state.current !== SpotlightState.FOLLOW) return;
 
       let pos;
-      if (bound) {
-        const { centerX, centerY } = getCenter(bound);
-        const isInBounds = IsInBounds({ x: clientX, y: clientY }, bound);
+      if (hoverBound) {
+        const { centerX, centerY } = getCenter(hoverBound);
+        const isInBounds = IsInBounds({ x: clientX, y: clientY }, hoverBound);
         pos = getPos(
           isInBounds ? centerX + (clientX - centerX) / 1.7 : centerX,
           isInBounds ? centerY + (clientY - centerY) / 1.7 : centerY,
@@ -137,57 +140,76 @@ export function Spotlight() {
       }
       api.start({
         ...pos,
-        size: bound ? BIG_SIZE : SIZE,
+        size: hoverBound ? BIG_SIZE : SIZE,
         config: (key) => (key === "size" ? SLOW : NORMAL),
         color: WHITE,
       });
+    },
+    [api, hoverBound],
+  );
+
+  const FocusSpotlight = useCallback(
+    (bound: DOMRect) => {
+      const { centerX, centerY } = getCenter(bound);
+      const pos = getPos(centerX, centerY);
+      if (state.current === SpotlightState.HIDDEN) {
+        api.set(pos);
+      }
+      state.current = SpotlightState.PREVIEW;
+      api.start({
+        ...pos,
+        size: BIG_SIZE,
+        color: WHITE,
+        config: config(NORMAL),
+      });
+    },
+    [api],
+  );
+
+  const CloseSpotlight = useCallback(() => {
+    state.current = SpotlightState.HIDDEN;
+    api.start({
+      size: 0,
+      color: WHITE,
+      config: config(FASTEST),
+    });
+  }, [api]);
+
+  useEffect(() => {
+    const updateMousePos = (e: MouseEvent) => {
+      if (state.current !== SpotlightState.FOLLOW) return;
+      FollowMouse(e);
     };
 
     window.addEventListener("mousemove", updateMousePos);
     return () => {
       window.removeEventListener("mousemove", updateMousePos);
     };
-  }, [api, bound, hashSet]);
+  }, [FollowMouse]);
 
   const timeout = useRef<NodeJS.Timeout | undefined>();
+
+  if (hashBound) {
+    FocusSpotlight(hashBound);
+    state.current = SpotlightState.FOCUSED;
+  } else if (!onCanvas && hoverBound) {
+    FocusSpotlight(hoverBound);
+    state.current = SpotlightState.PREVIEW;
+  } else if (!onCanvas) {
+    CloseSpotlight();
+    state.current = SpotlightState.HIDDEN;
+  }
   useEffect(() => {
     clearTimeout(timeout.current);
-    if (hidden) {
-      if (bound) {
-        const { centerX, centerY } = getCenter(bound);
-        const pos = getPos(centerX, centerY);
-        if (state.current === SpotlightState.HIDDEN) {
-          api.set(pos);
-        }
-        state.current = SpotlightState.PREVIEW;
-        api.start({
-          ...pos,
-          size: BIG_SIZE,
-          color: WHITE,
-          config: config(NORMAL),
-        });
-      } else if (
-        state.current === SpotlightState.FOLLOW ||
-        state.current === SpotlightState.PREVIEW
-      ) {
-        state.current = SpotlightState.HIDDEN;
-        api.start({
-          size: 0,
-          color: WHITE,
-          config: config(FASTEST),
-        });
-      }
-      return;
-    }
-
-    if (state.current === SpotlightState.HIDDEN) {
-      timeout.current = setTimeout(reset, 350);
+    if (state.current === SpotlightState.HIDDEN && onCanvas) {
+      console.log("START TIMEOUT");
+      timeout.current = setTimeout(SpawnSpotlight, 350);
+      state.current = SpotlightState.FOLLOW;
       return () => {
         clearTimeout(timeout.current);
       };
     }
-    state.current = SpotlightState.FOLLOW;
-  }, [api, reset, hidden, bound]);
+  }, [SpawnSpotlight, onCanvas]);
 
   return (
     <>

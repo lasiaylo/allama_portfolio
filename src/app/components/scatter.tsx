@@ -6,6 +6,7 @@ import Image from "next/image";
 import { PageData } from "@/app/types";
 import { setBounds, setHover, setSpotlight } from "@/app/stores";
 import { setHash } from "@/app/hooks/useHashPage";
+import { slug } from "@/app/util/slugUtil";
 
 export type Position = {
   x: number;
@@ -60,8 +61,8 @@ export function Scatter({ pages }: { pages: PageData[] }) {
       flexBasis={"10px"}
       columns={"4"}
       rows={"4"}
-      onMouseEnter={() => setSpotlight(false)}
-      onMouseLeave={() => setSpotlight(true)}
+      onMouseEnter={() => setSpotlight(true)}
+      onMouseLeave={() => setSpotlight(false)}
     >
       {pages.map((page, idx) => {
         return (
@@ -76,14 +77,14 @@ export function Scatter({ pages }: { pages: PageData[] }) {
           >
             <Image
               ref={(ref) => {
-                htmlRef.current[page.sys.id] = ref;
+                htmlRef.current[slug(page.title)] = ref;
               }}
               className={"image"}
               src={page.previewImage.url}
               alt={`${page.title} thumbnail`}
               height={"225"}
               width={"375"}
-              onMouseEnter={() => setHover(page.sys.id)}
+              onMouseEnter={() => setHover(slug(page.title))}
               onMouseLeave={() => setHover()}
             />
           </Flex>
