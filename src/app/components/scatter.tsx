@@ -63,6 +63,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
       rows={"4"}
       onMouseEnter={() => setSpotlight(true)}
       onMouseLeave={() => setSpotlight(false)}
+      onClick={() => setHash()}
     >
       {pages.map((page, idx) => {
         return (
@@ -71,7 +72,10 @@ export function Scatter({ pages }: { pages: PageData[] }) {
             key={idx}
             gridColumn={`${positions[idx]?.x}`}
             gridRow={`${positions[idx]?.y}`}
-            onClick={() => setHash(page.title)}
+            onClick={(e) => {
+              setHash(page.title);
+              e.stopPropagation();
+            }}
             align={"center"}
             justify={"center"}
           >

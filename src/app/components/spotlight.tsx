@@ -4,7 +4,7 @@ import { animated, useSpring } from "react-spring";
 import React, { useCallback, useEffect, useRef } from "react";
 import { Position } from "@/app/components/scatter";
 import { getHoverBound, useHover, useSpotlight } from "@/app/stores";
-import { isHashSet, useHash } from "@/app/hooks/useHashPage";
+import { useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
 
 const BIG_SIZE = 120;
@@ -31,13 +31,6 @@ const NORMAL = {
 const FAST = {
   mass: 1,
   tension: 10,
-  friction: 0,
-  clamp: true,
-};
-
-const FASTEST = {
-  mass: 1,
-  tension: 50,
   friction: 0,
   clamp: true,
 };
@@ -88,7 +81,6 @@ export function Spotlight() {
 
   const { onCanvas } = useSpotlight();
   const hash = useHash();
-  const hashSet = isHashSet(hash);
   const hashBound = getHoverBound(hash);
   const hoverBound = getHoverBound(useHover().slug);
 
@@ -121,32 +113,26 @@ export function Spotlight() {
     });
   }, [api]);
 
-  const FollowMouse = useCallback(
-    (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      lastPos.current = { x: clientX, y: clientY };
-      if (state.current !== SpotlightState.FOLLOW) return;
-
-      let pos;
-      if (hoverBound) {
-        const { centerX, centerY } = getCenter(hoverBound);
-        const isInBounds = IsInBounds({ x: clientX, y: clientY }, hoverBound);
-        pos = getPos(
-          isInBounds ? centerX + (clientX - centerX) / 1.7 : centerX,
-          isInBounds ? centerY + (clientY - centerY) / 1.7 : centerY,
-        );
-      } else {
-        pos = getPos(clientX, clientY);
-      }
-      api.start({
-        ...pos,
-        size: hoverBound ? BIG_SIZE : SIZE,
-        config: (key) => (key === "size" ? SLOW : NORMAL),
-        color: WHITE,
-      });
-    },
-    [api, hoverBound],
-  );
+  const FollowMouse = useCallback(() => {
+    const { x, y } = lastPos.current;
+    let pos;
+    if (hoverBound) {
+      const { centerX, centerY } = getCenter(hoverBound);
+      const isInBounds = IsInBounds({ x: x, y: y }, hoverBound);
+      pos = getPos(
+        isInBounds ? centerX + (x - centerX) / 1.7 : centerX,
+        isInBounds ? centerY + (y - centerY) / 1.7 : centerY,
+      );
+    } else {
+      pos = getPos(x, y);
+    }
+    api.start({
+      ...pos,
+      size: hoverBound ? BIG_SIZE : SIZE,
+      config: (key) => (key === "size" ? SLOW : NORMAL),
+      color: WHITE,
+    });
+  }, [api, hoverBound]);
 
   const FocusSpotlight = useCallback(
     (bound: DOMRect) => {
@@ -175,7 +161,10 @@ export function Spotlight() {
 
   useEffect(() => {
     const updateMousePos = (e: MouseEvent) => {
-      FollowMouse(e);
+      const { clientX, clientY } = e;
+      lastPos.current = { x: clientX, y: clientY };
+      if (state.current !== SpotlightState.FOLLOW) return;
+      FollowMouse();
     };
 
     window.addEventListener("mousemove", updateMousePos);
@@ -193,6 +182,9 @@ export function Spotlight() {
   } else if (!onCanvas) {
     CloseSpotlight();
     state.current = SpotlightState.HIDDEN;
+  } else {
+    state.current = SpotlightState.FOLLOW;
+    FollowMouse();
   }
   useEffect(() => {
     if (state.current == SpotlightState.HIDDEN) {
