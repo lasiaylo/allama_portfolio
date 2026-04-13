@@ -111,6 +111,7 @@ ul {
 }
 
 .debug-green {
+  background-color: black;
   border: green dashed 1px;
 }
 .debug-fill {
