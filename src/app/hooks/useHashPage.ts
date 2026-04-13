@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 
 export const useHash = () => {
   const currTab = slug(usePathname());
-  const [hash, setHash] = useState(() => window.location.hash);
+  const [hash, setHash] = useState("");
   useEffect(() => {
     setHash(window.location.hash);
 
