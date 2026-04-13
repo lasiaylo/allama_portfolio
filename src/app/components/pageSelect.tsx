@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Link as RadixLink, Text } from "@radix-ui/themes";
+import { Box, Link as RadixLink, Text } from "@radix-ui/themes";
 import { Item, Link, List, Root } from "@radix-ui/react-navigation-menu";
 import NextLink from "next/link";
 import classNames from "classnames";
@@ -29,17 +29,19 @@ export function PageSelect({ tabs }: { tabs: Map<string, TabMeta> }) {
           .toArray()}
         selectedTab={currTab}
       />
-      <TabSelector
-        // @ts-ignore
-        tabs={currPages.map((page) => ({
-          href: page.title.toLowerCase(),
-          label: page.title.toLowerCase(),
-          id: page.sys.id,
-        }))}
-        onHover={setHover}
-        isHash={true}
-        selectedTab={slug(hash)}
-      />
+      <Box pl={"4"}>
+        <TabSelector
+          // @ts-ignore
+          tabs={currPages.map((page) => ({
+            href: page.title.toLowerCase(),
+            label: page.title.toLowerCase(),
+            id: page.sys.id,
+          }))}
+          onHover={setHover}
+          isHash={true}
+          selectedTab={slug(hash)}
+        />
+      </Box>
     </>
   );
 }

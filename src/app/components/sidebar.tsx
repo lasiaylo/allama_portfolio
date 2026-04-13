@@ -41,7 +41,9 @@ export function Sidebar({
         width={"150"}
       />
       <RadixMarkdown text={description} />
-      <PageSelect tabs={tabs} />
+      <Flex mt={"3"} direction={"column"} gap={"4"}>
+        <PageSelect tabs={tabs} />
+      </Flex>
       <Box mt={"auto"}>
         <Text size={"2"}>{contact}</Text>
       </Box>

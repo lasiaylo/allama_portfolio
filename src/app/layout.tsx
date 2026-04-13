@@ -57,7 +57,7 @@ export default async function RootLayout({
                 contact={contactEmail}
               />
               {children}
-              {/*<Spotlight />*/}
+              <Spotlight />
             </Flex>
           </Flex>
         </Theme>
