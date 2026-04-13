@@ -14,7 +14,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
   const { id } = useHover();
 
   const title = (
-    <Heading as={"h2"} size={"8"}>
+    <Heading as={"h2"} size={"6"}>
       {page ? page.title : pages.find((page) => page.sys.id === id)?.title}
     </Heading>
   );
