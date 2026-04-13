@@ -127,17 +127,8 @@ ul {
   pointer-events: none;
 }
 
-.page {
-  background-color: var(--background);
-}
-
 .page-details {
   column-width: 200px;
-}
-
-p {
-  -moz-column-break-before: always;
-  break-before: column;
 }
 
 .full {
@@ -152,4 +143,8 @@ p {
 
 .selected {
   font-weight: bold;
+}
+
+.pointer {
+  cursor: pointer;
 }

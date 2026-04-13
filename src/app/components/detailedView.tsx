@@ -13,13 +13,9 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
   const page = pages.find((page) => slug(page.title) === hash);
   const { slug: hoverSlug } = useHover();
 
-  const title = (
-    <Heading as={"h2"} size={"6"}>
-      {page
-        ? page.title
-        : pages.find((page) => page.sys.id === hoverSlug)?.title}
-    </Heading>
-  );
+  const titleLabel = page
+    ? page.title
+    : pages.find((page) => slug(page.title) === hoverSlug)?.title;
 
   return (
     <Flex
@@ -29,7 +25,11 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
       onClick={() => setHash()}
       direction={"column"}
     >
-      {title}
+      {titleLabel && (
+        <Heading className="fade-in" as={"h2"} size={"6"}>
+          {titleLabel}
+        </Heading>
+      )}
       {page && <PageDetails page={page} />}
     </Flex>
   );

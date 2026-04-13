@@ -5,8 +5,9 @@ import { Flex, Grid } from "@radix-ui/themes";
 import Image from "next/image";
 import { PageData } from "@/app/types";
 import { setBounds, setHover, setSpotlight } from "@/app/stores";
-import { setHash } from "@/app/hooks/useHashPage";
+import { isHashSet, setHash, useHash } from "@/app/hooks/useHashPage";
 import { slug } from "@/app/util/slugUtil";
+import classNames from "classnames";
 
 export type Position = {
   x: number;
@@ -21,6 +22,7 @@ const BANNED = [
 ];
 
 export function Scatter({ pages }: { pages: PageData[] }) {
+  const hasHash = isHashSet(useHash());
   const htmlRef = useRef<Record<string, Element | null>>({});
 
   useEffect(() => {
@@ -73,6 +75,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
             gridColumn={`${positions[idx]?.x}`}
             gridRow={`${positions[idx]?.y}`}
             onClick={(e) => {
+              if (hasHash) return;
               setHash(page.title);
               e.stopPropagation();
             }}
@@ -83,7 +86,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
               ref={(ref) => {
                 htmlRef.current[slug(page.title)] = ref;
               }}
-              className={"image"}
+              className={classNames({ pointer: hasHash })}
               src={page.previewImage.url}
               alt={`${page.title} thumbnail`}
               height={"225"}
