@@ -9,10 +9,13 @@ import { DetailedView } from "@/app/components/detailedView";
 
 // Return a list of `params` to populate the [slug] dynamic segment
 export async function generateStaticParams() {
+  const data = await FetchTabandPageNames();
+  if (!data) {
+    return;
+  }
+
   // @ts-ignore
-  const tabNames: string[] = (await FetchTabandPageNames()).map((tab) =>
-    slug(tab.name),
-  );
+  const tabNames: string[] = data.map((tab) => slug(tab.name));
 
   return tabNames.map((name) => ({
     slug: name,
@@ -24,7 +27,12 @@ export default async function Page({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const tabNames: string[] = (await FetchTabandPageNames()).map(
+  if (!params) {
+    return;
+  }
+  const data = await FetchTabandPageNames();
+
+  const tabNames: string[] = data.map(
     // @ts-ignore
     (tab) => tab.name,
   );

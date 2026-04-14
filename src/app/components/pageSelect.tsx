@@ -15,7 +15,7 @@ export function PageSelect({ tabs }: { tabs: Map<string, TabMeta> }) {
   const currTab = slug(usePathname());
   const hash = useHash();
 
-  const currPages = tabs.get(currTab)?.pages;
+  const currPages = tabs.get(currTab)?.pages ?? [];
   return (
     <>
       <TabSelector
