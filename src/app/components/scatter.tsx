@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Flex, Grid } from "@radix-ui/themes";
+import { Flex } from "@radix-ui/themes";
+import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
 import { PageData } from "@/app/types";
 import { setBounds, setHover, setSpotlight } from "@/app/stores";
@@ -27,7 +28,7 @@ function poissonDisk(
   height: number,
   minDist: number,
   n: number,
-  maxTries: number = 30,
+  maxTries: number = 500,
 ): Position[] {
   const cellSize = minDist / Math.SQRT2;
   const gridW = Math.ceil(width / cellSize);
@@ -93,7 +94,7 @@ function poissonDisk(
       break;
     }
 
-    if (!found) active.splice(activeIdx, 1);
+    if (!found) addPoint(0, 0);
   }
 
   return points;
@@ -114,17 +115,31 @@ export function Scatter({ pages }: { pages: PageData[] }) {
   }, []);
 
   useEffect(() => {
-    if (selfRef.current == null) return;
+    if (htmlRef.current == null || selfRef.current == null) return;
     const { clientWidth, clientHeight } = selfRef.current;
 
-    console.log(clientWidth, clientHeight);
-    setPositions(poissonDisk(clientWidth, clientHeight, 300, pages.length));
+    const img = htmlRef.current[Object.keys(htmlRef.current)[0]];
+    if (img == null) return;
+    const { clientWidth: imgWidth, clientHeight: imgHeight } = img;
+
+    const width = clientWidth - imgWidth;
+    const height = clientHeight - imgHeight;
+    console.log("yahoo", width, height, imgWidth, imgHeight);
+    setPositions(
+      poissonDisk(
+        width,
+        height,
+        Math.max(imgWidth, imgHeight) + 20,
+        pages.length,
+      ),
+    );
   }, [pages]);
 
   const [positions, setPositions] = useState<Position[]>(
     Array(pages.length).fill({ x: 0, y: 0 }),
   );
 
+  console.log("positions", positions);
   return (
     <Flex
       position={"relative"}
@@ -139,6 +154,8 @@ export function Scatter({ pages }: { pages: PageData[] }) {
         return (
           <Flex
             position={"absolute"}
+            width={"40%"}
+            maxWidth={"375px"}
             key={idx}
             bottom={`${positions[idx].y}px`}
             left={`${positions[idx].x}px`}
@@ -150,18 +167,19 @@ export function Scatter({ pages }: { pages: PageData[] }) {
             align={"center"}
             justify={"center"}
           >
-            <Image
-              ref={(ref) => {
-                htmlRef.current[slug(page.title)] = ref;
-              }}
-              className={classNames({ pointer: hasHash })}
-              src={page.previewImage.url}
-              alt={`${page.title} thumbnail`}
-              height={"225"}
-              width={"375"}
-              onMouseEnter={() => setHover(slug(page.title))}
-              onMouseLeave={() => setHover()}
-            />
+            <AspectRatio ratio={16 / 9}>
+              <Image
+                ref={(ref) => {
+                  htmlRef.current[slug(page.title)] = ref;
+                }}
+                className={classNames({ pointer: hasHash })}
+                src={page.previewImage.url}
+                alt={`${page.title} thumbnail`}
+                fill={true}
+                onMouseEnter={() => setHover(slug(page.title))}
+                onMouseLeave={() => setHover()}
+              />
+            </AspectRatio>
           </Flex>
         );
       })}
