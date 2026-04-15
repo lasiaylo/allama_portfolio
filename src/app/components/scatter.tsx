@@ -21,10 +21,89 @@ const BANNED = [
   { x: 2, y: 2 },
 ];
 
+// Source: https://claude.ai/share/fdbee342-7dec-41c1-9397-ef9e8caac21a
+function poissonDisk(
+  width: number,
+  height: number,
+  minDist: number,
+  n: number,
+  maxTries: number = 30,
+): Position[] {
+  const cellSize = minDist / Math.SQRT2;
+  const gridW = Math.ceil(width / cellSize);
+  const gridH = Math.ceil(height / cellSize);
+
+  const grid: (number | null)[][] = Array.from({ length: gridH }, () =>
+    Array(gridW).fill(null),
+  );
+  const points: Position[] = [];
+  const active: number[] = [];
+
+  function toGrid(x: number, y: number): Position {
+    return { x: Math.floor(x / cellSize), y: Math.floor(y / cellSize) };
+  }
+
+  function addPoint(x: number, y: number): void {
+    const idx = points.length;
+    points.push({ x, y });
+    active.push(idx);
+    const { x: gx, y: gy } = toGrid(x, y);
+    grid[gy][gx] = idx;
+  }
+
+  function isFarEnough(x: number, y: number): boolean {
+    const { x: gx, y: gy } = toGrid(x, y);
+    const minGx = Math.max(0, gx - 2);
+    const maxGx = Math.min(gridW - 1, gx + 2);
+    const minGy = Math.max(0, gy - 2);
+    const maxGy = Math.min(gridH - 1, gy + 2);
+
+    for (let row = minGy; row <= maxGy; row++) {
+      for (let col = minGx; col <= maxGx; col++) {
+        const idx = grid[row][col];
+        if (idx !== null) {
+          const { x: px, y: py } = points[idx];
+          const dx = px - x;
+          const dy = py - y;
+          if (dx * dx + dy * dy < minDist * minDist) return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  addPoint(Math.random() * width, Math.random() * height);
+
+  while (active.length > 0 && points.length < n) {
+    const activeIdx = Math.floor(Math.random() * active.length);
+    const { x: ax, y: ay } = points[active[activeIdx]];
+    let found = false;
+
+    for (let attempt = 0; attempt < maxTries; attempt++) {
+      const angle = Math.random() * 2 * Math.PI;
+      const radius = minDist * (1 + Math.random());
+      const nx = ax + radius * Math.cos(angle);
+      const ny = ay + radius * Math.sin(angle);
+
+      if (nx < 0 || nx >= width || ny < 0 || ny >= height) continue;
+      if (!isFarEnough(nx, ny)) continue;
+
+      addPoint(nx, ny);
+      found = true;
+      break;
+    }
+
+    if (!found) active.splice(activeIdx, 1);
+  }
+
+  return points;
+}
 export function Scatter({ pages }: { pages: PageData[] }) {
   const hasHash = isHashSet(useHash());
   const htmlRef = useRef<Record<string, Element | null>>({});
+  const selfRef = useRef<HTMLDivElement | null>(null);
 
+  // Stores the locations of each thumbnail
   useEffect(() => {
     const bounds: Record<string, Element> = {};
     Object.keys(htmlRef.current).forEach((key) => {
@@ -34,35 +113,24 @@ export function Scatter({ pages }: { pages: PageData[] }) {
     setBounds(bounds);
   }, []);
 
-  const [positions, setPositions] = useState<Position[]>([]);
   useEffect(() => {
-    const possible: Position[] = [];
-    for (let x = 1; x < 4; x++) {
-      for (let y = 1; y <= 4; y++) {
-        if (BANNED.find((ban) => x === ban.x && y === ban.y)) {
-          continue;
-        }
-        possible.push({ x, y });
-      }
-    }
+    if (selfRef.current == null) return;
+    const { clientWidth, clientHeight } = selfRef.current;
 
-    const newPositions: Position[] = [];
-    pages.forEach(() => {
-      const rand = getRandomInt(0, possible.length - 1);
-      newPositions.push(possible[rand]);
-      possible.splice(rand, 1);
-    });
-
-    setPositions(newPositions);
+    console.log(clientWidth, clientHeight);
+    setPositions(poissonDisk(clientWidth, clientHeight, 300, pages.length));
   }, [pages]);
 
+  const [positions, setPositions] = useState<Position[]>(
+    Array(pages.length).fill({ x: 0, y: 0 }),
+  );
+
   return (
-    <Grid
+    <Flex
+      position={"relative"}
+      ref={selfRef}
       className={"debug-green"}
-      flexGrow={"0"}
-      flexBasis={"10px"}
-      columns={"4"}
-      rows={"4"}
+      flexGrow={"1"}
       onMouseEnter={() => setSpotlight(true)}
       onMouseLeave={() => setSpotlight(false)}
       onClick={() => setHash()}
@@ -70,10 +138,10 @@ export function Scatter({ pages }: { pages: PageData[] }) {
       {pages.map((page, idx) => {
         return (
           <Flex
-            position={"relative"}
+            position={"absolute"}
             key={idx}
-            gridColumn={`${positions[idx]?.x}`}
-            gridRow={`${positions[idx]?.y}`}
+            bottom={`${positions[idx].y}px`}
+            left={`${positions[idx].x}px`}
             onClick={(e) => {
               if (hasHash) return;
               setHash(page.title);
@@ -97,12 +165,6 @@ export function Scatter({ pages }: { pages: PageData[] }) {
           </Flex>
         );
       })}
-    </Grid>
+    </Flex>
   );
-}
-
-function getRandomInt(min: number, max: number) {
-  min = Math.ceil(min);
-  max = Math.floor(max);
-  return Math.floor(Math.random() * (max - min + 1)) + min;
 }

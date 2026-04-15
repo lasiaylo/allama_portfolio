@@ -20,7 +20,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
   return (
     <Flex
       className={"float"}
-      flexBasis={"650px"}
+      flexBasis={"200px"}
       gap={"4"}
       onClick={() => setHash()}
       direction={"column"}
