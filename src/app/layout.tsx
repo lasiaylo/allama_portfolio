@@ -47,7 +47,7 @@ export default async function RootLayout({
     <html lang="en" className={fraunces.variable}>
       <body>
         <Theme accentColor={"indigo"}>
-          <Flex className={"full"}>
+          <Flex className={"full transparent"}>
             <Flex m="5" position="relative" flexGrow={"1"}>
               <Sidebar
                 name={name}
@@ -57,7 +57,7 @@ export default async function RootLayout({
                 contact={contactEmail}
               />
               {children}
-              {/*<Spotlight />*/}
+              <Spotlight />
             </Flex>
           </Flex>
         </Theme>

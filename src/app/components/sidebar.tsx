@@ -23,7 +23,7 @@ export function Sidebar({
 }) {
   return (
     <Flex
-      className={"float"}
+      className={"float transparent"}
       p={"2"}
       direction={"column"}
       flexGrow={"0"}

@@ -19,8 +19,9 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
 
   return (
     <Flex
-      className={"float"}
-      flexBasis={"200px"}
+      className={"float transparent"}
+      flexBasis={"220px"}
+      flexShrink={"0"}
       gap={"4"}
       onClick={() => setHash()}
       direction={"column"}

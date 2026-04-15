@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Flex } from "@radix-ui/themes";
+import { Box, Flex } from "@radix-ui/themes";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
 import { PageData } from "@/app/types";
@@ -124,7 +124,6 @@ export function Scatter({ pages }: { pages: PageData[] }) {
 
     const width = clientWidth - imgWidth;
     const height = clientHeight - imgHeight;
-    console.log("yahoo", width, height, imgWidth, imgHeight);
     setPositions(
       poissonDisk(
         width,
@@ -139,12 +138,10 @@ export function Scatter({ pages }: { pages: PageData[] }) {
     Array(pages.length).fill({ x: 0, y: 0 }),
   );
 
-  console.log("positions", positions);
   return (
     <Flex
       position={"relative"}
       ref={selfRef}
-      className={"debug-green"}
       flexGrow={"1"}
       onMouseEnter={() => setSpotlight(true)}
       onMouseLeave={() => setSpotlight(false)}
@@ -172,10 +169,14 @@ export function Scatter({ pages }: { pages: PageData[] }) {
                 ref={(ref) => {
                   htmlRef.current[slug(page.title)] = ref;
                 }}
-                className={classNames({ pointer: hasHash })}
                 src={page.previewImage.url}
                 alt={`${page.title} thumbnail`}
                 fill={true}
+              />
+              <Box
+                className={classNames("blurred-edge", {
+                  pointer: hasHash,
+                })}
                 onMouseEnter={() => setHover(slug(page.title))}
                 onMouseLeave={() => setHover()}
               />

@@ -42,7 +42,7 @@ export default async function Page({
   const pages: PageData[] = await FetchPages(selectedTab);
 
   return (
-    <Flex className={"debug-blue fill"} direction={"column"}>
+    <Flex className={"fill"} direction={"column"}>
       <Scatter pages={pages} />
       <DetailedView pages={pages} />
     </Flex>
