@@ -213,17 +213,17 @@ export function Scatter({ pages }: { pages: PageData[] }) {
           const i = idx >= currPageIdx ? idx + 1 : idx;
           let pos = positions[i];
           const img = htmlRef.current[Object.keys(htmlRef.current)[0]];
-          if (
-            idx === images.length - 1 &&
-            selfRef.current !== null &&
-            img !== null
-          ) {
-            const { clientWidth, clientHeight } = selfRef.current;
-            pos = {
-              x: clientWidth / 2 - img.clientWidth / 2,
-              y: clientHeight / 2 - img.clientHeight / 2,
-            };
-          }
+          // if (
+          //   idx === images.length - 1 &&
+          //   selfRef.current !== null &&
+          //   img !== null
+          // ) {
+          //   const { clientWidth, clientHeight } = selfRef.current;
+          //   pos = {
+          //     x: clientWidth / 2 - img.clientWidth / 2,
+          //     y: clientHeight / 2 - img.clientHeight / 2,
+          //   };
+          // }
           return (
             <Flex
               className={"fade-in"}

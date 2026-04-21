@@ -7,7 +7,7 @@ import { getHoverBound, useHover, useSpotlight } from "@/app/stores";
 import { useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
 
-const FULL_SIZE = 600;
+const FULL_SIZE = 1000;
 const BIG_SIZE = 120;
 const SIZE = 40;
 
