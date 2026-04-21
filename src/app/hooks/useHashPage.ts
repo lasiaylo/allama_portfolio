@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { slug } from "@/app/util/slugUtil";
 import { usePathname } from "next/navigation";
+import { PageData } from "@/app/types";
 
 export const useHash = () => {
   const currTab = slug(usePathname());
@@ -19,6 +20,10 @@ export const useHash = () => {
   }, [currTab]);
   return slug(hash);
 };
+
+export function getPageForHash(pages: PageData[], hash: string | undefined) {
+  return pages.find((page) => slug(page.title) === hash);
+}
 
 export function isHashSet(id?: string) {
   return !(id == null || id === "");

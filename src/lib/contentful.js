@@ -81,6 +81,13 @@ export async function FetchPages(tabName) {
                 height
               }
               link
+              images: imagesCollection {
+                items {
+                  url
+                  width
+                  height
+                }
+              }
             }
           }
         }
@@ -88,5 +95,6 @@ export async function FetchPages(tabName) {
     }
     `,
   );
+  console.log(res?.data?.tabCollection?.items[0]?.pagesCollection.items);
   return res?.data?.tabCollection?.items[0]?.pagesCollection.items;
 }

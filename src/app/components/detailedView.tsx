@@ -3,19 +3,19 @@
 import { Flex, Heading } from "@radix-ui/themes";
 import React from "react";
 import { PageData } from "@/app/types";
-import { setHash, useHash } from "@/app/hooks/useHashPage";
+import { getPageForHash, setHash, useHash } from "@/app/hooks/useHashPage";
 import { useHover } from "@/app/stores";
 import { RadixMarkdown } from "./RadixMarkdown";
 import { slug } from "@/app/util/slugUtil";
 
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
-  const page = pages.find((page) => slug(page.title) === hash);
+  const page = getPageForHash(pages, hash);
   const { slug: hoverSlug } = useHover();
 
   const titleLabel = page
     ? page.title
-    : pages.find((page) => slug(page.title) === hoverSlug)?.title;
+    : getPageForHash(pages, hoverSlug)?.title;
 
   return (
     <Flex
