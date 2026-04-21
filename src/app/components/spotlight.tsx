@@ -7,6 +7,7 @@ import { getHoverBound, useHover, useSpotlight } from "@/app/stores";
 import { useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
 
+const FULL_SIZE = 600;
 const BIG_SIZE = 120;
 const SIZE = 40;
 
@@ -135,7 +136,7 @@ export function Spotlight() {
   }, [api, hoverBound]);
 
   const FocusSpotlight = useCallback(
-    (bound: DOMRect) => {
+    (bound: DOMRect, spotlightSize: number) => {
       const { centerX, centerY } = getCenter(bound);
       const pos = getPos(centerX, centerY);
       if (state.current === SpotlightState.HIDDEN && !size.isAnimating) {
@@ -143,7 +144,7 @@ export function Spotlight() {
       }
       api.start({
         ...pos,
-        size: BIG_SIZE,
+        size: spotlightSize,
         color: WHITE,
         config: config(NORMAL),
       });
@@ -174,10 +175,10 @@ export function Spotlight() {
   }, [FollowMouse]);
 
   if (hashBound) {
-    FocusSpotlight(hashBound);
+    FocusSpotlight(hashBound, FULL_SIZE);
     state.current = SpotlightState.FOCUSED;
   } else if (!onCanvas && hoverBound) {
-    FocusSpotlight(hoverBound);
+    FocusSpotlight(hoverBound, BIG_SIZE);
     state.current = SpotlightState.PREVIEW;
   } else if (!onCanvas) {
     CloseSpotlight();

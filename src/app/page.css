@@ -76,6 +76,10 @@ ul {
   box-shadow: white 0 0 20px inset !important;
 }
 
+.invisible {
+  visibility: hidden;
+}
+
 .top-overflowing {
   --top-mask-size: 48px !important;
 }
