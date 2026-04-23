@@ -4,7 +4,6 @@ import React from "react";
 import NextLink from "next/link";
 import { PageSelect } from "@/app/components/pageSelect";
 import { TabMeta } from "@/app/types";
-import { RadixMarkdown } from "@/app/components/RadixMarkdown";
 
 export const INFO_WIDTH = 200;
 
@@ -23,7 +22,7 @@ export function Sidebar({
 }) {
   return (
     <Flex
-      className={"float transparent"}
+      className={"sidebar float transparent"}
       p={"2"}
       direction={"column"}
       flexGrow={"0"}
@@ -40,7 +39,6 @@ export function Sidebar({
         height={"150"}
         width={"150"}
       />
-      <RadixMarkdown text={description} />
       <Flex mt={"3"} direction={"column"} gap={"4"}>
         <PageSelect tabs={tabs} />
       </Flex>

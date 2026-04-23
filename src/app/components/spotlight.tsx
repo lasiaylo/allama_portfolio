@@ -2,12 +2,11 @@
 
 import { animated, useSpring } from "react-spring";
 import React, { useCallback, useEffect, useRef } from "react";
-import { Position } from "@/app/components/scatter";
-import { getHoverBound, useHover, useSpotlight } from "@/app/stores";
+import { getHoverBound, useHover } from "@/app/stores";
 import { useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
 
-const FULL_SIZE = 1000;
+const FULL_SIZE = 1500;
 const BIG_SIZE = 120;
 const SIZE = 40;
 
@@ -59,7 +58,6 @@ function getRandomPos() {
 
 enum SpotlightState {
   HIDDEN,
-  FOLLOW,
   PREVIEW,
   FOCUSED,
 }
@@ -80,7 +78,6 @@ export function Spotlight() {
     };
   }
 
-  const { onCanvas } = useSpotlight();
   const hash = useHash();
   const hashBound = getHoverBound(hash);
   const hoverBound = getHoverBound(useHover().slug);
@@ -114,27 +111,6 @@ export function Spotlight() {
     });
   }, [api]);
 
-  const FollowMouse = useCallback(() => {
-    const { x, y } = lastPos.current;
-    let pos;
-    if (hoverBound) {
-      const { centerX, centerY } = getCenter(hoverBound);
-      const isInBounds = IsInBounds({ x: x, y: y }, hoverBound);
-      pos = getPos(
-        isInBounds ? centerX + (x - centerX) / 1.7 : centerX,
-        isInBounds ? centerY + (y - centerY) / 1.7 : centerY,
-      );
-    } else {
-      pos = getPos(x, y);
-    }
-    api.start({
-      ...pos,
-      size: hoverBound ? BIG_SIZE : SIZE,
-      config: (key) => (key === "size" ? SLOW : NORMAL),
-      color: WHITE,
-    });
-  }, [api, hoverBound]);
-
   const FocusSpotlight = useCallback(
     (bound: DOMRect, spotlightSize: number) => {
       const { centerX, centerY } = getCenter(bound);
@@ -160,73 +136,43 @@ export function Spotlight() {
     });
   }, [api]);
 
-  useEffect(() => {
-    const updateMousePos = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      lastPos.current = { x: clientX, y: clientY };
-      if (state.current !== SpotlightState.FOLLOW) return;
-      FollowMouse();
-    };
-
-    window.addEventListener("mousemove", updateMousePos);
-    return () => {
-      window.removeEventListener("mousemove", updateMousePos);
-    };
-  }, [FollowMouse]);
-
   if (hashBound) {
     FocusSpotlight(hashBound, FULL_SIZE);
     state.current = SpotlightState.FOCUSED;
-  } else if (!onCanvas && hoverBound) {
+  } else if (hoverBound) {
     FocusSpotlight(hoverBound, BIG_SIZE);
     state.current = SpotlightState.PREVIEW;
-  } else if (!onCanvas) {
+  } else {
     CloseSpotlight();
     state.current = SpotlightState.HIDDEN;
-  } else {
-    state.current = SpotlightState.FOLLOW;
-    FollowMouse();
   }
-  useEffect(() => {
-    if (state.current == SpotlightState.HIDDEN) {
-      const timeout = setTimeout(() => {
-        SpawnSpotlight();
-        state.current = SpotlightState.FOLLOW;
-      }, 320);
-      return () => clearTimeout(timeout);
-    }
 
-    if (state.current != SpotlightState.FOCUSED) {
-      state.current = SpotlightState.FOLLOW;
-    }
-  }, [SpawnSpotlight, onCanvas]);
+  {
+    useEffect(() => {
+      if (state.current == SpotlightState.HIDDEN) {
+        const timeout = setTimeout(() => {
+          SpawnSpotlight();
+        }, 320);
+        return () => clearTimeout(timeout);
+      }
+    }, [SpawnSpotlight]);
 
-  return (
-    <>
-      <animated.div
-        // @ts-ignore
-        ref={offset}
-        className={"spotlight no-select"}
-        style={{
+    return (
+      <>
+        <animated.div
           // @ts-ignore
-          background: to([x, y, size, color], (x, y, size, [r, g, b]) => {
+          ref={offset}
+          className={"spotlight no-select"}
+          style={{
             // @ts-ignore
-            const rgb = `${r}, ${g}, ${b}`;
-            return `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`;
-          }),
-        }}
-      />
-    </>
-  );
-}
-
-function IsInBounds(position: Position, domRect: DOMRect) {
-  const [clientX, clientY] = [position.x, position.y];
-  const { x, y, width, height } = domRect;
-  return (
-    clientX >= x &&
-    clientX <= x + width &&
-    clientY >= y &&
-    clientY <= y + height
-  );
+            background: to([x, y, size, color], (x, y, size, [r, g, b]) => {
+              // @ts-ignore
+              const rgb = `${r}, ${g}, ${b}`;
+              return `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`;
+            }),
+          }}
+        />
+      </>
+    );
+  }
 }

@@ -65,18 +65,18 @@ export function TabSelector({
             className={classNames({
               selected: slug(label) === selectedTab,
             })}
-            onMouseEnter={() => (onHover ? onHover(href) : {})}
-            onMouseLeave={() => (onHover ? onHover() : {})}
           >
             <Link asChild className="NavigationMenuLink">
               {isHash ? (
                 <RadixLink
-                  size={"2"}
+                  size={"3"}
                   href={`#${href}`}
                   onClick={() => setHash(href)}
                   color={"gray"}
                   highContrast
                   underline={"hover"}
+                  onMouseEnter={() => (onHover ? onHover(href) : {})}
+                  onMouseLeave={() => (onHover ? onHover() : {})}
                 >
                   {label}
                 </RadixLink>
@@ -84,9 +84,11 @@ export function TabSelector({
                 <NextLink href={href}>
                   <Text
                     className={"rt-Link underline-auto"}
-                    size={"2"}
+                    size={"3"}
                     color={"gray"}
                     highContrast
+                    onMouseEnter={() => (onHover ? onHover(href) : {})}
+                    onMouseLeave={() => (onHover ? onHover() : {})}
                   >
                     {label}
                   </Text>

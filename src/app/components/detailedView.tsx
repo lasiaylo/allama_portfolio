@@ -1,12 +1,13 @@
 ﻿"use client";
 
-import { Flex, Heading } from "@radix-ui/themes";
+import { Box, Flex, Heading } from "@radix-ui/themes";
 import React from "react";
 import { PageData } from "@/app/types";
 import { getPageForHash, setHash, useHash } from "@/app/hooks/useHashPage";
 import { useHover } from "@/app/stores";
 import { RadixMarkdown } from "./RadixMarkdown";
-import { slug } from "@/app/util/slugUtil";
+import { AspectRatio } from "@radix-ui/react-aspect-ratio";
+import Image from "next/image";
 
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
@@ -17,28 +18,62 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
     ? page.title
     : getPageForHash(pages, hoverSlug)?.title;
 
+  const images = page?.images.items;
+
   return (
     <Flex
-      className={"float transparent"}
-      flexBasis={"220px"}
-      flexShrink={"0"}
-      gap={"4"}
-      onClick={() => setHash()}
+      className={"scroll fill"}
+      position={"absolute"}
       direction={"column"}
+      p={"3"}
+      gap={"3"}
     >
-      {titleLabel && (
-        <Heading className="fade-in" as={"h2"} size={"6"}>
-          {titleLabel}
-        </Heading>
-      )}
-      {page && <PageDetails page={page} />}
+      <Flex height={"40%"}>
+        {page && (
+          <AspectRatio ratio={16 / 9}>
+            <Image
+              src={page.previewImage.url}
+              alt={`${page.title} thumbnail`}
+              fill={true}
+              objectFit={"cover"}
+            />
+          </AspectRatio>
+        )}
+      </Flex>
+      <Flex
+        flexBasis={"220px"}
+        flexShrink={"0"}
+        flexGrow={"0"}
+        gap={"4"}
+        direction={"column"}
+      >
+        {titleLabel && (
+          <Heading className="float transparent fade-in" as={"h2"} size={"6"}>
+            {titleLabel}
+          </Heading>
+        )}
+        {page && <PageDetails page={page} />}
+      </Flex>
+      {page &&
+        images &&
+        images.map((image, i) => (
+          <Box key={i}>
+            <AspectRatio ratio={16 / 9}>
+              <Image
+                src={image.url}
+                alt={`${page.title} screen  grab ${i}`}
+                fill={true}
+                objectFit={"contain"}
+              />
+            </AspectRatio>
+          </Box>
+        ))}
     </Flex>
   );
 }
 
 function PageDetails({ page }: { page: PageData }) {
   const { description1, year } = page;
-  const yearLabel = new Date(year).getFullYear();
 
   return (
     <div className="page-details fade-in">

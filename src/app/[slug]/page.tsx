@@ -42,7 +42,14 @@ export default async function Page({
   const pages: PageData[] = await FetchPages(selectedTab);
 
   return (
-    <Flex className={"fill"} direction={"column"}>
+    <Flex
+      className={"fill"}
+      maxWidth={"858px"}
+      position={"relative"}
+      direction={"column"}
+      ml={"6"}
+      justify={"center"}
+    >
       <Scatter pages={pages} />
       <DetailedView pages={pages} />
     </Flex>

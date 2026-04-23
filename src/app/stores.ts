@@ -33,7 +33,3 @@ export function getHoverBound(id?: string) {
 export function setBounds(bounds?: Record<string, Element>) {
   useBounds.setState(() => ({ bounds }));
 }
-
-export function setSpotlight(onCanvas: boolean) {
-  useSpotlight.setState(() => ({ onCanvas }));
-}

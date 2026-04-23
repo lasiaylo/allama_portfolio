@@ -5,7 +5,7 @@ import { Box, Flex } from "@radix-ui/themes";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
 import { PageData } from "@/app/types";
-import { setBounds, setHover, setSpotlight } from "@/app/stores";
+import { setBounds, setHover } from "@/app/stores";
 import {
   getPageForHash,
   isHashSet,
@@ -118,13 +118,6 @@ export function Scatter({ pages }: { pages: PageData[] }) {
     Array(MAX_IMAGES).fill({ x: 0, y: 0 }),
   );
 
-  let images;
-  const currPage = getPageForHash(pages, hash);
-  if (hasHash) {
-    // Reversing to put the main image on top
-    images = currPage?.images.items.reverse();
-  }
-
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const setImagePositions = useCallback(
     debounce(() => {
@@ -163,18 +156,11 @@ export function Scatter({ pages }: { pages: PageData[] }) {
   }, [setImagePositions]);
 
   return (
-    <Flex
-      position={"relative"}
-      ref={selfRef}
-      flexGrow={"1"}
-      onMouseEnter={() => setSpotlight(true)}
-      onMouseLeave={() => setSpotlight(false)}
-      onClick={() => setHash()}
-    >
+    <Flex position={"relative"} ref={selfRef} flexGrow={"1"}>
       {pages.map((page, idx) => (
         <Flex
           className={classNames({
-            invisible: hasHash ? hash !== slug(page.title) : false,
+            invisible: hasHash,
           })}
           position={"absolute"}
           width={"40%"}
@@ -182,10 +168,6 @@ export function Scatter({ pages }: { pages: PageData[] }) {
           key={idx}
           bottom={`${positions[idx].y}px`}
           left={`${positions[idx].x}px`}
-          onClick={(e) => {
-            setHash(page.title);
-            e.stopPropagation();
-          }}
           align={"center"}
           justify={"center"}
         >
@@ -199,54 +181,13 @@ export function Scatter({ pages }: { pages: PageData[] }) {
               fill={true}
             />
             <Box
-              className={classNames("blurred-edge", "pointer")}
+              className={classNames("blurred-edge")}
               onMouseEnter={() => setHover(slug(page.title))}
               onMouseLeave={() => setHover()}
             />
           </AspectRatio>
         </Flex>
       ))}
-      {images &&
-        currPage &&
-        images.map((image, idx) => {
-          const currPageIdx = pages.indexOf(currPage);
-          const i = idx >= currPageIdx ? idx + 1 : idx;
-          let pos = positions[i];
-          const img = htmlRef.current[Object.keys(htmlRef.current)[0]];
-          // if (
-          //   idx === images.length - 1 &&
-          //   selfRef.current !== null &&
-          //   img !== null
-          // ) {
-          //   const { clientWidth, clientHeight } = selfRef.current;
-          //   pos = {
-          //     x: clientWidth / 2 - img.clientWidth / 2,
-          //     y: clientHeight / 2 - img.clientHeight / 2,
-          //   };
-          // }
-          return (
-            <Flex
-              className={"fade-in"}
-              position={"absolute"}
-              width={"40%"}
-              maxWidth={"375px"}
-              key={i}
-              bottom={`${pos.y}px`}
-              left={`${pos.x}px`}
-              align={"center"}
-              justify={"center"}
-            >
-              <AspectRatio ratio={16 / 9}>
-                <Image
-                  src={image.url}
-                  alt={`${currPage.title} thumbnail`}
-                  fill={true}
-                />
-                <Box className={"blurred-edge"} />
-              </AspectRatio>
-            </Flex>
-          );
-        })}
     </Flex>
   );
 }

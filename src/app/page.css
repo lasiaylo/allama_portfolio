@@ -76,6 +76,11 @@ ul {
   box-shadow: white 0 0 20px inset !important;
 }
 
+.sidebar {
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-4);
+}
+
 .invisible {
   visibility: hidden;
 }
@@ -138,6 +143,11 @@ ul {
 
 .selected {
   font-weight: bold;
+}
+
+.scroll {
+  overscroll-behavior: none;
+  overflow: scroll;
 }
 
 .pointer {
