@@ -3,7 +3,7 @@
 import { Box, Flex, Heading } from "@radix-ui/themes";
 import React from "react";
 import { PageData } from "@/app/types";
-import { getPageForHash, setHash, useHash } from "@/app/hooks/useHashPage";
+import { getPageForHash, useHash } from "@/app/hooks/useHashPage";
 import { useHover } from "@/app/stores";
 import { RadixMarkdown } from "./RadixMarkdown";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
@@ -23,51 +23,58 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
   return (
     <Flex
       className={"scroll fill"}
+      direction="column"
       position={"absolute"}
-      direction={"column"}
-      p={"3"}
-      gap={"3"}
+      align={"center"}
     >
-      <Flex height={"40%"}>
-        {page && (
-          <AspectRatio ratio={16 / 9}>
-            <Image
-              src={page.previewImage.url}
-              alt={`${page.title} thumbnail`}
-              fill={true}
-              objectFit={"cover"}
-            />
-          </AspectRatio>
-        )}
-      </Flex>
       <Flex
-        flexBasis={"220px"}
-        flexShrink={"0"}
-        flexGrow={"0"}
-        gap={"4"}
+        className={"fill"}
+        maxWidth={"750px"}
         direction={"column"}
+        p={"3"}
+        gap={"3"}
       >
-        {titleLabel && (
-          <Heading className="float transparent fade-in" as={"h2"} size={"6"}>
-            {titleLabel}
-          </Heading>
-        )}
-        {page && <PageDetails page={page} />}
-      </Flex>
-      {page &&
-        images &&
-        images.map((image, i) => (
-          <Box key={i}>
+        <Flex height={"40%"}>
+          {page && (
             <AspectRatio ratio={16 / 9}>
               <Image
-                src={image.url}
-                alt={`${page.title} screen  grab ${i}`}
+                src={page.previewImage.url}
+                alt={`${page.title} thumbnail`}
                 fill={true}
-                objectFit={"contain"}
+                objectFit={"cover"}
               />
             </AspectRatio>
-          </Box>
-        ))}
+          )}
+        </Flex>
+        <Flex
+          flexBasis={"220px"}
+          flexShrink={"0"}
+          flexGrow={"0"}
+          gap={"4"}
+          direction={"column"}
+        >
+          {titleLabel && (
+            <Heading className="float transparent fade-in" as={"h2"} size={"6"}>
+              {titleLabel}
+            </Heading>
+          )}
+          {page && <PageDetails page={page} />}
+        </Flex>
+        {page &&
+          images &&
+          images.map((image, i) => (
+            <Box key={i}>
+              <AspectRatio ratio={16 / 9}>
+                <Image
+                  src={image.url}
+                  alt={`${page.title} screen  grab ${i}`}
+                  fill={true}
+                  objectFit={"contain"}
+                />
+              </AspectRatio>
+            </Box>
+          ))}
+      </Flex>
     </Flex>
   );
 }

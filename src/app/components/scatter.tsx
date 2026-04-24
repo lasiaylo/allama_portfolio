@@ -156,7 +156,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
   }, [setImagePositions]);
 
   return (
-    <Flex position={"relative"} ref={selfRef} flexGrow={"1"}>
+    <Flex className={"fill"} position={"relative"} ref={selfRef} flexGrow={"1"}>
       {pages.map((page, idx) => (
         <Flex
           className={classNames({

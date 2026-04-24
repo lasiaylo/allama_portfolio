@@ -44,11 +44,11 @@ export default async function Page({
   return (
     <Flex
       className={"fill"}
-      maxWidth={"858px"}
       position={"relative"}
       direction={"column"}
       ml={"6"}
       justify={"center"}
+      align={"center"}
     >
       <Scatter pages={pages} />
       <DetailedView pages={pages} />
