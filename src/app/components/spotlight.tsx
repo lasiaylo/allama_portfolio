@@ -2,12 +2,13 @@
 
 import { animated, useSpring } from "react-spring";
 import React, { useCallback, useEffect, useRef } from "react";
-import { getHoverBound, useBounds, useHover } from "@/app/stores";
+import { getHoverBound, useHover } from "@/app/stores";
 import { useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
 
 const FULL_SIZE = 1500;
 const BIG_SIZE = 120;
+const PROFILE_SIZE = 100;
 const SIZE = 40;
 
 const WHITE = [255, 255, 255];
@@ -96,6 +97,22 @@ export function Spotlight() {
     }),
     [NORMAL],
   );
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      const profileBound = getHoverBound("al");
+      if (profileBound == undefined) return;
+      api.set({
+        x: profileBound.x,
+        y: profileBound.y,
+        size: 0,
+      });
+      FocusSpotlight(profileBound, PROFILE_SIZE);
+    }, 600);
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [api]);
 
   const FocusSpotlight = useCallback(
     (bound: DOMRect, spotlightSize: number) => {

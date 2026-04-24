@@ -10,6 +10,7 @@ import { Spotlight } from "@/app/components/spotlight";
 import { Sidebar } from "@/app/components/sidebar";
 import { TabMeta } from "@/app/types";
 import { slug } from "@/app/util/slugUtil";
+import Profile from "@/app/components/profilePic";
 
 // If loading a variable font, you don't need to specify the font weight
 const fraunces = Fraunces({
@@ -56,6 +57,7 @@ export default async function RootLayout({
                 tabs={tabDict}
                 contact={contactEmail}
               />
+              <Profile url={profilePic.url} />
               {children}
               <Spotlight />
             </Flex>

@@ -31,5 +31,7 @@ export function getHoverBound(id?: string) {
 }
 
 export function setBounds(bounds?: Record<string, Element>) {
-  useBounds.setState(() => ({ bounds }));
+  useBounds.setState((state) => ({
+    bounds: { ...state.bounds, ...bounds },
+  }));
 }

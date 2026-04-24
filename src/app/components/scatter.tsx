@@ -18,8 +18,6 @@ export type Position = {
 const MAX_IMAGES = 5;
 
 export function Scatter({ pages }: { pages: PageData[] }) {
-  const PIC =
-    "https://images.ctfassets.net/muzy676gdpj2/27VjiYHdjCP0yf1Hxmp5hG/28fc50cb5d4a6e224db392b32d3c0e25/al.png";
   const hash = useHash();
   const { slug: hoverSlug } = useHover();
   const hasHash = isHashSet(hash);
@@ -67,7 +65,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
   }, [setImagePositions]);
 
   return (
-    <Flex className={"fill"} position={"relative"} ref={selfRef} flexGrow={"1"}>
+    <Flex className={"fill"} position={"absolute"} ref={selfRef} flexGrow={"1"}>
       {pages.map((page, idx) => (
         <Flex
           className={classNames(
@@ -99,32 +97,6 @@ export function Scatter({ pages }: { pages: PageData[] }) {
           </AspectRatio>
         </Flex>
       ))}
-      <Flex
-        className={classNames(
-          {
-            invisible: hasHash,
-          },
-          "fade-in-slow",
-        )}
-        position={"absolute"}
-        width={"40%"}
-        maxWidth={"500px"}
-        bottom={`${positions[positions.length - 1].y}px`}
-        left={`${positions[positions.length - 1].x}px`}
-        align={"center"}
-        justify={"center"}
-      >
-        <Image
-          ref={(ref) => {
-            htmlRef.current["al"] = ref;
-          }}
-          src={PIC}
-          alt={`al`}
-          height={200}
-          width={200}
-        />
-        <Box className={classNames("blurred-edge")} />
-      </Flex>
     </Flex>
   );
 }

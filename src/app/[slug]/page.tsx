@@ -46,7 +46,6 @@ export default async function Page({
       className={"fill"}
       position={"relative"}
       direction={"column"}
-      ml={"6"}
       justify={"center"}
       align={"center"}
     >

@@ -17,7 +17,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
 
   const titleLabel = page
     ? page.title
-    : (getPageForHash(pages, hoverSlug)?.title ?? "allamaprabhu pattanashetty");
+    : getPageForHash(pages, hoverSlug)?.title;
 
   const images = page?.images.items;
 

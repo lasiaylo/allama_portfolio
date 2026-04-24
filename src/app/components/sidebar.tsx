@@ -1,5 +1,6 @@
+"use client";
+
 import { Box, Flex, Heading, Text } from "@radix-ui/themes";
-import Image from "next/image";
 import React from "react";
 import NextLink from "next/link";
 import { PageSelect } from "@/app/components/pageSelect";
@@ -22,15 +23,19 @@ export function Sidebar({
 }) {
   return (
     <Flex
+      position={"absolute"}
       className={"float transparent"}
       p={"2"}
       direction={"column"}
-      flexGrow={"0"}
-      flexShrink={"0"}
-      flexBasis={`${INFO_WIDTH}px`}
+      width={`${INFO_WIDTH}px`}
       gap={"4"}
+      ml={"400px"}
     >
-      <Flex mt={"200px"} direction={"column"} gap={"4"}>
+      <Box mt={"250px"}></Box>
+      <NextLink href={"/"}>
+        <Heading>{name}</Heading>
+      </NextLink>
+      <Flex direction={"column"} gap={"4"}>
         <PageSelect tabs={tabs} />
       </Flex>
       <Box mt={"auto"}>
