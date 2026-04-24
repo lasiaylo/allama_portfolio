@@ -97,20 +97,6 @@ export function Spotlight() {
     [NORMAL],
   );
 
-  const SpawnSpotlight = useCallback(() => {
-    api.set({
-      x: lastPos.current.x - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
-      y: lastPos.current.y - RAND_RANGE / 2 + Math.random() * RAND_RANGE,
-      size: 0,
-    });
-    api.start({
-      ...getPos(lastPos.current.x, lastPos.current.y),
-      color: WHITE,
-      size: SIZE,
-      config: config(NORMAL),
-    });
-  }, [api]);
-
   const FocusSpotlight = useCallback(
     (bound: DOMRect, spotlightSize: number) => {
       const { centerX, centerY } = getCenter(bound);
@@ -147,32 +133,21 @@ export function Spotlight() {
     state.current = SpotlightState.HIDDEN;
   }
 
-  {
-    useEffect(() => {
-      if (state.current == SpotlightState.HIDDEN) {
-        const timeout = setTimeout(() => {
-          SpawnSpotlight();
-        }, 320);
-        return () => clearTimeout(timeout);
-      }
-    }, [SpawnSpotlight]);
-
-    return (
-      <>
-        <animated.div
+  return (
+    <>
+      <animated.div
+        // @ts-ignore
+        ref={offset}
+        className={"spotlight no-select"}
+        style={{
           // @ts-ignore
-          ref={offset}
-          className={"spotlight no-select"}
-          style={{
+          background: to([x, y, size, color], (x, y, size, [r, g, b]) => {
             // @ts-ignore
-            background: to([x, y, size, color], (x, y, size, [r, g, b]) => {
-              // @ts-ignore
-              const rgb = `${r}, ${g}, ${b}`;
-              return `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`;
-            }),
-          }}
-        />
-      </>
-    );
-  }
+            const rgb = `${r}, ${g}, ${b}`;
+            return `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`;
+          }),
+        }}
+      />
+    </>
+  );
 }

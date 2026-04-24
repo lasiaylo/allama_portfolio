@@ -159,12 +159,15 @@ export function Scatter({ pages }: { pages: PageData[] }) {
     <Flex className={"fill"} position={"relative"} ref={selfRef} flexGrow={"1"}>
       {pages.map((page, idx) => (
         <Flex
-          className={classNames({
-            invisible: hasHash,
-          })}
+          className={classNames(
+            {
+              invisible: hasHash,
+            },
+            "fade-in-slow",
+          )}
           position={"absolute"}
           width={"40%"}
-          maxWidth={"375px"}
+          maxWidth={"500px"}
           key={idx}
           bottom={`${positions[idx].y}px`}
           left={`${positions[idx].x}px`}
