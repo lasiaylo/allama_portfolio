@@ -20,6 +20,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
     : getPageForHash(pages, hoverSlug)?.title;
 
   const images = page?.images.items;
+  console.log("p", page, page?.previewImage);
 
   return (
     <Flex className={"scroll fill"} position={"absolute"} gap={"2"}>
@@ -44,18 +45,16 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
         gap={"3"}
         alignSelf={"center"}
       >
-        <Flex height={"40%"}>
+        <Box flexShrink={"0"} position={"relative"} height={"40%"}>
           {page && (
-            <AspectRatio ratio={16 / 9}>
-              <Image
-                src={page.previewImage.url}
-                alt={`${page.title} thumbnail`}
-                fill={true}
-                objectFit={"cover"}
-              />
-            </AspectRatio>
+            <Image
+              src={page.previewImage.url}
+              alt={`${page.title} thumbnail`}
+              fill
+              objectFit={"cover"}
+            />
           )}
-        </Flex>
+        </Box>
         <Flex
           flexBasis={"220px"}
           flexShrink={"0"}
