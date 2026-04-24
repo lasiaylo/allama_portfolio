@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { Box, Button, Flex, Heading } from "@radix-ui/themes";
+import { Box, Button, Flex, Heading, IconButton } from "@radix-ui/themes";
 import React from "react";
 import { PageData } from "@/app/types";
 import { getPageForHash, setHash, useHash } from "@/app/hooks/useHashPage";
@@ -20,12 +20,17 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
     : getPageForHash(pages, hoverSlug)?.title;
 
   const images = page?.images.items;
-  console.log("p", page, page?.previewImage);
 
   return (
-    <Flex className={"scroll fill"} position={"absolute"} gap={"2"}>
+    <Flex
+      className={"scroll fill"}
+      position={"absolute"}
+      gap={"4"}
+      justify="center"
+    >
       <Flex position={"sticky"} top={"0"}>
-        <Button
+        <IconButton
+          className={"button"}
           variant={"soft"}
           size={"3"}
           radius={"full"}
@@ -34,16 +39,13 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           onClick={() => setHash()}
         >
           <Cross2Icon />
-        </Button>
+        </IconButton>
       </Flex>
       <Flex
         className={"fill"}
         maxWidth={"750px"}
         direction={"column"}
-        ml={"auto"}
-        mr={"auto"}
         gap={"3"}
-        alignSelf={"center"}
       >
         <Box flexShrink={"0"} position={"relative"} height={"40%"}>
           {page && (

@@ -36,8 +36,8 @@ export function Sidebar({
       <Image
         src={profilePicUrl}
         alt={"Allamaprabhu picture"}
-        height={"150"}
-        width={"150"}
+        height={"160"}
+        width={"160"}
       />
       <Flex mt={"3"} direction={"column"} gap={"4"}>
         <PageSelect tabs={tabs} />
