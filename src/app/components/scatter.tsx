@@ -5,7 +5,7 @@ import { Box, Flex } from "@radix-ui/themes";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
 import { PageData } from "@/app/types";
-import { setBounds, setHover } from "@/app/stores";
+import { setBounds, setHover, useHover } from "@/app/stores";
 import {
   getPageForHash,
   isHashSet,
@@ -111,6 +111,7 @@ const MAX_IMAGES = 5;
 
 export function Scatter({ pages }: { pages: PageData[] }) {
   const hash = useHash();
+  const { slug: hoverSlug } = useHover();
   const hasHash = isHashSet(hash);
   const htmlRef = useRef<Record<string, Element | null>>({});
   const selfRef = useRef<HTMLDivElement | null>(null);
@@ -162,6 +163,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
           className={classNames(
             {
               invisible: hasHash,
+              "float-sink": hoverSlug !== slug(page.title),
             },
             "fade-in-slow",
           )}

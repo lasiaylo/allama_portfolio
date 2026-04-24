@@ -8,7 +8,7 @@ import { useHover } from "@/app/stores";
 import { RadixMarkdown } from "./RadixMarkdown";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
-import { Cross1Icon } from "@radix-ui/react-icons";
+import { Cross1Icon, Cross2Icon } from "@radix-ui/react-icons";
 
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
@@ -22,13 +22,25 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
   const images = page?.images.items;
 
   return (
-    <Flex className={"scroll fill"} direction="column" position={"absolute"}>
+    <Flex className={"scroll fill"} position={"absolute"} gap={"2"}>
+      <Flex position={"sticky"} top={"0"}>
+        <Button
+          variant={"soft"}
+          size={"3"}
+          radius={"full"}
+          color={"gray"}
+          highContrast
+          onClick={() => setHash()}
+        >
+          <Cross2Icon />
+        </Button>
+      </Flex>
       <Flex
         className={"fill"}
-        position={"absolute"}
         maxWidth={"750px"}
         direction={"column"}
-        p={"3"}
+        ml={"auto"}
+        mr={"auto"}
         gap={"3"}
         alignSelf={"center"}
       >
@@ -72,17 +84,6 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
               </AspectRatio>
             </Box>
           ))}
-      </Flex>
-      <Flex position={"sticky"} top={"2"}>
-        <Button
-          variant={"soft"}
-          radius={"full"}
-          color={"gray"}
-          highContrast
-          onClick={() => setHash()}
-        >
-          <Cross1Icon />
-        </Button>
       </Flex>
     </Flex>
   );

@@ -44,6 +44,9 @@ ul {
   text-decoration-color: color-mix(in oklab, var(--accent-a5), var(--gray-a6));
 }
 
+.float-sink {
+  z-index: -1;
+}
 .float {
   z-index: 1;
 }
