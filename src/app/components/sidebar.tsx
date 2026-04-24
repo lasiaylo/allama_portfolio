@@ -23,13 +23,13 @@ export function Sidebar({
 }) {
   return (
     <Flex
+      className={"sidebar float transparent"}
       position={"absolute"}
-      className={"float transparent"}
       p={"2"}
       direction={"column"}
       width={`${INFO_WIDTH}px`}
       gap={"4"}
-      ml={"400px"}
+      ml={"300px"}
     >
       <Box mt={"250px"}></Box>
       <NextLink href={"/"}>

@@ -87,8 +87,9 @@ ul {
 }
 
 .sidebar {
-  border-radius: var(--radius-2);
-  box-shadow: var(--shadow-3);
+  text-align: right;
+  /*border-radius: var(--radius-2);*/
+  /*box-shadow: var(--shadow-3);*/
 }
 
 .invisible {

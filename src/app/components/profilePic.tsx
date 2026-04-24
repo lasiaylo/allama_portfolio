@@ -7,7 +7,7 @@ import { Box } from "@radix-ui/themes";
 
 export default function Profile({ url }: { url: string }) {
   return (
-    <Box position={"absolute"} top={"70px"} left={"400px"}>
+    <Box position={"absolute"} top={"70px"} left={"300px"}>
       <Image
         ref={(ref) => {
           if (ref == null) return;
