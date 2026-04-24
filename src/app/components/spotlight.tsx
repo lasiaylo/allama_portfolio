@@ -79,7 +79,6 @@ export function Spotlight() {
   }
 
   const hash = useHash();
-  const bounds = useBounds();
   const hashBound = getHoverBound(hash);
   const hoverBound = getHoverBound(useHover().slug);
 
