@@ -6,12 +6,7 @@ import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
 import { PageData } from "@/app/types";
 import { setBounds, setHover, useHover } from "@/app/stores";
-import {
-  getPageForHash,
-  isHashSet,
-  setHash,
-  useHash,
-} from "@/app/hooks/useHashPage";
+import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 import { slug } from "@/app/util/slugUtil";
 import classNames from "classnames";
 
@@ -20,6 +15,119 @@ export type Position = {
   y: number;
 };
 
+const MAX_IMAGES = 5;
+
+export function Scatter({ pages }: { pages: PageData[] }) {
+  const PIC =
+    "https://images.ctfassets.net/muzy676gdpj2/27VjiYHdjCP0yf1Hxmp5hG/28fc50cb5d4a6e224db392b32d3c0e25/al.png";
+  const hash = useHash();
+  const { slug: hoverSlug } = useHover();
+  const hasHash = isHashSet(hash);
+  const htmlRef = useRef<Record<string, Element | null>>({});
+  const selfRef = useRef<HTMLDivElement | null>(null);
+  const [positions, setPositions] = useState<Position[]>(
+    Array(MAX_IMAGES).fill({ x: 0, y: 0 }),
+  );
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const setImagePositions = useCallback(
+    debounce(() => {
+      if (htmlRef.current == null || selfRef.current == null) return;
+      const { clientWidth, clientHeight } = selfRef.current;
+
+      const img = htmlRef.current[Object.keys(htmlRef.current)[0]];
+      if (img == null) return;
+      const { clientWidth: imgWidth, clientHeight: imgHeight } = img;
+
+      const width = clientWidth - imgWidth;
+      const height = clientHeight - imgHeight;
+      setPositions(
+        poissonDisk(width, height, Math.max(imgWidth, imgHeight), MAX_IMAGES),
+      );
+    }, 100),
+    [pages],
+  );
+
+  // Stores references to each image
+  useEffect(() => {
+    const bounds: Record<string, Element> = {};
+    Object.keys(htmlRef.current).forEach((key) => {
+      const el = htmlRef.current[key];
+      if (el) bounds[key] = el;
+    });
+    setBounds(bounds);
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("resize", setImagePositions);
+    setImagePositions();
+    return () => {
+      window.removeEventListener("resize", setImagePositions);
+    };
+  }, [setImagePositions]);
+
+  return (
+    <Flex className={"fill"} position={"relative"} ref={selfRef} flexGrow={"1"}>
+      {pages.map((page, idx) => (
+        <Flex
+          className={classNames(
+            {
+              invisible: hasHash,
+              "float-sink": hoverSlug !== slug(page.title),
+            },
+            "fade-in-slow",
+          )}
+          position={"absolute"}
+          width={"40%"}
+          maxWidth={"500px"}
+          key={idx}
+          bottom={`${positions[idx].y}px`}
+          left={`${positions[idx].x}px`}
+          align={"center"}
+          justify={"center"}
+        >
+          <AspectRatio ratio={16 / 9}>
+            <Image
+              ref={(ref) => {
+                htmlRef.current[slug(page.title)] = ref;
+              }}
+              src={page.previewImage.url}
+              alt={`${page.title} thumbnail`}
+              fill={true}
+            />
+            <Box className={classNames("blurred-edge")} />
+          </AspectRatio>
+        </Flex>
+      ))}
+      <Flex
+        className={classNames(
+          {
+            invisible: hasHash,
+          },
+          "fade-in-slow",
+        )}
+        position={"absolute"}
+        width={"40%"}
+        maxWidth={"500px"}
+        bottom={`${positions[positions.length - 1].y}px`}
+        left={`${positions[positions.length - 1].x}px`}
+        align={"center"}
+        justify={"center"}
+      >
+        <Image
+          ref={(ref) => {
+            htmlRef.current["al"] = ref;
+          }}
+          src={PIC}
+          alt={`al`}
+          height={200}
+          width={200}
+        />
+        <Box className={classNames("blurred-edge")} />
+      </Flex>
+    </Flex>
+  );
+}
 // Source: https://claude.ai/share/fdbee342-7dec-41c1-9397-ef9e8caac21a
 function poissonDisk(
   width: number,
@@ -105,94 +213,4 @@ function debounce(func: () => void, delay: number) {
     if (timer) clearTimeout(timer);
     timer = setTimeout(func, delay);
   };
-}
-
-const MAX_IMAGES = 5;
-
-export function Scatter({ pages }: { pages: PageData[] }) {
-  const hash = useHash();
-  const { slug: hoverSlug } = useHover();
-  const hasHash = isHashSet(hash);
-  const htmlRef = useRef<Record<string, Element | null>>({});
-  const selfRef = useRef<HTMLDivElement | null>(null);
-  const [positions, setPositions] = useState<Position[]>(
-    Array(MAX_IMAGES).fill({ x: 0, y: 0 }),
-  );
-
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const setImagePositions = useCallback(
-    debounce(() => {
-      if (htmlRef.current == null || selfRef.current == null) return;
-      const { clientWidth, clientHeight } = selfRef.current;
-
-      const img = htmlRef.current[Object.keys(htmlRef.current)[0]];
-      if (img == null) return;
-      const { clientWidth: imgWidth, clientHeight: imgHeight } = img;
-
-      const width = clientWidth - imgWidth;
-      const height = clientHeight - imgHeight;
-      setPositions(
-        poissonDisk(width, height, Math.max(imgWidth, imgHeight), MAX_IMAGES),
-      );
-    }, 100),
-    [pages],
-  );
-
-  // Stores references to each image
-  useEffect(() => {
-    const bounds: Record<string, Element> = {};
-    Object.keys(htmlRef.current).forEach((key) => {
-      const el = htmlRef.current[key];
-      if (el) bounds[key] = el;
-    });
-    setBounds(bounds);
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener("resize", setImagePositions);
-    setImagePositions();
-    return () => {
-      window.removeEventListener("resize", setImagePositions);
-    };
-  }, [setImagePositions]);
-
-  return (
-    <Flex className={"fill"} position={"relative"} ref={selfRef} flexGrow={"1"}>
-      {pages.map((page, idx) => (
-        <Flex
-          className={classNames(
-            {
-              invisible: hasHash,
-              "float-sink": hoverSlug !== slug(page.title),
-            },
-            "fade-in-slow",
-          )}
-          position={"absolute"}
-          width={"40%"}
-          maxWidth={"500px"}
-          key={idx}
-          bottom={`${positions[idx].y}px`}
-          left={`${positions[idx].x}px`}
-          align={"center"}
-          justify={"center"}
-        >
-          <AspectRatio ratio={16 / 9}>
-            <Image
-              ref={(ref) => {
-                htmlRef.current[slug(page.title)] = ref;
-              }}
-              src={page.previewImage.url}
-              alt={`${page.title} thumbnail`}
-              fill={true}
-            />
-            <Box
-              className={classNames("blurred-edge")}
-              onMouseEnter={() => setHover(slug(page.title))}
-              onMouseLeave={() => setHover()}
-            />
-          </AspectRatio>
-        </Flex>
-      ))}
-    </Flex>
-  );
 }

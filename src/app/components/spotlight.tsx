@@ -2,7 +2,7 @@
 
 import { animated, useSpring } from "react-spring";
 import React, { useCallback, useEffect, useRef } from "react";
-import { getHoverBound, useHover } from "@/app/stores";
+import { getHoverBound, useBounds, useHover } from "@/app/stores";
 import { useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
 
@@ -79,6 +79,7 @@ export function Spotlight() {
   }
 
   const hash = useHash();
+  const bounds = useBounds();
   const hashBound = getHoverBound(hash);
   const hoverBound = getHoverBound(useHover().slug);
 
@@ -129,7 +130,11 @@ export function Spotlight() {
     FocusSpotlight(hoverBound, BIG_SIZE);
     state.current = SpotlightState.PREVIEW;
   } else {
-    CloseSpotlight();
+    // CloseSpotlight();
+    const al = getHoverBound("al");
+    if (al == null) CloseSpotlight();
+    else FocusSpotlight(al, BIG_SIZE);
+
     state.current = SpotlightState.HIDDEN;
   }
 

@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { Box, Button, Flex, Heading, IconButton } from "@radix-ui/themes";
+import { Box, Flex, Heading, IconButton } from "@radix-ui/themes";
 import React from "react";
 import { PageData } from "@/app/types";
 import { getPageForHash, setHash, useHash } from "@/app/hooks/useHashPage";
@@ -8,7 +8,7 @@ import { useHover } from "@/app/stores";
 import { RadixMarkdown } from "./RadixMarkdown";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
-import { Cross1Icon, Cross2Icon } from "@radix-ui/react-icons";
+import { Cross2Icon } from "@radix-ui/react-icons";
 
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
@@ -17,7 +17,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
 
   const titleLabel = page
     ? page.title
-    : getPageForHash(pages, hoverSlug)?.title;
+    : (getPageForHash(pages, hoverSlug)?.title ?? "allamaprabhu pattanashetty");
 
   const images = page?.images.items;
 

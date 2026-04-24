@@ -22,7 +22,7 @@ export function Sidebar({
 }) {
   return (
     <Flex
-      className={"sidebar float transparent"}
+      className={"float transparent"}
       p={"2"}
       direction={"column"}
       flexGrow={"0"}
@@ -30,16 +30,7 @@ export function Sidebar({
       flexBasis={`${INFO_WIDTH}px`}
       gap={"4"}
     >
-      <NextLink href={"/"}>
-        <Heading>{name}</Heading>
-      </NextLink>
-      <Image
-        src={profilePicUrl}
-        alt={"Allamaprabhu picture"}
-        height={"160"}
-        width={"160"}
-      />
-      <Flex mt={"3"} direction={"column"} gap={"4"}>
+      <Flex mt={"200px"} direction={"column"} gap={"4"}>
         <PageSelect tabs={tabs} />
       </Flex>
       <Box mt={"auto"}>
