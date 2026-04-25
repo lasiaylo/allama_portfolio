@@ -10,7 +10,6 @@ import { Spotlight } from "@/app/components/spotlight";
 import { Sidebar } from "@/app/components/sidebar";
 import { TabMeta } from "@/app/types";
 import { slug } from "@/app/util/slugUtil";
-import Profile from "@/app/components/profilePic";
 
 // If loading a variable font, you don't need to specify the font weight
 const fraunces = Fraunces({
@@ -49,7 +48,7 @@ export default async function RootLayout({
       <body>
         <Theme accentColor={"indigo"}>
           <Flex className={"full transparent"}>
-            <Flex m="5" position="relative" flexGrow={"1"}>
+            <Flex className="float-0" m="5" position="relative" flexGrow={"1"}>
               <Sidebar
                 name={name}
                 profilePicUrl={profilePic.url}
@@ -57,7 +56,6 @@ export default async function RootLayout({
                 tabs={tabDict}
                 contact={contactEmail}
               />
-              <Profile url={profilePic.url} />
               {children}
               <Spotlight />
             </Flex>

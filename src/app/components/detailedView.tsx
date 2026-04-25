@@ -22,12 +22,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
   const images = page?.images.items;
 
   return (
-    <Flex
-      className={"scroll fill"}
-      position={"absolute"}
-      gap={"4"}
-      justify="center"
-    >
+    <Flex className={"scroll fill"} gap={"4"} justify="center">
       <Flex position={"sticky"} top={"0"}>
         <IconButton
           className={"button"}
@@ -65,7 +60,11 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           direction={"column"}
         >
           {titleLabel && (
-            <Heading className="float transparent fade-in" as={"h2"} size={"6"}>
+            <Heading
+              className="float-1 transparent fade-in"
+              as={"h2"}
+              size={"6"}
+            >
               {titleLabel}
             </Heading>
           )}
@@ -78,7 +77,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
               <AspectRatio ratio={16 / 9}>
                 <Image
                   src={image.url}
-                  alt={`${page.title} screen  grab ${i}`}
+                  alt={`${page.title} screen grab ${i}`}
                   fill={true}
                   objectFit={"contain"}
                 />

@@ -47,7 +47,11 @@ ul {
 .float-sink {
   z-index: -1;
 }
-.float {
+
+.float-0 {
+  z-index: 0;
+}
+.float-1 {
   z-index: 1;
 }
 
