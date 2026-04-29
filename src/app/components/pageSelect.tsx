@@ -24,11 +24,15 @@ export function PageSelect({ tabs }: { tabs: Map<string, TabMeta> }) {
             .values()
             .toArray()
             .map((tab, i) => {
-              console.log("tab", tab);
               const href = `/${slug(tab.name)}`;
               const label = tab.name.toUpperCase();
               return (
-                <Item key={i}>
+                <Item
+                  key={i}
+                  className={classNames({
+                    selected: slug(label) === currTab,
+                  })}
+                >
                   <NextLink href={href}>
                     <Text
                       className={"rt-Link underline-auto"}

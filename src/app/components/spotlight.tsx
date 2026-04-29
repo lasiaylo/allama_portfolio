@@ -5,7 +5,6 @@ import React, { useCallback, useEffect, useRef } from "react";
 import { getHoverBound, useHover } from "@/app/stores";
 import { useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
-import { debounce } from "@/app/components/scatter";
 
 const FULL_SIZE = 1500;
 const BIG_SIZE = 120;
@@ -103,9 +102,12 @@ export function Spotlight() {
     const timeout = setTimeout(() => {
       const profileBound = getHoverBound("al");
       if (profileBound == undefined) return;
+      const { centerX, centerY } = getCenter(profileBound);
+      const { x, y } = getPos(centerX, centerY);
+
       api.set({
-        x: profileBound.x,
-        y: profileBound.y,
+        x: x,
+        y: y,
         size: 0,
       });
       FocusSpotlight(profileBound, PROFILE_SIZE);
