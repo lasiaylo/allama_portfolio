@@ -30,7 +30,6 @@ export function Sidebar({
       direction={"column"}
       width={`${INFO_WIDTH}px`}
       mt={"20vh"}
-      ml={"25%"}
       gap={"4"}
     >
       <Image

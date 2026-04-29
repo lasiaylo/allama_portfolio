@@ -118,7 +118,12 @@ export function Spotlight() {
     (bound: DOMRect, spotlightSize: number) => {
       const { centerX, centerY } = getCenter(bound);
       const pos = getPos(centerX, centerY);
-      if (state.current === SpotlightState.HIDDEN && !size.isAnimating) {
+      if (
+        state.current === SpotlightState.HIDDEN &&
+        !x.isAnimating &&
+        !y.isAnimating &&
+        !size.isAnimating
+      ) {
         api.set(pos);
       }
       api.start({

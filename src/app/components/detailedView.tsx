@@ -42,16 +42,22 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
         direction={"column"}
         gap={"3"}
       >
-        <Box flexShrink={"0"} position={"relative"} height={"40%"}>
+        <Flex
+          flexShrink={"0"}
+          position={"relative"}
+          height={"40%"}
+          justify={"end"}
+        >
           {page && (
             <Image
               src={page.previewImage.url}
               alt={`${page.title} thumbnail`}
               fill
-              objectFit={"cover"}
+              objectFit={"contain"}
+              objectPosition={"bottom"}
             />
           )}
-        </Box>
+        </Flex>
         <Flex
           flexBasis={"220px"}
           flexShrink={"0"}
