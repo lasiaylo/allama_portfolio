@@ -15,89 +15,68 @@ export function PageSelect({ tabs }: { tabs: Map<string, TabMeta> }) {
   const currTab = slug(usePathname());
   const hash = useHash();
 
-  const currPages = tabs.get(currTab)?.pages ?? [];
+  const pages = tabs.get(currTab)?.pages ?? [];
   return (
     <>
-      <TabSelector
-        tabs={tabs
-          .values()
-          .map((tab) => ({
-            href: `/${slug(tab.name)}`,
-            label: tab.name.toUpperCase(),
-          }))
-          .toArray()}
-        selectedTab={currTab}
-      />
-      <TabSelector
-        // @ts-ignore
-        tabs={currPages.map((page) => ({
-          href: slug(page.title),
-          label: page.title.toLowerCase(),
-        }))}
-        onHover={setHover}
-        isHash={true}
-        selectedTab={hash}
-      />
-    </>
-  );
-}
-
-export function TabSelector({
-  tabs,
-  onHover,
-  isHash,
-  selectedTab,
-}: {
-  tabs: {
-    label: string;
-    href: string;
-  }[];
-  onHover?: (id?: string) => void;
-  isHash?: boolean;
-  selectedTab?: string;
-}) {
-  return (
-    <Root orientation={"vertical"}>
-      <List>
-        {tabs.map(({ href, label }, i) => (
-          <Item
-            key={i}
-            className={classNames({
-              selected: slug(label) === selectedTab,
+      <Root orientation={"vertical"}>
+        <List>
+          {tabs
+            .values()
+            .toArray()
+            .map((tab, i) => {
+              console.log("tab", tab);
+              const href = `/${slug(tab.name)}`;
+              const label = tab.name.toUpperCase();
+              return (
+                <Item key={i}>
+                  <NextLink href={href}>
+                    <Text
+                      className={"rt-Link underline-auto"}
+                      size={"3"}
+                      color={"gray"}
+                      highContrast
+                    >
+                      {label}
+                    </Text>
+                  </NextLink>
+                </Item>
+              );
             })}
-          >
-            <Link asChild className="NavigationMenuLink">
-              {isHash ? (
-                <RadixLink
-                  size={"3"}
-                  href={`#${href}`}
-                  onClick={() => setHash(href)}
-                  color={"gray"}
-                  highContrast
-                  underline={"hover"}
-                  onMouseEnter={() => (onHover ? onHover(href) : {})}
-                  onMouseLeave={() => (onHover ? onHover() : {})}
-                >
-                  {label}
-                </RadixLink>
-              ) : (
-                <NextLink href={href}>
-                  <Text
-                    className={"rt-Link underline-auto"}
+        </List>
+      </Root>
+
+      <Root orientation={"vertical"}>
+        <List>
+          {pages.map((page, i) => {
+            const href = slug(page.title);
+            const label = page.title.toLowerCase();
+            return (
+              <Item
+                key={`${currTab}-${i}`}
+                className={classNames("fade-in-slow", {
+                  selected: slug(label) === hash,
+                })}
+                style={{ animationDelay: `${i * 0.125 + 0.1}s` }}
+              >
+                <Link asChild className="NavigationMenuLink">
+                  <RadixLink
                     size={"3"}
+                    href={`#${href}`}
+                    onClick={() => setHash(href)}
                     color={"gray"}
                     highContrast
-                    onMouseEnter={() => (onHover ? onHover(href) : {})}
-                    onMouseLeave={() => (onHover ? onHover() : {})}
+                    underline={"hover"}
+                    onMouseEnter={() => setHover(href)}
+                    onMouseLeave={() => setHover()}
                   >
                     {label}
-                  </Text>
-                </NextLink>
-              )}
-            </Link>
-          </Item>
-        ))}
-      </List>
-    </Root>
+                  </RadixLink>
+                </Link>
+              </Item>
+            );
+          })}
+        </List>
+      </Root>
+    </>
   );
 }

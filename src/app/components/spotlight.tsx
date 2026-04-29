@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useRef } from "react";
 import { getHoverBound, useHover } from "@/app/stores";
 import { useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
+import { debounce } from "@/app/components/scatter";
 
 const FULL_SIZE = 1500;
 const BIG_SIZE = 120;
@@ -118,14 +119,6 @@ export function Spotlight() {
     (bound: DOMRect, spotlightSize: number) => {
       const { centerX, centerY } = getCenter(bound);
       const pos = getPos(centerX, centerY);
-      if (
-        state.current === SpotlightState.HIDDEN &&
-        !x.isAnimating &&
-        !y.isAnimating &&
-        !size.isAnimating
-      ) {
-        api.set(pos);
-      }
       api.start({
         ...pos,
         size: spotlightSize,

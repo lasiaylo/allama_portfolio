@@ -60,18 +60,20 @@ ul {
 }
 
 .fade-in {
-  opacity: 1;
+  opacity: 0;
   animation-name: fadeInOpacity;
   animation-iteration-count: 1;
   animation-timing-function: ease-in;
   animation-duration: 500ms;
+  animation-fill-mode: forwards;
 }
 .fade-in-slow {
-  opacity: 1;
+  opacity: 0;
   animation-name: fadeInOpacity;
   animation-iteration-count: 1;
   animation-timing-function: ease-in;
   animation-duration: 1000ms;
+  animation-fill-mode: forwards;
 }
 
 @keyframes fadeInOpacity {
