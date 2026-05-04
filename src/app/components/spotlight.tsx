@@ -1,7 +1,8 @@
 "use client";
 
 import { animated, useSpring } from "react-spring";
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { debounce } from "@/app/util/debounce";
 import {
   getHoverBound,
   useHover,
@@ -84,6 +85,13 @@ export function Spotlight() {
   const offset = useRef<Element>(null);
   const lastPos = useRef(getRandomPos());
   const initialLoadDone = useRef(false);
+  const [, forceUpdate] = useState(0);
+
+  useEffect(() => {
+    const onResize = debounce(() => forceUpdate((n) => n + 1), 100);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   const [{ x, y, size, color }, api] = useSpring(
     () => ({

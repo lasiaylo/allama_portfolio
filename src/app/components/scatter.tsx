@@ -7,14 +7,14 @@ import Image from "next/image";
 import { PageData } from "@/app/types";
 import {
   setBounds,
-  setHover,
-  useHover,
-  useBounds,
   SINGLE_PREVIEW_KEY,
+  useBounds,
+  useHover,
 } from "@/app/stores";
 import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 import { slug } from "@/app/util/slugUtil";
 import classNames from "classnames";
+import { debounce } from "@/app/util/debounce";
 
 export type Position = {
   x: number;
@@ -73,30 +73,26 @@ export function Scatter({ pages }: { pages: PageData[] }) {
   return (
     <Flex className={"fill"} position={"absolute"} ref={selfRef} flexGrow={"1"}>
       {pages.length === 1 && (
-        <Flex
-          position={"absolute"}
-          style={{ inset: 0 }}
-          align={"center"}
-          justify={"center"}
-        >
-          <Box width={"40%"} maxWidth={"500px"}>
-            <AspectRatio ratio={16 / 9}>
-              <Image
-                ref={(ref) => {
-                  useBounds.setState((state) => {
-                    const next = { ...state.bounds };
-                    if (ref) next[SINGLE_PREVIEW_KEY] = ref;
-                    else delete next[SINGLE_PREVIEW_KEY];
-                    return { bounds: next };
-                  });
-                }}
-                src={pages[0].previewImage.url}
-                alt={`${pages[0].title} thumbnail`}
-                fill={true}
-              />
-            </AspectRatio>
-          </Box>
-        </Flex>
+        <Box position={"absolute"} width={"50%"} top="10%" right={"0px"}>
+          <AspectRatio ratio={16 / 9}>
+            <Image
+              ref={(ref) => {
+                useBounds.setState((state) => {
+                  const next = { ...state.bounds };
+                  if (ref) next[SINGLE_PREVIEW_KEY] = ref;
+                  else {
+                    delete next[SINGLE_PREVIEW_KEY];
+                  }
+                  return { bounds: next };
+                });
+              }}
+              src={pages[0].previewImage.url}
+              alt={`${pages[0].title} thumbnail`}
+              fill={true}
+            />
+            <Box className={classNames("blurred-edge")} />
+          </AspectRatio>
+        </Box>
       )}
       {pages.map((page, idx) => (
         <Flex
@@ -208,13 +204,4 @@ function poissonDisk(
   }
 
   return points;
-}
-
-// Source - https://stackoverflow.com/a/45905199
-function debounce(func: () => void, delay: number) {
-  let timer: NodeJS.Timeout;
-  return function () {
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(func, delay);
-  };
 }
