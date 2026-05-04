@@ -4,7 +4,6 @@ import { Box, Flex, Heading, IconButton } from "@radix-ui/themes";
 import React from "react";
 import { PageData } from "@/app/types";
 import { getPageForHash, setHash, useHash } from "@/app/hooks/useHashPage";
-import { useHover } from "@/app/stores";
 import { RadixMarkdown } from "./RadixMarkdown";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
@@ -13,12 +12,6 @@ import { Cross2Icon } from "@radix-ui/react-icons";
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
   const page = getPageForHash(pages, hash);
-  const { slug: hoverSlug } = useHover();
-
-  const titleLabel = page
-    ? page.title
-    : getPageForHash(pages, hoverSlug)?.title;
-
   const images = page?.images.items;
 
   return (
@@ -65,13 +58,9 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           gap={"4"}
           direction={"column"}
         >
-          {titleLabel && (
-            <Heading
-              className="float-1 transparent fade-in"
-              as={"h2"}
-              size={"6"}
-            >
-              {titleLabel}
+          {page && (
+            <Heading className="transparent fade-in" as={"h2"} size={"6"}>
+              {page.title}
             </Heading>
           )}
           {page && <PageDetails page={page} />}

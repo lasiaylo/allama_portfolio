@@ -49,38 +49,40 @@ export function PageSelect({ tabs }: { tabs: Map<string, TabMeta> }) {
         </List>
       </Root>
 
-      <Root orientation={"vertical"}>
-        <List>
-          {pages.map((page, i) => {
-            const href = slug(page.title);
-            const label = page.title.toLowerCase();
-            return (
-              <Item
-                key={`${currTab}-${i}`}
-                className={classNames("fade-in-slow", {
-                  selected: slug(label) === hash,
-                })}
-                style={{ animationDelay: `${i * 0.125 + 0.1}s` }}
-              >
-                <Link asChild className="NavigationMenuLink">
-                  <RadixLink
-                    size={"3"}
-                    href={`#${href}`}
-                    onClick={() => setHash(href)}
-                    color={"gray"}
-                    highContrast
-                    underline={"hover"}
-                    onMouseEnter={() => setHover(href)}
-                    onMouseLeave={() => setHover()}
-                  >
-                    {label}
-                  </RadixLink>
-                </Link>
-              </Item>
-            );
-          })}
-        </List>
-      </Root>
+      {pages.length > 1 && (
+        <Root orientation={"vertical"}>
+          <List>
+            {pages.map((page, i) => {
+              const href = slug(page.title);
+              const label = page.title.toLowerCase();
+              return (
+                <Item
+                  key={`${currTab}-${i}`}
+                  className={classNames("fade-in-slow", {
+                    selected: slug(label) === hash,
+                  })}
+                  style={{ animationDelay: `${i * 0.125 + 0.1}s` }}
+                >
+                  <Link asChild className="NavigationMenuLink">
+                    <RadixLink
+                      size={"3"}
+                      href={`#${href}`}
+                      onClick={() => setHash(href)}
+                      color={"gray"}
+                      highContrast
+                      underline={"hover"}
+                      onMouseEnter={() => setHover(href)}
+                      onMouseLeave={() => setHover()}
+                    >
+                      {label}
+                    </RadixLink>
+                  </Link>
+                </Item>
+              );
+            })}
+          </List>
+        </Root>
+      )}
     </>
   );
 }

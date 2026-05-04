@@ -22,9 +22,10 @@ Next.js 15 App Router portfolio site. Content comes from **Contentful CMS** via 
 
 ### Data Flow
 
-1. **Server**: Async server components fetch from Contentful (`FetchPages`, `FetchTabNames`, `FetchPersonalInfo`)
+1. **Server**: Async server components fetch from Contentful (`FetchPages`, `FetchTabandPageNames`, `FetchPersonalInfo`)
 2. **Client**: Zustand stores (`src/app/stores.ts`) manage UI state — hover tracking, spotlight visibility, DOM bounds
 3. **Navigation**: `PageSelect` component renders tabs and project links; hash changes trigger `DetailedView` overlay
+4. **Slugs**: All URL/hash comparisons go through `slug()` from `src/app/util/slugUtil.ts` (wraps `slugify` with `lower: true`)
 
 ### Key Components (`src/app/components/`)
 
@@ -47,6 +48,7 @@ Requires `.env` with:
 
 - `CONTENTFUL_SPACE_ID`
 - `CONTENTFUL_DELIVERY_API`
+- `CONTENTFUL_PREVIEW_ACCESS_TOKEN` (optional, for draft content preview)
 
 ## Conventions
 
@@ -55,3 +57,4 @@ Requires `.env` with:
 - Utility functions use PascalCase (`FetchPages`, `SetHash`, `IsInBounds`)
 - Constants use SCREAMING_SNAKE_CASE
 - react-spring for physics-based animations; CSS transitions for color changes
+- `PageData.isSingle` flag — when true, the tab has only one project; affects layout/navigation rendering
