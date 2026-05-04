@@ -42,9 +42,10 @@ export async function FetchPersonalInfo() {
 export async function FetchTabandPageNames() {
   const res = await fetchGraphQL(
     `query {
-        tabCollection {
+        tabCollection(order: order_ASC)  {
           items {
             name
+            order
             pagesCollection {
               items {
                 sys {
@@ -80,7 +81,6 @@ export async function FetchPages(tabName) {
                 width
                 height
               }
-              link
               images: imagesCollection {
                 items {
                   url
@@ -95,6 +95,5 @@ export async function FetchPages(tabName) {
     }
     `,
   );
-  console.log(res?.data?.tabCollection?.items[0]?.pagesCollection.items);
   return res?.data?.tabCollection?.items[0]?.pagesCollection.items;
 }

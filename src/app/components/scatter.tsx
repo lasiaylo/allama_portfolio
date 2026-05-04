@@ -63,6 +63,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
       window.removeEventListener("resize", setImagePositions);
     };
   }, [setImagePositions]);
+  console.log("pages", pages);
 
   return (
     <Flex className={"fill"} position={"absolute"} ref={selfRef} flexGrow={"1"}>
