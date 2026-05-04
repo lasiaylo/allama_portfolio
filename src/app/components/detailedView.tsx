@@ -8,7 +8,6 @@ import { RadixMarkdown } from "./RadixMarkdown";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
 import { Cross2Icon } from "@radix-ui/react-icons";
-
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
   const page = pages.length === 1 ? pages[0] : getPageForHash(pages, hash);

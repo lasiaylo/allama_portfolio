@@ -2,7 +2,12 @@
 
 import { animated, useSpring } from "react-spring";
 import React, { useCallback, useEffect, useRef } from "react";
-import { getHoverBound, useHover } from "@/app/stores";
+import {
+  getHoverBound,
+  useHover,
+  useBounds,
+  SINGLE_PREVIEW_KEY,
+} from "@/app/stores";
 import { useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
 
@@ -57,14 +62,6 @@ function getRandomPos() {
   };
 }
 
-enum SpotlightState {
-  HIDDEN,
-  PREVIEW,
-  FOCUSED,
-}
-
-const RAND_RANGE = 200;
-
 function getCenter(rect: DOMRect) {
   const { x, y, width, height } = rect;
   return { centerX: x + width / 2, centerY: y + height / 2 };
@@ -82,10 +79,11 @@ export function Spotlight() {
   const hash = useHash();
   const hashBound = getHoverBound(hash);
   const hoverBound = getHoverBound(useHover().slug);
+  const previewBound = getHoverBound(SINGLE_PREVIEW_KEY);
 
   const offset = useRef<Element>(null);
-  const state = useRef(SpotlightState.HIDDEN);
   const lastPos = useRef(getRandomPos());
+  const initialLoadDone = useRef(false);
 
   const [{ x, y, size, color }, api] = useSpring(
     () => ({
@@ -100,17 +98,22 @@ export function Spotlight() {
 
   useEffect(() => {
     const timeout = setTimeout(() => {
+      const previewBound = getHoverBound(SINGLE_PREVIEW_KEY);
+      if (previewBound) {
+        const { centerX, centerY } = getCenter(previewBound);
+        const { x, y } = getPos(centerX, centerY);
+        api.set({ x, y, size: 0 });
+        FocusSpotlight(previewBound, BIG_SIZE);
+        initialLoadDone.current = true;
+        return;
+      }
       const profileBound = getHoverBound("al");
       if (profileBound == undefined) return;
       const { centerX, centerY } = getCenter(profileBound);
       const { x, y } = getPos(centerX, centerY);
-
-      api.set({
-        x: x,
-        y: y,
-        size: 0,
-      });
+      api.set({ x, y, size: 0 });
       FocusSpotlight(profileBound, PROFILE_SIZE);
+      initialLoadDone.current = true;
     }, 600);
     return () => {
       clearTimeout(timeout);
@@ -141,34 +144,29 @@ export function Spotlight() {
 
   if (hashBound) {
     FocusSpotlight(hashBound, FULL_SIZE);
-    state.current = SpotlightState.FOCUSED;
   } else if (hoverBound) {
     FocusSpotlight(hoverBound, BIG_SIZE);
-    state.current = SpotlightState.PREVIEW;
+  } else if (previewBound && initialLoadDone.current) {
+    FocusSpotlight(previewBound, BIG_SIZE);
   } else {
-    // CloseSpotlight();
     const al = getHoverBound("al");
     if (al == null) CloseSpotlight();
-    else FocusSpotlight(al, BIG_SIZE);
-
-    state.current = SpotlightState.HIDDEN;
+    else if (initialLoadDone.current) FocusSpotlight(al, BIG_SIZE);
   }
 
   return (
-    <>
-      <animated.div
+    <animated.div
+      // @ts-ignore
+      ref={offset}
+      className={"spotlight no-select"}
+      style={{
         // @ts-ignore
-        ref={offset}
-        className={"spotlight no-select"}
-        style={{
+        background: to([x, y, size, color], (x, y, size, [r, g, b]) => {
           // @ts-ignore
-          background: to([x, y, size, color], (x, y, size, [r, g, b]) => {
-            // @ts-ignore
-            const rgb = `${r}, ${g}, ${b}`;
-            return `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`;
-          }),
-        }}
-      />
-    </>
+          const rgb = `${r}, ${g}, ${b}`;
+          return `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`;
+        }),
+      }}
+    />
   );
 }
