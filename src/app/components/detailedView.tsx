@@ -11,24 +11,27 @@ import { Cross2Icon } from "@radix-ui/react-icons";
 
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
-  const page = getPageForHash(pages, hash);
+  const page = pages.length === 1 ? pages[0] : getPageForHash(pages, hash);
   const images = page?.images.items;
+  const isSinglePage = pages.length === 1;
 
   return (
     <Flex className={"scroll fill"} gap={"4"} justify="center">
-      <Flex position={"sticky"} top={"0"}>
-        <IconButton
-          className={"button"}
-          variant={"soft"}
-          size={"3"}
-          radius={"full"}
-          color={"gray"}
-          highContrast
-          onClick={() => setHash()}
-        >
-          <Cross2Icon />
-        </IconButton>
-      </Flex>
+      {!isSinglePage && (
+        <Flex position={"sticky"} top={"0"}>
+          <IconButton
+            className={"button"}
+            variant={"soft"}
+            size={"3"}
+            radius={"full"}
+            color={"gray"}
+            highContrast
+            onClick={() => setHash()}
+          >
+            <Cross2Icon />
+          </IconButton>
+        </Flex>
+      )}
       <Flex
         className={"fill"}
         maxWidth={"750px"}
@@ -41,7 +44,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           height={"40%"}
           justify={"end"}
         >
-          {page && (
+          {page && !isSinglePage && (
             <Image
               src={page.previewImage.url}
               alt={`${page.title} thumbnail`}
@@ -85,7 +88,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
 }
 
 function PageDetails({ page }: { page: PageData }) {
-  const { description1, year } = page;
+  const { description1 } = page;
 
   return (
     <div className="page-details fade-in">

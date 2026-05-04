@@ -20,7 +20,7 @@ const MAX_IMAGES = 5;
 export function Scatter({ pages }: { pages: PageData[] }) {
   const hash = useHash();
   const { slug: hoverSlug } = useHover();
-  const hasHash = isHashSet(hash);
+  const hasHash = isHashSet(hash) || pages.length === 1;
   const htmlRef = useRef<Record<string, Element | null>>({});
   const selfRef = useRef<HTMLDivElement | null>(null);
   const [positions, setPositions] = useState<Position[]>(
@@ -63,7 +63,6 @@ export function Scatter({ pages }: { pages: PageData[] }) {
       window.removeEventListener("resize", setImagePositions);
     };
   }, [setImagePositions]);
-  console.log("pages", pages);
 
   return (
     <Flex className={"fill"} position={"absolute"} ref={selfRef} flexGrow={"1"}>
