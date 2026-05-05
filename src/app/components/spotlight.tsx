@@ -3,12 +3,7 @@
 import { animated, useSpring } from "react-spring";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { debounce } from "@/app/util/debounce";
-import {
-  getHoverBound,
-  useHover,
-  useBounds,
-  SINGLE_PREVIEW_KEY,
-} from "@/app/stores";
+import { getHoverBound, useHover } from "@/app/stores";
 import { useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
 
@@ -80,7 +75,6 @@ export function Spotlight() {
   const hash = useHash();
   const hashBound = getHoverBound(hash);
   const hoverBound = getHoverBound(useHover().slug);
-  const previewBound = getHoverBound(SINGLE_PREVIEW_KEY);
 
   const offset = useRef<Element>(null);
   const lastPos = useRef(getRandomPos());
@@ -106,15 +100,6 @@ export function Spotlight() {
 
   useEffect(() => {
     const timeout = setTimeout(() => {
-      const previewBound = getHoverBound(SINGLE_PREVIEW_KEY);
-      if (previewBound) {
-        const { centerX, centerY } = getCenter(previewBound);
-        const { x, y } = getPos(centerX, centerY);
-        api.set({ x, y, size: 0 });
-        FocusSpotlight(previewBound, BIG_SIZE);
-        initialLoadDone.current = true;
-        return;
-      }
       const profileBound = getHoverBound("al");
       if (profileBound == undefined) return;
       const { centerX, centerY } = getCenter(profileBound);
@@ -154,8 +139,6 @@ export function Spotlight() {
     FocusSpotlight(hashBound, FULL_SIZE);
   } else if (hoverBound) {
     FocusSpotlight(hoverBound, BIG_SIZE);
-  } else if (previewBound && initialLoadDone.current) {
-    FocusSpotlight(previewBound, BIG_SIZE);
   } else {
     const al = getHoverBound("al");
     if (al == null) CloseSpotlight();

@@ -5,12 +5,7 @@ import { Box, Flex } from "@radix-ui/themes";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
 import { PageData } from "@/app/types";
-import {
-  setBounds,
-  SINGLE_PREVIEW_KEY,
-  useBounds,
-  useHover,
-} from "@/app/stores";
+import { setBounds, useHover } from "@/app/stores";
 import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 import { slug } from "@/app/util/slugUtil";
 import classNames from "classnames";
@@ -72,28 +67,6 @@ export function Scatter({ pages }: { pages: PageData[] }) {
 
   return (
     <Flex className={"fill"} position={"absolute"} ref={selfRef} flexGrow={"1"}>
-      {pages.length === 1 && (
-        <Box position={"absolute"} width={"50%"} top="10%" right={"0px"}>
-          <AspectRatio ratio={16 / 9}>
-            <Image
-              ref={(ref) => {
-                useBounds.setState((state) => {
-                  const next = { ...state.bounds };
-                  if (ref) next[SINGLE_PREVIEW_KEY] = ref;
-                  else {
-                    delete next[SINGLE_PREVIEW_KEY];
-                  }
-                  return { bounds: next };
-                });
-              }}
-              src={pages[0].previewImage.url}
-              alt={`${pages[0].title} thumbnail`}
-              fill={true}
-            />
-            <Box className={classNames("blurred-edge")} />
-          </AspectRatio>
-        </Box>
-      )}
       {pages.map((page, idx) => (
         <Flex
           className={classNames(

@@ -30,8 +30,6 @@ export function getHoverBound(id?: string) {
   return id ? useBounds.getState().bounds?.[id]?.getBoundingClientRect() : null;
 }
 
-export const SINGLE_PREVIEW_KEY = "single-preview";
-
 export function setBounds(bounds?: Record<string, Element>) {
   useBounds.setState((state) => ({
     bounds: { ...state.bounds, ...bounds },

@@ -21,5 +21,4 @@ export type PageData = {
   previewImage: Media;
   images: { items: Media[] };
   link: string;
-  isSingle?: boolean;
 };
