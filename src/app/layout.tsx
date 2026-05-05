@@ -29,8 +29,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { name, description, contactEmail, profilePic } =
-    await FetchPersonalInfo();
+  const { name, profilePic } = await FetchPersonalInfo();
 
   const names = await FetchTabandPageNames();
   const tabDict: Map<string, TabMeta> = new Map<string, TabMeta>();
@@ -52,9 +51,7 @@ export default async function RootLayout({
               <Sidebar
                 name={name}
                 profilePicUrl={profilePic.url}
-                description={description}
                 tabs={tabDict}
-                contact={contactEmail}
               />
               {children}
               <Spotlight />

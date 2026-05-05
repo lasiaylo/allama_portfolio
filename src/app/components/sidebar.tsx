@@ -9,19 +9,17 @@ import { TabMeta } from "@/app/types";
 import { useBounds } from "@/app/stores";
 
 export const INFO_WIDTH = 200;
+export const PROFILE_SIZE = 200;
+export const TOP_OFFSET = 20;
 
 export function Sidebar({
   name,
   profilePicUrl,
-  description,
   tabs,
-  contact,
 }: {
   name: string;
   profilePicUrl: string;
-  description: string;
   tabs: Map<string, TabMeta>;
-  contact: string;
 }) {
   return (
     <Flex
@@ -29,7 +27,7 @@ export function Sidebar({
       p={"2"}
       direction={"column"}
       width={`${INFO_WIDTH}px`}
-      mt={"20vh"}
+      mt={`${TOP_OFFSET}vh`}
       gap={"4"}
     >
       <Image
@@ -42,8 +40,8 @@ export function Sidebar({
         className={"float-sink"}
         src={profilePicUrl}
         alt={"Allamaprabhu picture"}
-        height={"200"}
-        width={"200"}
+        height={PROFILE_SIZE}
+        width={PROFILE_SIZE}
       />
       <Flex className="float-1" direction={"column"} gap={"4"} flexGrow={"1"}>
         <NextLink href={"/"}>
@@ -52,9 +50,6 @@ export function Sidebar({
         <Flex direction={"column"} gap={"4"}>
           <PageSelect tabs={tabs} />
         </Flex>
-        <Box mt={"auto"}>
-          <Text size={"2"}>{contact}</Text>
-        </Box>
       </Flex>
     </Flex>
   );

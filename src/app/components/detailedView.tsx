@@ -8,34 +8,27 @@ import { RadixMarkdown } from "./RadixMarkdown";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
 import { Cross2Icon } from "@radix-ui/react-icons";
-import classNames from "classnames";
+
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
   const page = pages.length === 1 ? pages[0] : getPageForHash(pages, hash);
   const images = page?.images.items;
-  const isSinglePage = pages.length === 1;
 
   return (
-    <Flex
-      className={classNames("scroll", "fill", { "float-1": isSinglePage })}
-      gap={"4"}
-      justify="center"
-    >
-      {!isSinglePage && (
-        <Flex position={"sticky"} top={"0"}>
-          <IconButton
-            className={"button"}
-            variant={"soft"}
-            size={"3"}
-            radius={"full"}
-            color={"gray"}
-            highContrast
-            onClick={() => setHash()}
-          >
-            <Cross2Icon />
-          </IconButton>
-        </Flex>
-      )}
+    <Flex className={"scroll fill"} gap={"4"} justify="center">
+      <Flex position={"sticky"} top={"0"}>
+        <IconButton
+          className={"button"}
+          variant={"soft"}
+          size={"3"}
+          radius={"full"}
+          color={"gray"}
+          highContrast
+          onClick={() => setHash()}
+        >
+          <Cross2Icon />
+        </IconButton>
+      </Flex>
       <Flex
         className={"fill"}
         maxWidth={"750px"}
@@ -48,7 +41,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           height={"40%"}
           justify={"end"}
         >
-          {page && !isSinglePage && (
+          {page && (
             <Image
               src={page.previewImage.url}
               alt={`${page.title} thumbnail`}
