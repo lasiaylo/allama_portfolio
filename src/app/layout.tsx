@@ -47,7 +47,13 @@ export default async function RootLayout({
       <body>
         <Theme accentColor={"indigo"}>
           <Flex className={"full transparent"}>
-            <Flex className="float-0" m="5" position="relative" flexGrow={"1"}>
+            <Flex
+              className="float-0"
+              m="5"
+              position="relative"
+              flexGrow={"1"}
+              gap={"6"}
+            >
               <Sidebar
                 name={name}
                 profilePicUrl={profilePic.url}
