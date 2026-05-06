@@ -10,9 +10,9 @@ export default function ProfileDescription({
 }: {
   description: string;
 }) {
-  const { height } = useWindowDimensions();
+  // const { height } = useWindowDimensions();
+  const height = 0;
   const top = (height * TOP_OFFSET) / 100 + PROFILE_SIZE + 54;
-  console.log("WAHOO", description);
 
   return (
     <Flex
