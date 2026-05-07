@@ -30,7 +30,7 @@ export default function ProfileDescription({
           gap={"4"}
         >
           <Heading
-            mt={`${top}px`}
+            mt={`40vh`}
             className="transparent fade-in"
             as={"h2"}
             size={"6"}
