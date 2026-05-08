@@ -41,9 +41,9 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           height={"40%"}
           justify={"end"}
         >
-          {page && (
+          {page && images && (
             <Image
-              src={page.previewImage.url}
+              src={images[0]?.url}
               alt={`${page.title} thumbnail`}
               fill
               objectFit={"contain"}
@@ -67,7 +67,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
         </Flex>
         {page &&
           images &&
-          images.map((image, i) => (
+          images.slice(1).map((image, i) => (
             <Box key={i}>
               <AspectRatio ratio={16 / 9}>
                 <Image
