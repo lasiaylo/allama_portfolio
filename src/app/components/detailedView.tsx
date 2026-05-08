@@ -41,9 +41,9 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           height={"40%"}
           justify={"end"}
         >
-          {page && images && (
+          {page && images && images?.length > 0 && (
             <Image
-              src={images[0]?.url}
+              src={images[0].url}
               alt={`${page.title} thumbnail`}
               fill
               objectFit={"contain"}
@@ -67,6 +67,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
         </Flex>
         {page &&
           images &&
+          images.length > 1 &&
           images.slice(1).map((image, i) => (
             <Box key={i}>
               <AspectRatio ratio={16 / 9}>
@@ -85,11 +86,16 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
 }
 
 function PageDetails({ page }: { page: PageData }) {
-  const { description1 } = page;
+  const { description1, description2 } = page;
 
   return (
-    <div className="page-details fade-in">
-      <RadixMarkdown text={description1} />
-    </div>
+    <Flex className="fade-in" gap={"6"}>
+      <Flex direction={"column"} width={"60%"} flexShrink={"0"}>
+        <RadixMarkdown text={description1} />
+      </Flex>
+      <Flex direction={"column"}>
+        <RadixMarkdown text={description1} />
+      </Flex>
+    </Flex>
   );
 }

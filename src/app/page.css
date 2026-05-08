@@ -145,10 +145,6 @@ ul {
   pointer-events: none;
 }
 
-.page-details {
-  column-width: 200px;
-}
-
 .full {
   width: 100vw;
   height: 100vh;
@@ -170,4 +166,8 @@ ul {
 
 .pointer {
   cursor: pointer;
+}
+
+p {
+  margin-bottom: 0.5em;
 }

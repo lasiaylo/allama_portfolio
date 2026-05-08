@@ -37,9 +37,9 @@ export default function ProfileDescription({
           >
             About
           </Heading>
-          <Box className="page-details fade-in">
+          <Flex direction={"column"} width={"60%"} flexShrink={"0"}>
             <RadixMarkdown text={description} />
-          </Box>
+          </Flex>
         </Flex>
       </Flex>
     </Flex>
