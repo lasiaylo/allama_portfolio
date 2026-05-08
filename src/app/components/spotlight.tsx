@@ -78,7 +78,6 @@ export function Spotlight() {
 
   const offset = useRef<Element>(null);
   const lastPos = useRef(getRandomPos());
-  const initialLoadDone = useRef(false);
   const [, forceUpdate] = useState(0);
 
   useEffect(() => {
@@ -98,21 +97,6 @@ export function Spotlight() {
     [NORMAL],
   );
 
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      const profileBound = getHoverBound("al");
-      if (profileBound == undefined) return;
-      const { centerX, centerY } = getCenter(profileBound);
-      const { x, y } = getPos(centerX, centerY);
-      api.set({ x, y, size: 0 });
-      FocusSpotlight(profileBound, PROFILE_SIZE);
-      initialLoadDone.current = true;
-    }, 600);
-    return () => {
-      clearTimeout(timeout);
-    };
-  }, [api]);
-
   const FocusSpotlight = useCallback(
     (bound: DOMRect, spotlightSize: number) => {
       const { centerX, centerY } = getCenter(bound);
@@ -124,8 +108,22 @@ export function Spotlight() {
         config: config(NORMAL),
       });
     },
-    [api, size.isAnimating],
+    [api],
   );
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      const profileBound = getHoverBound("al");
+      if (profileBound == undefined) return;
+      const { centerX, centerY } = getCenter(profileBound);
+      const { x, y } = getPos(centerX, centerY);
+      api.set({ x, y, size: 0 });
+      FocusSpotlight(profileBound, PROFILE_SIZE);
+    }, 600);
+    if (window.location.hash) clearTimeout(timeout);
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [api, FocusSpotlight]);
 
   const CloseSpotlight = useCallback(() => {
     api.start({
@@ -141,8 +139,8 @@ export function Spotlight() {
     FocusSpotlight(hoverBound, BIG_SIZE);
   } else {
     const al = getHoverBound("al");
-    if (al == null) CloseSpotlight();
-    else if (initialLoadDone.current) FocusSpotlight(al, BIG_SIZE);
+    if (al == undefined) CloseSpotlight();
+    else FocusSpotlight(al, BIG_SIZE);
   }
 
   return (
