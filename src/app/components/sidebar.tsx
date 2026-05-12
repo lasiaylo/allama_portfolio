@@ -29,7 +29,7 @@ export function Sidebar({
       width={`${INFO_WIDTH}px`}
       gap={"4"}
     >
-      <Flex className={"circle float-1"} position={"relative"} left={"-20px"}>
+      <Flex className={"float-1"} position={"relative"} left={"-20px"}>
         <Image
           ref={(ref) => {
             if (ref == null) return;
