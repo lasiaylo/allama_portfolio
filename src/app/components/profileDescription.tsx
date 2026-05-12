@@ -23,14 +23,14 @@ export default function ProfileDescription({
       justify={"center"}
       align={"center"}
     >
-      <Flex className={"scroll fill"} gap={"4"} justify="center">
+      <Flex className={"fade-in scroll fill"} gap={"4"} justify="center">
         <Flex
-          className={"fill"}
+          className={"fill heading-top"}
           maxWidth={"750px"}
           direction={"column"}
           gap={"4"}
         >
-          <Heading mt={`40vh`} as={"h2"} size={"6"}>
+          <Heading as={"h2"} size={"6"}>
             About
           </Heading>
           <PageDetails

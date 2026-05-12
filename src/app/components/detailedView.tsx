@@ -31,14 +31,17 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
         </IconButton>
       </Flex>
       <Flex
-        className={"fill"}
+        className={"fill heading-top"}
         maxWidth={"750px"}
         direction={"column"}
         gap={"3"}
+        position={"relative"}
       >
         <Flex
-          flexShrink={"0"}
-          position={"relative"}
+          position={"absolute"}
+          top={"0"}
+          left={"0"}
+          right={"0"}
           height={"40%"}
           justify={"end"}
         >

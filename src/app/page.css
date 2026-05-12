@@ -125,6 +125,11 @@ ul {
   /*--default-font-family: */
   --heading-font-family: var(--font-fraunces) !important;
   --default-line-height: 1.2;
+  --heading-top: calc(20vh + var(--space-2) + 200px + var(--space-4));
+}
+
+.heading-top {
+  padding-top: var(--heading-top);
 }
 
 .grayscale {
