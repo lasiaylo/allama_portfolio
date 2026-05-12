@@ -37,7 +37,7 @@ export function Sidebar({
             bounds: { ...bounds.bounds, al: ref },
           }));
         }}
-        className={"float-sink"}
+        className={"float-sink circle"}
         src={profilePicUrl}
         alt={"Allamaprabhu picture"}
         height={PROFILE_SIZE}

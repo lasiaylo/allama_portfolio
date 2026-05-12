@@ -60,7 +60,7 @@ export default async function RootLayout({
                 tabs={tabDict}
               />
               {children}
-              {/*<Spotlight />*/}
+              <Spotlight />
             </Flex>
           </Flex>
         </Theme>
