@@ -47,7 +47,6 @@ export default async function RootLayout({
       <body>
         <Theme accentColor={"indigo"}>
           <Flex className={"full transparent"}>
-            <Spotlight />
             <Flex
               className="full transparent"
               m="5"
@@ -62,6 +61,7 @@ export default async function RootLayout({
               />
               {children}
             </Flex>
+            <Spotlight />
           </Flex>
         </Theme>
       </body>

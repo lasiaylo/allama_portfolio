@@ -7,7 +7,6 @@ import NextLink from "next/link";
 import { PageSelect } from "@/app/components/pageSelect";
 import { TabMeta } from "@/app/types";
 import { useBounds } from "@/app/stores";
-import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 
 export const INFO_WIDTH = 220;
 export const PROFILE_SIZE = 220;
