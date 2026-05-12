@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Box, Flex, Heading, Text } from "@radix-ui/themes";
+import { Flex, Heading } from "@radix-ui/themes";
 import React from "react";
 import NextLink from "next/link";
 import { PageSelect } from "@/app/components/pageSelect";

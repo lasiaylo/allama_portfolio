@@ -7,18 +7,15 @@ import { getHoverBound, useHover } from "@/app/stores";
 import { useHash } from "@/app/hooks/useHashPage";
 import { easings, to } from "@react-spring/core";
 
-const FULL_SIZE = 1500;
-const BIG_SIZE = 120;
-const PROFILE_SIZE = 100;
-const SIZE = 40;
+const FULL_SIZE = 2000;
 
 const WHITE = [255, 255, 255];
 
 const SLOW = {
   mass: 1,
   tension: 80,
-  friction: 25,
-  clamp: false,
+  friction: 50,
+  clamp: true,
   precision: 0.01,
 };
 
@@ -98,14 +95,17 @@ export function Spotlight() {
   );
 
   const FocusSpotlight = useCallback(
-    (bound: DOMRect, spotlightSize: number) => {
+    (bound: DOMRect, isFull: boolean) => {
       const { centerX, centerY } = getCenter(bound);
       const pos = getPos(centerX, centerY);
+      console.log(isFull, bound.height);
+      const spotlightSize = isFull ? FULL_SIZE : bound.height / 2.1;
+      const speed = isFull ? SLOW : NORMAL;
       api.start({
         ...pos,
         size: spotlightSize,
         color: WHITE,
-        config: config(NORMAL),
+        config: config(speed),
       });
     },
     [api],
@@ -117,7 +117,7 @@ export function Spotlight() {
       const { centerX, centerY } = getCenter(profileBound);
       const { x, y } = getPos(centerX, centerY);
       api.set({ x, y, size: 0 });
-      FocusSpotlight(profileBound, PROFILE_SIZE);
+      FocusSpotlight(profileBound, false);
     }, 600);
     if (window.location.hash) clearTimeout(timeout);
     return () => {
@@ -134,13 +134,13 @@ export function Spotlight() {
   }, [api]);
 
   if (hashBound) {
-    FocusSpotlight(hashBound, FULL_SIZE);
+    FocusSpotlight(hashBound, true);
   } else if (hoverBound) {
-    FocusSpotlight(hoverBound, BIG_SIZE);
+    FocusSpotlight(hoverBound, false);
   } else {
     const al = getHoverBound("al");
     if (al == undefined) CloseSpotlight();
-    else FocusSpotlight(al, BIG_SIZE);
+    else FocusSpotlight(al, false);
   }
 
   return (
