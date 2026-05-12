@@ -124,7 +124,7 @@ ul {
   /*--default-font-family: */
   --heading-font-family: var(--font-fraunces) !important;
   --default-line-height: 1.2;
-  --name-top: 15vh;
+  --name-top: 18vh;
   --heading-top: calc(
     var(--name-top) + var(--space-2) + 220px + var(--space-4)
   );
