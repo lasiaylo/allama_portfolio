@@ -104,8 +104,6 @@ ul {
 
 .sidebar {
   text-align: right;
-  /*border-radius: var(--radius-2);*/
-  /*box-shadow: var(--shadow-3);*/
 }
 
 .invisible {
@@ -126,6 +124,7 @@ ul {
   --heading-font-family: var(--font-fraunces) !important;
   --default-line-height: 1.2;
   --heading-top: calc(20vh + var(--space-2) + 200px + var(--space-4));
+  --heading-left: calc(40px + var(--space-4));
 }
 
 .heading-top {

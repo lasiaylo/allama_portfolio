@@ -17,6 +17,7 @@ export default function ProfileDescription({
       direction={"column"}
       justify={"center"}
       align={"center"}
+      style={{ marginLeft: "var(--heading-left)" }}
     >
       <Flex className={"fade-in scroll fill"} gap={"4"} justify="center">
         <Flex
