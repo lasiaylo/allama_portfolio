@@ -16,7 +16,7 @@ export type Position = {
   y: number;
 };
 
-const MAX_IMAGES = 5;
+const MAX_IMAGES = 15;
 
 export function Scatter({ pages }: { pages: PageData[] }) {
   const hash = useHash();
@@ -40,6 +40,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
 
       const width = clientWidth - imgWidth;
       const height = clientHeight - imgHeight;
+      console.log(imgWidth, imgHeight);
       setPositions(
         poissonDisk(width, height, Math.max(imgWidth, imgHeight), MAX_IMAGES),
       );
@@ -75,17 +76,18 @@ export function Scatter({ pages }: { pages: PageData[] }) {
               "float-sink": hoverSlug !== slug(page.title),
             },
             "fade-in-slow",
+            "circle",
           )}
           position={"absolute"}
           width={"40%"}
-          maxWidth={"500px"}
+          maxWidth={"300px"}
           key={idx}
           bottom={`${positions[idx].y}px`}
           left={`${positions[idx].x}px`}
           align={"center"}
           justify={"center"}
         >
-          <AspectRatio ratio={16 / 9}>
+          <AspectRatio ratio={1}>
             <Image
               ref={(ref) => {
                 htmlRef.current[slug(page.title)] = ref;
@@ -94,7 +96,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
               alt={`${page.title} thumbnail`}
               fill={true}
             />
-            <Box className={classNames("blurred-edge")} />
+            <Box className={"blurred-edge "} />
           </AspectRatio>
         </Flex>
       ))}
@@ -107,7 +109,7 @@ function poissonDisk(
   height: number,
   minDist: number,
   n: number,
-  maxTries: number = 500,
+  maxTries: number = 1000,
 ): Position[] {
   const cellSize = minDist / Math.SQRT2;
   const gridW = Math.ceil(width / cellSize);
