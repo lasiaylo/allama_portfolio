@@ -1,6 +1,6 @@
 import React from "react";
 import Markdown from "react-markdown";
-import { Text } from "@radix-ui/themes";
+import { Text, Link } from "@radix-ui/themes";
 
 export const RadixMarkdown = ({ text }: { text: string }) => (
   <Markdown
@@ -10,6 +10,22 @@ export const RadixMarkdown = ({ text }: { text: string }) => (
           {children}
         </Text>
       ),
+      a: ({ children, href }) => {
+        const url =
+          href && !/^https?:\/\//i.test(href) ? `https://${href}` : href;
+        return (
+          <Link
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            size={"2"}
+            highContrast
+            underline={"always"}
+          >
+            {children}
+          </Link>
+        );
+      },
     }}
   >
     {text}

@@ -30,8 +30,8 @@ export async function FetchPersonalInfo() {
           profilePic {
             url
           }
-          description
-          contactEmail
+          description1
+          description2
         }
       }
   }`,

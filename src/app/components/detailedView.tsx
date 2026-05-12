@@ -12,6 +12,7 @@ import { Cross2Icon } from "@radix-ui/react-icons";
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
   const page = pages.length === 1 ? pages[0] : getPageForHash(pages, hash);
+  if (page == undefined) return;
   const images = page?.images.items;
 
   return (
@@ -41,7 +42,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           height={"40%"}
           justify={"end"}
         >
-          {page && images && images?.length > 0 && (
+          {images && images?.length > 0 && (
             <Image
               src={images[0].url}
               alt={`${page.title} thumbnail`}
@@ -58,15 +59,15 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           gap={"4"}
           direction={"column"}
         >
-          {page && (
-            <Heading className="transparent fade-in" as={"h2"} size={"6"}>
-              {page.title}
-            </Heading>
-          )}
-          {page && <PageDetails page={page} />}
+          <Heading className="transparent fade-in" as={"h2"} size={"6"}>
+            {page.title}
+          </Heading>
+          <PageDetails
+            description1={page.description1}
+            description2={page.description2}
+          />
         </Flex>
-        {page &&
-          images &&
+        {images &&
           images.length > 1 &&
           images.slice(1).map((image, i) => (
             <Box key={i}>
@@ -85,16 +86,20 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
   );
 }
 
-function PageDetails({ page }: { page: PageData }) {
-  const { description1, description2 } = page;
-
+export function PageDetails({
+  description1,
+  description2,
+}: {
+  description1: string;
+  description2: string;
+}) {
   return (
     <Flex className="fade-in" gap={"6"}>
       <Flex direction={"column"} width={"60%"} flexShrink={"0"}>
         <RadixMarkdown text={description1} />
       </Flex>
       <Flex direction={"column"}>
-        <RadixMarkdown text={description1} />
+        <RadixMarkdown text={description2} />
       </Flex>
     </Flex>
   );

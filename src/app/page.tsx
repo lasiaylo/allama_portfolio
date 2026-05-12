@@ -4,6 +4,11 @@ import { FetchPersonalInfo } from "@/lib/contentful";
 import ProfileDescription from "@/app/components/profileDescription";
 
 export default async function Page() {
-  const { description } = await FetchPersonalInfo();
-  return <ProfileDescription description={description} />;
+  const { description1, description2 } = await FetchPersonalInfo();
+  return (
+    <ProfileDescription
+      description1={description1}
+      description2={description2}
+    />
+  );
 }

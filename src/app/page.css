@@ -89,7 +89,7 @@ ul {
   position: absolute;
   height: 100%;
   width: 100%;
-  box-shadow: white 0 0 20px inset !important;
+  background: radial-gradient(circle, transparent 70%, white 80%);
 }
 
 .sidebar {

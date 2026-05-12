@@ -1,14 +1,15 @@
 "use client";
-import useWindowDimensions from "@/app/util/useWindowDimension";
 import { PROFILE_SIZE, TOP_OFFSET } from "@/app/components/sidebar";
-import { Box, Flex, Heading } from "@radix-ui/themes";
-import { RadixMarkdown } from "@/app/components/RadixMarkdown";
+import { Flex, Heading } from "@radix-ui/themes";
 import React from "react";
+import { PageDetails } from "@/app/components/detailedView";
 
 export default function ProfileDescription({
-  description,
+  description1,
+  description2,
 }: {
-  description: string;
+  description1: string;
+  description2: string;
 }) {
   // const { height } = useWindowDimensions();
   const height = 0;
@@ -29,17 +30,13 @@ export default function ProfileDescription({
           direction={"column"}
           gap={"4"}
         >
-          <Heading
-            mt={`40vh`}
-            className="transparent fade-in"
-            as={"h2"}
-            size={"6"}
-          >
+          <Heading mt={`40vh`} as={"h2"} size={"6"}>
             About
           </Heading>
-          <Flex direction={"column"} width={"60%"} flexShrink={"0"}>
-            <RadixMarkdown text={description} />
-          </Flex>
+          <PageDetails
+            description1={description1}
+            description2={description2}
+          ></PageDetails>
         </Flex>
       </Flex>
     </Flex>
