@@ -1,22 +1,47 @@
 ﻿"use client";
 
 import { Box, Flex, Heading, IconButton } from "@radix-ui/themes";
-import React from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { PageData } from "@/app/types";
 import { getPageForHash, setHash, useHash } from "@/app/hooks/useHashPage";
 import { RadixMarkdown } from "./RadixMarkdown";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
 import { Cross2Icon } from "@radix-ui/react-icons";
+import classNames from "classnames";
 
 export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
   const page = pages.length === 1 ? pages[0] : getPageForHash(pages, hash);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [atTop, setAtTop] = useState(true);
+  const [atBottom, setAtBottom] = useState(false);
+
+  const onScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    console.log("scroll");
+    setAtTop(el.scrollTop === 0);
+    setAtBottom(el.scrollTop + el.clientHeight >= el.scrollHeight - 1);
+  }, []);
+
+  useEffect(() => {
+    onScroll();
+  }, [page, onScroll]);
+
   if (page == undefined) return;
   const images = page?.images.items;
 
   return (
-    <Flex className={"scroll fill"} gap={"4"} justify="center">
+    <Flex
+      ref={scrollRef}
+      onScroll={onScroll}
+      className={classNames("scroll fill scroll-mask", {
+        "bottom-overflowing": !atBottom,
+      })}
+      gap={"4"}
+      justify="center"
+    >
       <Flex position={"sticky"} top={"0"}>
         <IconButton
           className={"button"}
