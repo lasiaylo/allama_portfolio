@@ -31,7 +31,7 @@ export default function ProfileDescription({
           gap={"4"}
         >
           <Heading as={"h2"} size={"6"}>
-            About
+            About Me
           </Heading>
           <PageDetails
             description1={description1}
