@@ -97,7 +97,7 @@ export function PageDetails({
   description2: string;
 }) {
   return (
-    <Flex className="fade-in" gap={"6"}>
+    <Flex className="fade-in" gap={"8"}>
       <Flex direction={"column"} width={"60%"} flexShrink={"0"}>
         <RadixMarkdown text={description1} />
       </Flex>

@@ -8,9 +8,8 @@ import { PageSelect } from "@/app/components/pageSelect";
 import { TabMeta } from "@/app/types";
 import { useBounds } from "@/app/stores";
 
-export const INFO_WIDTH = 200;
-export const PROFILE_SIZE = 200;
-export const TOP_OFFSET = 20;
+export const INFO_WIDTH = 220;
+export const PROFILE_SIZE = 220;
 
 export function Sidebar({
   name,
@@ -24,10 +23,11 @@ export function Sidebar({
   return (
     <Flex
       className={"sidebar transparent"}
+      flexGrow={"0"}
+      flexShrink={"0"}
       p={"2"}
       direction={"column"}
       width={`${INFO_WIDTH}px`}
-      mt={`${TOP_OFFSET}vh`}
       gap={"4"}
     >
       <Image
