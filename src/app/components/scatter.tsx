@@ -73,7 +73,8 @@ export function Scatter({ pages }: { pages: PageData[] }) {
           className={classNames(
             {
               invisible: hasHash,
-              "float-sink": hoverSlug !== slug(page.title),
+              "float-1": hoverSlug === slug(page.title),
+              "float-2": hoverSlug !== slug(page.title),
             },
             "fade-in-slow",
             "circle",

@@ -44,19 +44,19 @@ ul {
   text-decoration-color: color-mix(in oklab, var(--accent-a5), var(--gray-a6));
 }
 
-.float-sink {
+.float-2 {
+  z-index: -2;
+}
+
+.float-1 {
   z-index: -1;
 }
 
-.float-0 {
+.float0 {
   z-index: 0;
 }
-.float-1 {
+.float1 {
   z-index: 1;
-}
-
-.float-2 {
-  z-index: 2;
 }
 
 .fade-in {
@@ -86,7 +86,7 @@ ul {
 }
 
 .circle {
-  border-radius: 50%;
+  /*border-radius: 50%;*/
   /*overflow: hidden;*/
 }
 
@@ -98,7 +98,8 @@ ul {
     circle,
     transparent,
     rgb(255, 255, 255, 0.2) 60%,
-    white 70%
+    white 70%,
+    white 100%
   );
 }
 
@@ -150,9 +151,7 @@ ul {
   --heading-font-family: var(--font-fraunces) !important;
   --default-line-height: 1.2;
   --name-top: 18vh;
-  --heading-top: calc(
-    var(--name-top) + var(--space-2) + 220px + var(--space-4)
-  );
+  --heading-top: calc(var(--name-top) + 220px + var(--space-4));
   --heading-left: calc(40px + var(--space-4));
 }
 

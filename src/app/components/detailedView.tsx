@@ -67,7 +67,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           top={"0"}
           left={"0"}
           right={"0"}
-          height={"40%"}
+          style={{ height: "calc(var(--heading-top) - var(--space-2))" }}
           justify={"end"}
         >
           {images && images?.length > 0 && (

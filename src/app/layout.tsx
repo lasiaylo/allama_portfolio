@@ -47,8 +47,9 @@ export default async function RootLayout({
       <body>
         <Theme accentColor={"indigo"}>
           <Flex className={"full transparent"}>
+            <Spotlight />
             <Flex
-              className="float-0"
+              className="full transparent"
               m="5"
               position="relative"
               flexGrow={"1"}
@@ -60,7 +61,6 @@ export default async function RootLayout({
                 tabs={tabDict}
               />
               {children}
-              <Spotlight />
             </Flex>
           </Flex>
         </Theme>

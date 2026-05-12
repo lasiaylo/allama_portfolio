@@ -12,7 +12,7 @@ export default function ProfileDescription({
 }) {
   return (
     <Flex
-      className={"fill float-1"}
+      className={"fill"}
       position={"relative"}
       direction={"column"}
       justify={"center"}
