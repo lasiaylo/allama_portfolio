@@ -112,7 +112,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
             )}
             position={"absolute"}
             width={"40%"}
-            maxWidth={"250px"}
+            maxWidth={"270px"}
             key={i}
             bottom={`${y}px`}
             left={`${x}px`}
