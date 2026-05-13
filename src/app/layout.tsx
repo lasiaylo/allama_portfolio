@@ -61,7 +61,7 @@ export default async function RootLayout({
               />
               {children}
             </Flex>
-            <Spotlight />
+            {/*<Spotlight />*/}
           </Flex>
         </Theme>
       </body>

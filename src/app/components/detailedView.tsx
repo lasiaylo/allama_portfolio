@@ -4,6 +4,7 @@ import { Box, Flex, Heading, IconButton } from "@radix-ui/themes";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { PageData } from "@/app/types";
 import { getPageForHash, setHash, useHash } from "@/app/hooks/useHashPage";
+import { clearRecentHovers } from "@/app/stores";
 import { RadixMarkdown } from "./RadixMarkdown";
 import { AspectRatio } from "@radix-ui/react-aspect-ratio";
 import Image from "next/image";
@@ -50,7 +51,10 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           radius={"full"}
           color={"gray"}
           highContrast
-          onClick={() => setHash()}
+          onClick={() => {
+            setHash();
+            clearRecentHovers();
+          }}
         >
           <Cross2Icon />
         </IconButton>

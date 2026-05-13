@@ -16,7 +16,7 @@ const MAX_IMAGES = 15;
 
 export function Scatter({ pages }: { pages: PageData[] }) {
   const hash = useHash();
-  const { slug: hoverSlug } = useHover();
+  const { slug: hoverSlug, recentHovers } = useHover();
   const hasHash = isHashSet(hash) || pages.length === 1;
   const htmlRef = useRef<Record<string, Element | null>>({});
   const selfRef = useRef<HTMLDivElement | null>(null);
@@ -100,10 +100,14 @@ export function Scatter({ pages }: { pages: PageData[] }) {
             className={classNames(
               {
                 invisible: hasHash,
+                "scatter-hidden":
+                  !hasHash &&
+                  (recentHovers.length === 0 ||
+                    !recentHovers.includes(slug(page.title))),
                 "float-1": hoverSlug === slug(page.title),
                 "float-2": hoverSlug !== slug(page.title),
               },
-              "fade-in-slow",
+              "fade-opacity",
               "circle",
             )}
             position={"absolute"}

@@ -2,6 +2,7 @@ import { create } from "zustand";
 
 type HoverState = {
   slug?: string;
+  recentHovers: string[];
 };
 
 type BoundState = {
@@ -14,6 +15,7 @@ type SpotlightState = {
 
 export const useHover = create<HoverState>(() => ({
   slug: "",
+  recentHovers: [],
 }));
 
 export const useBounds = create<BoundState>(() => ({}));
@@ -22,8 +24,17 @@ export const useSpotlight = create<SpotlightState>(() => ({
   onCanvas: false,
 }));
 
+export function clearRecentHovers() {
+  useHover.setState({ recentHovers: [] });
+}
+
 export function setHover(slug?: string) {
-  useHover.setState(() => ({ slug }));
+  useHover.setState((state) => {
+    const recentHovers = slug
+      ? [slug, ...state.recentHovers.filter((s) => s !== slug)].slice(0, 3)
+      : state.recentHovers;
+    return { slug, recentHovers };
+  });
 }
 
 export function getHoverBound(id?: string) {
