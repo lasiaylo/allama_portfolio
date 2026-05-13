@@ -49,7 +49,8 @@ export default async function RootLayout({
           <Flex className={"full transparent"}>
             <Flex
               className="full transparent"
-              m="7"
+              m="5"
+              ml={"7"}
               position="relative"
               flexGrow={"1"}
               gap={"6"}
