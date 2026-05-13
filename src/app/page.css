@@ -4,8 +4,14 @@ body {
   margin: 0;
 }
 
-#root {
-  overflow: clip;
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+p {
+  margin-bottom: 0.5em;
 }
 
 h1 {
@@ -19,29 +25,39 @@ h2 {
   font-weight: 400 !important;
 }
 
-ul {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
+@property --bottom-opacity {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
 }
 
-.no-select {
-  pointer-events: none;
+.radix-themes {
+  --heading-font-family: var(--font-fraunces) !important;
+  --default-line-height: 1.2;
+  --gray-filter: saturate(0) grayscale(0.5);
+  --color-filter: saturate(1) grayscale(0);
+  --name-top: 18vh;
+  --heading-top: calc(var(--name-top) + 220px + var(--space-4));
+  --heading-left: calc(40px + var(--space-4));
 }
 
-.transparent {
-  background-color: transparent !important;
+.full {
+  width: 100vw;
+  height: 100vh;
 }
 
-.transition {
-  transition: color 750ms ease-in;
+.fill {
+  width: 100%;
+  height: 100%;
 }
 
-.underline-auto:hover {
-  text-decoration-line: underline;
-  text-underline-offset: calc(0.025em + 2px);
-  text-decoration-thickness: min(2px, max(1px, 0.05em));
-  text-decoration-color: color-mix(in oklab, var(--accent-a5), var(--gray-a6));
+.sidebar {
+  margin-top: var(--name-top);
+  text-align: left;
+}
+
+.heading-top {
+  padding-top: var(--heading-top);
 }
 
 .float-2 {
@@ -52,11 +68,38 @@ ul {
   z-index: -1;
 }
 
-.float0 {
-  z-index: 0;
-}
 .float1 {
   z-index: 1;
+}
+
+.invisible {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.transparent {
+  background-color: transparent !important;
+}
+
+.scatter-hidden {
+  opacity: 0;
+  filter: var(--gray-filter);
+}
+
+.selected {
+  font-weight: bold;
+}
+
+.scroll {
+  overscroll-behavior: none;
+  overflow: scroll;
+}
+
+.underline-auto:hover {
+  text-decoration-line: underline;
+  text-underline-offset: calc(0.025em + 2px);
+  text-decoration-thickness: min(2px, max(1px, 0.05em));
+  text-decoration-color: color-mix(in oklab, var(--accent-a5), var(--gray-a6));
 }
 
 .fade-opacity {
@@ -74,6 +117,7 @@ ul {
   animation-duration: 500ms;
   animation-fill-mode: forwards;
 }
+
 .fade-in-slow {
   opacity: 0;
   animation-name: fadeInOpacity;
@@ -94,14 +138,12 @@ ul {
   }
 }
 
-.circle {
-  /*border-radius: 50%;*/
-  /*overflow: hidden;*/
-}
-
-.scatter-hidden {
-  opacity: 0;
-  filter: var(--gray-filter);
+.spotlight {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  user-select: none;
+  pointer-events: none;
 }
 
 .blurred-edge {
@@ -117,115 +159,17 @@ ul {
   );
 }
 
-.sidebar {
-  margin-top: var(--name-top);
-  text-align: left;
-}
-
-.invisible {
-  visibility: hidden;
-  opacity: 0;
-}
-
-@property --bottom-opacity {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-
-@property --top-opacity {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-
 .scroll-mask {
   mask-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, var(--top-opacity)) 0,
+    black 0,
     black 48px,
     black calc(100% - 48px),
     rgba(0, 0, 0, var(--bottom-opacity)) 100%
   );
-  transition:
-    --bottom-opacity 300ms ease,
-    --top-opacity 300ms ease;
-}
-
-.top-overflowing {
-  --top-opacity: 0;
+  transition: --bottom-opacity 300ms ease;
 }
 
 .bottom-overflowing {
   --bottom-opacity: 0;
-}
-
-.radix-themes {
-  /*--default-font-family: */
-  --heading-font-family: var(--font-fraunces) !important;
-  --default-line-height: 1.2;
-  --gray-filter: saturate(0) grayscale(0.5);
-  --color-filter: saturate(1) grayscale(0);
-  --name-top: 18vh;
-  --heading-top: calc(var(--name-top) + 220px + var(--space-4));
-  --heading-left: calc(40px + var(--space-4));
-}
-
-.heading-top {
-  padding-top: var(--heading-top);
-}
-
-.grayscale {
-  filter: grayscale(1);
-}
-
-.debug-red {
-  border: red dashed 1px;
-}
-
-.debug-blue {
-  border: blue dashed 1px;
-}
-
-.debug-green {
-  background-color: black;
-  border: green dashed 1px;
-}
-.debug-fill {
-  background: blue;
-}
-
-.spotlight {
-  position: absolute;
-  height: 100%;
-  width: 100%;
-  user-select: none;
-  pointer-events: none;
-}
-
-.full {
-  width: 100vw;
-  height: 100vh;
-}
-
-.fill {
-  width: 100%;
-  height: 100%;
-}
-
-.selected {
-  font-weight: bold;
-}
-
-.scroll {
-  overscroll-behavior: none;
-  overflow: scroll;
-}
-
-.pointer {
-  cursor: pointer;
-}
-
-p {
-  margin-bottom: 0.5em;
 }

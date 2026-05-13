@@ -167,7 +167,7 @@ export function Spotlight() {
     <animated.div
       // @ts-ignore
       ref={offset}
-      className={"spotlight no-select"}
+      className={"spotlight"}
       style={{
         // @ts-ignore
         background: to([x, y, size], (x, y, size) => {
