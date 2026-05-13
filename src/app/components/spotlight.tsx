@@ -38,6 +38,9 @@ const FAST = {
   clamp: true,
 };
 
+// Safari gets made when Size = 0
+const CLOSED = 0.01;
+
 enum SpotlightState {
   PROFILE,
   HOVER,
@@ -64,7 +67,7 @@ export function Spotlight() {
     () => ({
       x: 0,
       y: 0,
-      size: 0,
+      size: CLOSED,
       config: NORMAL,
       immediate: false,
     }),
@@ -85,7 +88,7 @@ export function Spotlight() {
         api.start({
           to: async (next) => {
             await next({
-              size: 0,
+              size: CLOSED,
               config: FAST,
             });
             api.set(closeConfig);
