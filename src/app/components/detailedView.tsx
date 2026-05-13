@@ -15,13 +15,11 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
   const hash = useHash();
   const page = pages.length === 1 ? pages[0] : getPageForHash(pages, hash);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [atTop, setAtTop] = useState(true);
   const [atBottom, setAtBottom] = useState(false);
 
   const onScroll = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
-    setAtTop(el.scrollTop === 0);
     setAtBottom(el.scrollTop + el.clientHeight >= el.scrollHeight - 1);
   }, []);
 
