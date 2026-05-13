@@ -11,11 +11,9 @@ import React, {
 import { debounce } from "@/app/util/debounce";
 import { getHoverBound, useHover } from "@/app/stores";
 import { useHash } from "@/app/hooks/useHashPage";
-import { easings, to } from "@react-spring/core";
+import { to } from "@react-spring/core";
 
 const FULL_SIZE = 2000;
-
-const WHITE = [255, 255, 255];
 
 const SLOW = {
   mass: 1,
@@ -40,32 +38,6 @@ const FAST = {
   clamp: true,
 };
 
-const EASE = {
-  easing: easings.easeInCubic,
-  duration: 500,
-  clamp: true,
-};
-
-// @ts-ignore
-function config(cfg) {
-  return (key: string) => {
-    return key === "color" ? EASE : cfg;
-  };
-}
-
-function getRandomPos() {
-  if (typeof window === "undefined") return { x: 0, y: 0 };
-  return {
-    x: Math.random() * (window.innerWidth / 2) + window.innerWidth / 4,
-    y: Math.random() * (window.innerHeight / 2) + window.innerHeight / 4,
-  };
-}
-
-function getCenter(rect: DOMRect) {
-  const { x, y, width, height } = rect;
-  return { centerX: x + width / 2, centerY: y + height / 2 };
-}
-
 enum SpotlightState {
   PROFILE,
   HOVER,
@@ -73,34 +45,26 @@ enum SpotlightState {
 }
 
 export function Spotlight() {
-  function getPos(xPos: number, yPos: number) {
+  function getPos(rect: DOMRect) {
     const offsetBound = offset.current?.getBoundingClientRect();
     return {
-      x: xPos - (offsetBound?.x ?? 0),
-      y: yPos - (offsetBound?.y ?? 0),
+      x: rect.x + rect.width / 2 - (offsetBound?.x ?? 0),
+      y: rect.y + rect.height / 2 - (offsetBound?.y ?? 0),
     };
   }
 
   const hash = useHash();
   const hashBound = getHoverBound(hash);
   const hoverBound = getHoverBound(useHover().slug);
-
   const offset = useRef<Element>(null);
-  const lastPos = useRef(getRandomPos());
   const state = useRef<SpotlightState>(SpotlightState.PROFILE);
   const [, forceUpdate] = useState(0);
 
-  useEffect(() => {
-    const onResize = debounce(() => forceUpdate((n) => n + 1), 100);
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  const [{ x, y, size, color }, api] = useSpring(
+  const [{ x, y, size }, api] = useSpring(
     () => ({
-      ...lastPos.current,
+      x: 0,
+      y: 0,
       size: 0,
-      color: WHITE,
       config: NORMAL,
       immediate: false,
     }),
@@ -110,12 +74,11 @@ export function Spotlight() {
   const FocusSpotlight = useCallback(
     (profileBound: DOMRect, transition: boolean) => {
       state.current = SpotlightState.PROFILE;
-      const { centerX, centerY } = getCenter(profileBound);
-      const { x, y } = getPos(centerX, centerY);
+      const { x, y } = getPos(profileBound);
       const closeConfig = { x, y, size: 0 };
       const profileConfig = {
         size: profileBound.height / 2.1,
-        config: config(NORMAL),
+        config: NORMAL,
       };
 
       if (transition) {
@@ -123,8 +86,7 @@ export function Spotlight() {
           to: async (next) => {
             await next({
               size: 0,
-              color: WHITE,
-              config: config(FAST),
+              config: FAST,
             });
             api.set(closeConfig);
             await next(profileConfig);
@@ -151,33 +113,41 @@ export function Spotlight() {
   const MoveSpotlight = useCallback(
     (bound: DOMRect, isFull: boolean) => {
       debouncedFocusProfile.cancel();
-      const { centerX, centerY } = getCenter(bound);
-      const pos = getPos(centerX, centerY);
+      const pos = getPos(bound);
       const spotlightSize = isFull ? FULL_SIZE : bound.height / 2.1;
       const speed = isFull ? SLOW : NORMAL;
       api.start({
         ...pos,
         size: spotlightSize,
-        color: WHITE,
-        config: config(speed),
+        config: speed,
       });
     },
     [api, debouncedFocusProfile],
   );
 
+  const FocusProfile = useCallback(() => {
+    debouncedFocusProfile.cancel();
+    const profileBound = getHoverBound("al");
+    if (profileBound == undefined) return;
+
+    FocusSpotlight(profileBound, false);
+  }, [debouncedFocusProfile, FocusSpotlight]);
+
+  useEffect(() => {
+    const onResize = debounce(() => forceUpdate((n) => n + 1), 100);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
   useEffect(() => {
     const timeout = setTimeout(() => {
-      debouncedFocusProfile.cancel();
-      const profileBound = getHoverBound("al");
-      if (profileBound == undefined) return;
-
-      FocusSpotlight(profileBound, false);
-    }, 600);
+      FocusProfile();
+    }, 1000);
     if (window.location.hash) clearTimeout(timeout);
     return () => {
       clearTimeout(timeout);
     };
-  }, [FocusSpotlight, debouncedFocusProfile]);
+  }, [FocusProfile]);
 
   if (hashBound) {
     MoveSpotlight(hashBound, true);
@@ -187,9 +157,7 @@ export function Spotlight() {
     state.current = SpotlightState.HOVER;
   } else {
     if (state.current === SpotlightState.HASH) {
-      const profileBound = getHoverBound("al");
-      if (profileBound == undefined) return;
-      FocusSpotlight(profileBound, false);
+      FocusProfile();
     } else if (state.current === SpotlightState.HOVER) {
       debouncedFocusProfile();
     }
@@ -202,10 +170,8 @@ export function Spotlight() {
       className={"spotlight no-select"}
       style={{
         // @ts-ignore
-        background: to([x, y, size, color], (x, y, size, [r, g, b]) => {
-          // @ts-ignore
-          const rgb = `${r}, ${g}, ${b}`;
-          return `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(${rgb},0), rgba(${rgb},0.2) 85%, rgba(${rgb})`;
+        background: to([x, y, size], (x, y, size) => {
+          return `radial-gradient(${size}px circle at ${x}px ${y}px, rgba(255, 255, 255,0), rgba(255, 255, 255,0.2) 85%, rgba(255, 255, 255)`;
         }),
       }}
     />
