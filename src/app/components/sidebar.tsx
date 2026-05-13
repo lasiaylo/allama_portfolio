@@ -7,6 +7,8 @@ import NextLink from "next/link";
 import { PageSelect } from "@/app/components/pageSelect";
 import { TabMeta } from "@/app/types";
 import { useBounds } from "@/app/stores";
+import classNames from "classnames";
+import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 
 export const INFO_WIDTH = 220;
 export const PROFILE_SIZE = 220;
@@ -20,6 +22,7 @@ export function Sidebar({
   profilePicUrl: string;
   tabs: Map<string, TabMeta>;
 }) {
+  const hasHash = isHashSet(useHash());
   return (
     <Flex
       className={"sidebar transparent"}
@@ -37,6 +40,7 @@ export function Sidebar({
               bounds: { ...bounds.bounds, al: ref },
             }));
           }}
+          className={classNames({ invisible: hasHash })}
           src={profilePicUrl}
           alt={"Allamaprabhu picture"}
           height={PROFILE_SIZE}
