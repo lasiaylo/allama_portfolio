@@ -21,7 +21,6 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
   const onScroll = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
-    console.log("scroll");
     setAtTop(el.scrollTop === 0);
     setAtBottom(el.scrollTop + el.clientHeight >= el.scrollHeight - 1);
   }, []);
@@ -37,7 +36,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
     <Flex
       ref={scrollRef}
       onScroll={onScroll}
-      className={classNames("scroll fill scroll-mask", {
+      className={classNames("scroll fill fade-in scroll-mask", {
         "bottom-overflowing": !atBottom,
       })}
       gap={"4"}
@@ -91,7 +90,7 @@ export function DetailedView({ pages }: { pages: PageData[] }) {
           gap={"4"}
           direction={"column"}
         >
-          <Heading className="transparent fade-in" as={"h2"} size={"6"}>
+          <Heading className="transparent " as={"h2"} size={"6"}>
             {page.title}
           </Heading>
           <PageDetails

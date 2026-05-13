@@ -98,7 +98,6 @@ export function Spotlight() {
     (bound: DOMRect, isFull: boolean) => {
       const { centerX, centerY } = getCenter(bound);
       const pos = getPos(centerX, centerY);
-      console.log(isFull, bound.height);
       const spotlightSize = isFull ? FULL_SIZE : bound.height / 2.1;
       const speed = isFull ? SLOW : NORMAL;
       api.start({

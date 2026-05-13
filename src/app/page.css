@@ -60,11 +60,14 @@ ul {
 }
 
 .fade-opacity {
-  transition: opacity 500ms ease-in;
+  transition:
+    opacity 500ms ease-in,
+    filter 750ms ease-in;
 }
 
 .fade-in {
   opacity: 0;
+  filter: var(--color-filter);
   animation-name: fadeInOpacity;
   animation-iteration-count: 1;
   animation-timing-function: ease-in;
@@ -83,9 +86,11 @@ ul {
 @keyframes fadeInOpacity {
   0% {
     opacity: 0;
+    filter: var(--gray-filter);
   }
   100% {
     opacity: 1;
+    filter: var(--color-filter);
   }
 }
 
@@ -96,6 +101,7 @@ ul {
 
 .scatter-hidden {
   opacity: 0;
+  filter: var(--gray-filter);
 }
 
 .blurred-edge {
@@ -158,6 +164,8 @@ ul {
   /*--default-font-family: */
   --heading-font-family: var(--font-fraunces) !important;
   --default-line-height: 1.2;
+  --gray-filter: saturate(0) grayscale(0.5);
+  --color-filter: saturate(1) grayscale(0);
   --name-top: 18vh;
   --heading-top: calc(var(--name-top) + 220px + var(--space-4));
   --heading-left: calc(40px + var(--space-4));
