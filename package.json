@@ -30,6 +30,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@types/node": "^20",
+    "@types/poisson-disk-sampling": "^2.2.4",
     "@types/react": "^18",
     "@types/react-dom": "^18.3.3",
     "eslint": "^9",

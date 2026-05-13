@@ -10,11 +10,7 @@ import { isHashSet, useHash } from "@/app/hooks/useHashPage";
 import { slug } from "@/app/util/slugUtil";
 import classNames from "classnames";
 import { debounce } from "@/app/util/debounce";
-
-export type Position = {
-  x: number;
-  y: number;
-};
+import PoissonDiskSampling from "poisson-disk-sampling";
 
 const MAX_IMAGES = 15;
 
@@ -24,7 +20,7 @@ export function Scatter({ pages }: { pages: PageData[] }) {
   const hasHash = isHashSet(hash) || pages.length === 1;
   const htmlRef = useRef<Record<string, Element | null>>({});
   const selfRef = useRef<HTMLDivElement | null>(null);
-  const [positions, setPositions] = useState<Position[]>(
+  const [positions, setPositions] = useState<{ x: number; y: number }[]>(
     Array(MAX_IMAGES).fill({ x: 0, y: 0 }),
   );
 
@@ -40,10 +36,39 @@ export function Scatter({ pages }: { pages: PageData[] }) {
 
       const width = clientWidth - imgWidth;
       const height = clientHeight - imgHeight;
-      console.log(imgWidth, imgHeight);
-      setPositions(
-        poissonDisk(width, height, Math.max(imgWidth, imgHeight), MAX_IMAGES),
-      );
+      const minDist = Math.max(imgWidth, imgHeight);
+      let mult = 1.2;
+      let storedMult = mult;
+      let possiblePoints: { x: number; y: number }[] = [];
+
+      // Very rough. The idea is to generate points and pick the ones that are the most dispersed
+      for (let i = 0; i < 5; i++) {
+        const dist = minDist * mult;
+        const pds = new PoissonDiskSampling({
+          shape: [width, height],
+          minDistance: dist,
+          maxDistance: dist * 1.1,
+          tries: 30,
+        });
+        const points = pds.fill().map(([x, y]: number[]) => ({ x, y }));
+        if (
+          possiblePoints.length === 0 || // Base case
+          (possiblePoints.length === points.length && storedMult > mult) || // Larger distance if all else equal
+          (possiblePoints.length < pages.length &&
+            possiblePoints.length < points.length) || // More points if current isn't sufficient
+          (points.length >= pages.length &&
+            possiblePoints.length > points.length) // Fewer points if possible
+        ) {
+          possiblePoints = points;
+          storedMult = mult;
+        }
+
+        mult =
+          points.length >= pages.length
+            ? mult * 1.1
+            : (mult = Math.max(mult / 2, 1));
+      }
+      setPositions(possiblePoints);
     }, 100),
     [pages],
   );
@@ -68,116 +93,42 @@ export function Scatter({ pages }: { pages: PageData[] }) {
 
   return (
     <Flex className={"fill"} position={"absolute"} ref={selfRef} flexGrow={"1"}>
-      {pages.map((page, idx) => (
-        <Flex
-          className={classNames(
-            {
-              invisible: hasHash,
-              "float-1": hoverSlug === slug(page.title),
-              "float-2": hoverSlug !== slug(page.title),
-            },
-            "fade-in-slow",
-            "circle",
-          )}
-          position={"absolute"}
-          width={"40%"}
-          maxWidth={"300px"}
-          key={idx}
-          bottom={`${positions[idx].y}px`}
-          left={`${positions[idx].x}px`}
-          align={"center"}
-          justify={"center"}
-        >
-          <AspectRatio ratio={1}>
-            <Image
-              ref={(ref) => {
-                htmlRef.current[slug(page.title)] = ref;
-              }}
-              src={page.previewImage.url}
-              alt={`${page.title} thumbnail`}
-              fill={true}
-            />
-            <Box className={"blurred-edge "} />
-          </AspectRatio>
-        </Flex>
-      ))}
+      {pages.map((page, i) => {
+        const { x, y } = positions[i % positions.length];
+        return (
+          <Flex
+            className={classNames(
+              {
+                invisible: hasHash,
+                "float-1": hoverSlug === slug(page.title),
+                "float-2": hoverSlug !== slug(page.title),
+              },
+              "fade-in-slow",
+              "circle",
+            )}
+            position={"absolute"}
+            width={"40%"}
+            maxWidth={"250px"}
+            key={i}
+            bottom={`${y}px`}
+            left={`${x}px`}
+            align={"center"}
+            justify={"center"}
+          >
+            <AspectRatio ratio={1}>
+              <Image
+                ref={(ref) => {
+                  htmlRef.current[slug(page.title)] = ref;
+                }}
+                src={page.previewImage.url}
+                alt={`${page.title} thumbnail`}
+                fill={true}
+              />
+              <Box className={"blurred-edge "} />
+            </AspectRatio>
+          </Flex>
+        );
+      })}
     </Flex>
   );
-}
-// Source: https://claude.ai/share/fdbee342-7dec-41c1-9397-ef9e8caac21a
-function poissonDisk(
-  width: number,
-  height: number,
-  minDist: number,
-  n: number,
-  maxTries: number = 1000,
-): Position[] {
-  const cellSize = minDist / Math.SQRT2;
-  const gridW = Math.ceil(width / cellSize);
-  const gridH = Math.ceil(height / cellSize);
-
-  const grid: (number | null)[][] = Array.from({ length: gridH }, () =>
-    Array(gridW).fill(null),
-  );
-  const points: Position[] = [];
-  const active: number[] = [];
-
-  function toGrid(x: number, y: number): Position {
-    return { x: Math.floor(x / cellSize), y: Math.floor(y / cellSize) };
-  }
-
-  function addPoint(x: number, y: number): void {
-    const idx = points.length;
-    points.push({ x, y });
-    active.push(idx);
-    const { x: gx, y: gy } = toGrid(x, y);
-    grid[gy][gx] = idx;
-  }
-
-  function isFarEnough(x: number, y: number): boolean {
-    const { x: gx, y: gy } = toGrid(x, y);
-    const minGx = Math.max(0, gx - 2);
-    const maxGx = Math.min(gridW - 1, gx + 2);
-    const minGy = Math.max(0, gy - 2);
-    const maxGy = Math.min(gridH - 1, gy + 2);
-
-    for (let row = minGy; row <= maxGy; row++) {
-      for (let col = minGx; col <= maxGx; col++) {
-        const idx = grid[row][col];
-        if (idx !== null) {
-          const { x: px, y: py } = points[idx];
-          const dx = px - x;
-          const dy = py - y;
-          if (dx * dx + dy * dy < minDist * minDist) return false;
-        }
-      }
-    }
-    return true;
-  }
-
-  addPoint(Math.random() * width, Math.random() * height);
-
-  while (active.length > 0 && points.length < n) {
-    const activeIdx = Math.floor(Math.random() * active.length);
-    const { x: ax, y: ay } = points[active[activeIdx]];
-    let found = false;
-
-    for (let attempt = 0; attempt < maxTries; attempt++) {
-      const angle = Math.random() * 2 * Math.PI;
-      const radius = minDist * (1 + Math.random());
-      const nx = ax + radius * Math.cos(angle);
-      const ny = ay + radius * Math.sin(angle);
-
-      if (nx < 0 || nx >= width || ny < 0 || ny >= height) continue;
-      if (!isFarEnough(nx, ny)) continue;
-
-      addPoint(nx, ny);
-      found = true;
-      break;
-    }
-
-    if (!found) addPoint(0, 0);
-  }
-
-  return points;
 }
