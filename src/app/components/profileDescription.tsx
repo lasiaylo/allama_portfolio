@@ -20,10 +20,11 @@ export default function ProfileDescription({
     >
       <Flex className={"fade-in scroll fill"} gap={"4"} justify="center">
         <Flex
-          className={"fill heading-top"}
+          className={"fill "}
           maxWidth={"750px"}
           direction={"column"}
           gap={"4"}
+          justify={"center"}
         >
           <Heading as={"h2"} size={"6"}>
             About Me
