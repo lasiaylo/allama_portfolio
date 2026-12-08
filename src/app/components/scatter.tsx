@@ -120,14 +120,16 @@ export function Scatter({ pages }: { pages: PageData[] }) {
             justify={"center"}
           >
             <AspectRatio ratio={1}>
-              <Image
-                ref={(ref) => {
-                  htmlRef.current[slug(page.title)] = ref;
-                }}
-                src={page.previewImage.url}
-                alt={`${page.title} thumbnail`}
-                fill={true}
-              />
+              {page.previewImage && (
+                <Image
+                  ref={(ref) => {
+                    htmlRef.current[slug(page.title)] = ref;
+                  }}
+                  src={page.previewImage.url}
+                  alt={`${page.title} thumbnail`}
+                  fill={true}
+                />
+              )}
               <Box className={"blurred-edge "} />
             </AspectRatio>
           </Flex>

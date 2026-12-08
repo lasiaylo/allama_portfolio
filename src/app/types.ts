@@ -18,7 +18,7 @@ export type PageData = {
   description1: string;
   description2: string;
   year: string;
-  previewImage: Media;
+  previewImage: Media | null;
   images: { items: Media[] };
   link: string;
 };
